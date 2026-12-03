@@ -1,0 +1,238 @@
+{
+  "counts": [
+    {
+      "images": 1402,
+      "features": 1402
+    }
+  ],
+  "layout": [
+    {
+      "feature_version": "v11-224-exif-7f",
+      "color_min": 504,
+      "color_max": 504,
+      "texture_min": 46,
+      "texture_max": 46,
+      "shape_min": 2987,
+      "shape_max": 2987,
+      "records": 1402
+    }
+  ],
+  "groups": [
+    {
+      "species": "CALIFORNIA QUAIL",
+      "images": 102
+    },
+    {
+      "species": "CHUKAR PARTRIDGE",
+      "images": 98
+    },
+    {
+      "species": "BLACK NECKED STILT",
+      "images": 83
+    },
+    {
+      "species": "BANDED PITA",
+      "images": 78
+    },
+    {
+      "species": "TREE SWALLOW",
+      "images": 59
+    },
+    {
+      "species": "ANDEAN LAPWING",
+      "images": 57
+    },
+    {
+      "species": "WATTLED LAPWING",
+      "images": 56
+    },
+    {
+      "species": "WOODLAND KINGFISHER",
+      "images": 53
+    },
+    {
+      "species": "CASPIAN TERN",
+      "images": 52
+    },
+    {
+      "species": "KILLDEAR",
+      "images": 52
+    },
+    {
+      "species": "Calidris alba",
+      "images": 48
+    },
+    {
+      "species": "LARK BUNTING",
+      "images": 48
+    },
+    {
+      "species": "AFRICAN OYSTER CATCHER",
+      "images": 46
+    },
+    {
+      "species": "PARADISE TANAGER",
+      "images": 46
+    },
+    {
+      "species": "Certhia americana",
+      "images": 45
+    },
+    {
+      "species": "PINK ROBIN",
+      "images": 42
+    },
+    {
+      "species": "SAYS PHOEBE",
+      "images": 42
+    },
+    {
+      "species": "ZEBRA DOVE",
+      "images": 38
+    },
+    {
+      "species": "SNOWY PLOVER",
+      "images": 37
+    },
+    {
+      "species": "VIOLET BACKED STARLING",
+      "images": 35
+    },
+    {
+      "species": "GREEN WINGED DOVE",
+      "images": 29
+    },
+    {
+      "species": "HOUSE SPARROW",
+      "images": 29
+    },
+    {
+      "species": "DUSKY ROBIN",
+      "images": 28
+    },
+    {
+      "species": "Anthus rubescens",
+      "images": 24
+    },
+    {
+      "species": "Junco hyemalis - Slate-colored",
+      "images": 22
+    },
+    {
+      "species": "Pyrocephalus rubinus",
+      "images": 22
+    },
+    {
+      "species": "Cardinalis cardinalis",
+      "images": 21
+    },
+    {
+      "species": "BALTIMORE ORIOLE",
+      "images": 20
+    },
+    {
+      "species": "0872",
+      "images": 19
+    },
+    {
+      "species": "GREEN JAY",
+      "images": 19
+    },
+    {
+      "species": "Setophaga coronata",
+      "images": 19
+    },
+    {
+      "species": "Eudocimus albus",
+      "images": 17
+    },
+    {
+      "species": "Chordeiles minor",
+      "images": 16
+    }
+  ],
+  "sample": [
+    {
+      "id": 1,
+      "file_name": "train_00949.jpg",
+      "species": "AFRICAN OYSTER CATCHER",
+      "color_first5": [
+        0.0030374879,
+        0.010662822,
+        0.00093714095,
+        2.1615244e-05,
+        0.0022652778
+      ],
+      "texture_first5": [
+        -0.444249,
+        -0.87774146,
+        3.0278676,
+        -0.7488138,
+        0.915771
+      ],
+      "shape_first5": [
+        0.0,
+        0.52734375,
+        0.66015625,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "fingerprint": [
+    {
+      "count": 1402,
+      "md5": "cef39d6bdccd8bafd8a0dd22a4ad7aab"
+    }
+  ],
+  "constraints": [
+    {
+      "conname": "ck_color_vector_dimensions",
+      "definition": "CHECK (((array_ndims(color_vector) = 1) AND (cardinality(color_vector) = 504)))"
+    },
+    {
+      "conname": "ck_shape_vector_dimensions",
+      "definition": "CHECK (((array_ndims(shape_vector) = 1) AND (cardinality(shape_vector) = 2987)))"
+    },
+    {
+      "conname": "ck_texture_vector_dimensions",
+      "definition": "CHECK (((array_ndims(texture_vector) = 1) AND (cardinality(texture_vector) = 46)))"
+    },
+    {
+      "conname": "image_features_color_vector_not_null",
+      "definition": "NOT NULL color_vector"
+    },
+    {
+      "conname": "image_features_created_at_not_null",
+      "definition": "NOT NULL created_at"
+    },
+    {
+      "conname": "image_features_feature_version_not_null",
+      "definition": "NOT NULL feature_version"
+    },
+    {
+      "conname": "image_features_id_not_null",
+      "definition": "NOT NULL id"
+    },
+    {
+      "conname": "image_features_image_id_fkey",
+      "definition": "FOREIGN KEY (image_id) REFERENCES images(id) ON DELETE CASCADE"
+    },
+    {
+      "conname": "image_features_image_id_not_null",
+      "definition": "NOT NULL image_id"
+    },
+    {
+      "conname": "image_features_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "conname": "image_features_shape_vector_not_null",
+      "definition": "NOT NULL shape_vector"
+    },
+    {
+      "conname": "image_features_texture_vector_not_null",
+      "definition": "NOT NULL texture_vector"
+    }
+  ]
+}

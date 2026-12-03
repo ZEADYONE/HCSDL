@@ -1,0 +1,102 @@
+[
+  {
+    "case": "Q1",
+    "url": "http://127.0.0.1:8011/search",
+    "image_ids": [
+      478,
+      487,
+      493,
+      483,
+      1049
+    ],
+    "file": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_khac_phuc_20261203\\figures\\web_results_content_Q1.png",
+    "sha256": "845049ed540c30a61cc1bf81966fbe231f4fa8e17f4e178d3509fffc9f0267a9",
+    "clip_css_px": {
+      "x": 18,
+      "y": 340.796875,
+      "width": 1144,
+      "height": 1211.3125
+    },
+    "method": "Direct browser screenshot of contiguous query/results area; no HTML/CSS or pixel edits"
+  },
+  {
+    "case": "Q2",
+    "url": "http://127.0.0.1:8011/search",
+    "image_ids": [
+      1192,
+      1169,
+      997,
+      979,
+      1344
+    ],
+    "file": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_khac_phuc_20261203\\figures\\web_results_content_Q2.png",
+    "sha256": "3e79ce45dda39543d3afb135df2ca3412f7a14eb270e15b7ebd53a958e180afb",
+    "clip_css_px": {
+      "x": 18,
+      "y": 340.796875,
+      "width": 1144,
+      "height": 1211.3125
+    },
+    "method": "Direct browser screenshot of contiguous query/results area; no HTML/CSS or pixel edits"
+  },
+  {
+    "case": "Q3",
+    "url": "http://127.0.0.1:8011/search",
+    "image_ids": [
+      1035,
+      1031,
+      1231,
+      1025,
+      1010
+    ],
+    "file": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_khac_phuc_20261203\\figures\\web_results_content_Q3.png",
+    "sha256": "fce8d1dd23b481f36902792b7dda76317b8b834a94fb5c5b0b70ddf231096bcc",
+    "clip_css_px": {
+      "x": 18,
+      "y": 340.796875,
+      "width": 1144,
+      "height": 1211.3125
+    },
+    "method": "Direct browser screenshot of contiguous query/results area; no HTML/CSS or pixel edits"
+  },
+  {
+    "case": "Q4",
+    "url": "http://127.0.0.1:8011/search",
+    "image_ids": [
+      558,
+      821,
+      451,
+      444,
+      1241
+    ],
+    "file": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_khac_phuc_20261203\\figures\\web_results_content_Q4.png",
+    "sha256": "ec07db524bccf349bb2cdac386e46c0859743d644f03dbff7326c806edf5de20",
+    "clip_css_px": {
+      "x": 18,
+      "y": 340.796875,
+      "width": 1144,
+      "height": 1211.3125
+    },
+    "method": "Direct browser screenshot of contiguous query/results area; no HTML/CSS or pixel edits"
+  },
+  {
+    "case": "Q5",
+    "url": "http://127.0.0.1:8011/search",
+    "image_ids": [
+      377,
+      93,
+      15,
+      130,
+      1206
+    ],
+    "file": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_khac_phuc_20261203\\figures\\web_results_content_Q5.png",
+    "sha256": "dfb1f02b5c107169a7542a140fdf5335ac6eda89e44118de173353ef0794c0c5",
+    "clip_css_px": {
+      "x": 18,
+      "y": 340.796875,
+      "width": 1144,
+      "height": 1211.3125
+    },
+    "method": "Direct browser screenshot of contiguous query/results area; no HTML/CSS or pixel edits"
+  }
+]

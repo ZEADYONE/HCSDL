@@ -1,0 +1,59 @@
+{
+  "query_original_url": "/queries/ca19d2b5786f42849734fd0989a568c0/original.png",
+  "query_processed_url": "/queries/ca19d2b5786f42849734fd0989a568c0/processed.png",
+  "query_mask_url": "/queries/ca19d2b5786f42849734fd0989a568c0/mask.png",
+  "mask_quality": 0.9999999999999999,
+  "results": [
+    {
+      "image_id": 1035,
+      "file_name": "train_61970.jpg",
+      "species": "PINK ROBIN",
+      "image_url": "/api/images/1035",
+      "similarity": 0.5594961359030246,
+      "color_similarity": 0.34429411617050565,
+      "texture_similarity": 0.8027975555362898,
+      "shape_similarity": 0.6031307425797847
+    },
+    {
+      "image_id": 1031,
+      "file_name": "train_61949.jpg",
+      "species": "PINK ROBIN",
+      "image_url": "/api/images/1031",
+      "similarity": 0.5531271191239461,
+      "color_similarity": 0.45677334736156205,
+      "texture_similarity": 0.7818642435181128,
+      "shape_similarity": 0.4528616904129582
+    },
+    {
+      "image_id": 1231,
+      "file_name": "train_79564.jpg",
+      "species": "VIOLET BACKED STARLING",
+      "image_url": "/api/images/1231",
+      "similarity": 0.5490600919051547,
+      "color_similarity": 0.3935521351071688,
+      "texture_similarity": 0.7400166860102783,
+      "shape_similarity": 0.5654474401973457
+    },
+    {
+      "image_id": 1025,
+      "file_name": "train_61922.jpg",
+      "species": "PINK ROBIN",
+      "image_url": "/api/images/1025",
+      "similarity": 0.5385872347457105,
+      "color_similarity": 0.36442801119167334,
+      "texture_similarity": 0.7401672459500752,
+      "shape_similarity": 0.5692195216133953
+    },
+    {
+      "image_id": 1010,
+      "file_name": "train_61867.jpg",
+      "species": "PINK ROBIN",
+      "image_url": "/api/images/1010",
+      "similarity": 0.5385591922320256,
+      "color_similarity": 0.3383517839075959,
+      "texture_similarity": 0.7627588387924196,
+      "shape_similarity": 0.5813027567708714
+    }
+  ],
+  "debug": null
+}

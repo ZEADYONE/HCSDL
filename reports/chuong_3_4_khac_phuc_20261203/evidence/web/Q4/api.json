@@ -1,0 +1,59 @@
+{
+  "query_original_url": "/queries/c66c382984d846d59e0d19c76b7451f6/original.png",
+  "query_processed_url": "/queries/c66c382984d846d59e0d19c76b7451f6/processed.png",
+  "query_mask_url": "/queries/c66c382984d846d59e0d19c76b7451f6/mask.png",
+  "mask_quality": 0.9999999999999999,
+  "results": [
+    {
+      "image_id": 558,
+      "file_name": "2e3763188f9e4b86bb98ce7f402ac369.jpg",
+      "species": "Certhia americana",
+      "image_url": "/api/images/558",
+      "similarity": 0.5077096609734396,
+      "color_similarity": 0.7432449980128353,
+      "texture_similarity": 0.3509260358004589,
+      "shape_similarity": 0.350446170093893
+    },
+    {
+      "image_id": 821,
+      "file_name": "train_46528.jpg",
+      "species": "HOUSE SPARROW",
+      "image_url": "/api/images/821",
+      "similarity": 0.4988126858843406,
+      "color_similarity": 0.7176883117478863,
+      "texture_similarity": 0.2930448497880126,
+      "shape_similarity": 0.41274635416260785
+    },
+    {
+      "image_id": 451,
+      "file_name": "train_19661.jpg",
+      "species": "CALIFORNIA QUAIL",
+      "image_url": "/api/images/451",
+      "similarity": 0.4839045777721567,
+      "color_similarity": 0.7716889138647578,
+      "texture_similarity": 0.36142285932811336,
+      "shape_similarity": 0.22267384809273194
+    },
+    {
+      "image_id": 444,
+      "file_name": "train_19643.jpg",
+      "species": "CALIFORNIA QUAIL",
+      "image_url": "/api/images/444",
+      "similarity": 0.4813015664587864,
+      "color_similarity": 0.743766321899149,
+      "texture_similarity": 0.29082663044977597,
+      "shape_similarity": 0.32182349521398024
+    },
+    {
+      "image_id": 1241,
+      "file_name": "train_79619.jpg",
+      "species": "VIOLET BACKED STARLING",
+      "image_url": "/api/images/1241",
+      "similarity": 0.4805206901498381,
+      "color_similarity": 0.5517378941747622,
+      "texture_similarity": 0.4826987723512637,
+      "shape_similarity": 0.3833863359151808
+    }
+  ],
+  "debug": null
+}

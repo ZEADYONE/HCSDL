@@ -1,0 +1,25 @@
+{
+  "route": "/search",
+  "method": "POST",
+  "warm_server": true,
+  "iterations": 10,
+  "input": "Q1",
+  "top_k": 5,
+  "flip_horizontal": false,
+  "times_ms": [
+    5861.770000003162,
+    6384.938100003637,
+    5673.735000003944,
+    7817.6744000084,
+    5520.851200009929,
+    6276.748699994641,
+    5341.582900000503,
+    4852.441700000782,
+    4939.57390000287,
+    5920.9220000047935
+  ],
+  "mean_ms": 5859.023790003266,
+  "min_ms": 4852.441700000782,
+  "max_ms": 7817.6744000084,
+  "scope": "Client before HTTP POST to complete HTML response body, including upload, decoding, YOLO, features, artifact reads, DB read, ranking and saving query PNGs; excludes subsequent image/CSS GET and browser paint."
+}

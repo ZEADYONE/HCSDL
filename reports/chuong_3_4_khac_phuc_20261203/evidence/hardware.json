@@ -1,0 +1,7 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "ram_bytes": 16849293312,
+  "logical_cpus": 12,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.7"
+}

@@ -1,0 +1,20 @@
+{
+  "pages": 96,
+  "toc_entries": 77,
+  "figures": 21,
+  "tables": 48,
+  "native_equations": 26,
+  "exact_python_excerpts": 39,
+  "python_excerpts_main": 16,
+  "real_web_screenshots_embedded": 8,
+  "web_cases_match_full_precision": 5,
+  "all_page_references_correct": true,
+  "protected_files_unchanged": 51,
+  "externally_changed_excluded_files": [
+    "C:\\Users\\ZEADYONE\\Downloads\\btl-nhom-18 (1).docx"
+  ],
+  "database_unchanged": true,
+  "chapters_1_2_not_edited_by_this_workflow": true,
+  "docx_sha256": "c9ba60300e2be4ea0c8a491091001431c93eed904928d9b99bb042901c1e32f3",
+  "pdf_sha256": "09f2c2e73a7962874d97bec2c979acb6342f12fdf55f8fde4c7d24c602a1591e"
+}

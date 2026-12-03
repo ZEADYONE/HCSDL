@@ -1,0 +1,59 @@
+{
+  "query_original_url": "/queries/5999ec8b43aa4627a14cf75cd001954a/original.png",
+  "query_processed_url": "/queries/5999ec8b43aa4627a14cf75cd001954a/processed.png",
+  "query_mask_url": "/queries/5999ec8b43aa4627a14cf75cd001954a/mask.png",
+  "mask_quality": 0.9999999999999999,
+  "results": [
+    {
+      "image_id": 377,
+      "file_name": "19867849634141379ff3eaa247987073.jpg",
+      "species": "CALIFORNIA QUAIL",
+      "image_url": "/api/images/377",
+      "similarity": 0.5555231053160107,
+      "color_similarity": 0.6381849157398733,
+      "texture_similarity": 0.6315555132379661,
+      "shape_similarity": 0.36927495016223866
+    },
+    {
+      "image_id": 93,
+      "file_name": "train_04413.jpg",
+      "species": "ANDEAN LAPWING",
+      "image_url": "/api/images/93",
+      "similarity": 0.5495562201680106,
+      "color_similarity": 0.6247047906968253,
+      "texture_similarity": 0.5998740086546371,
+      "shape_similarity": 0.39904033764296465
+    },
+    {
+      "image_id": 15,
+      "file_name": "train_00980.jpg",
+      "species": "AFRICAN OYSTER CATCHER",
+      "image_url": "/api/images/15",
+      "similarity": 0.5493600164064936,
+      "color_similarity": 0.6461047324230992,
+      "texture_similarity": 0.5997778448109948,
+      "shape_similarity": 0.36994923331318497
+    },
+    {
+      "image_id": 130,
+      "file_name": "39523537907e44d89a8a822bec33102b.jpg",
+      "species": "Anthus rubescens",
+      "image_url": "/api/images/130",
+      "similarity": 0.5405060575210199,
+      "color_similarity": 0.6152297628803127,
+      "texture_similarity": 0.6006633157302202,
+      "shape_similarity": 0.3807171921660958
+    },
+    {
+      "image_id": 1206,
+      "file_name": "train_77541.jpg",
+      "species": "TREE SWALLOW",
+      "image_url": "/api/images/1206",
+      "similarity": 0.5403894850149823,
+      "color_similarity": 0.6013551620984992,
+      "texture_similarity": 0.5771154601515238,
+      "shape_similarity": 0.4223759404337518
+    }
+  ],
+  "debug": null
+}

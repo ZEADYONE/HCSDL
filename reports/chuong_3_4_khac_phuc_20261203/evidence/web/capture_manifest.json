@@ -1,0 +1,381 @@
+{
+  "base_url": "http://127.0.0.1:8011",
+  "health": {
+    "status": "ok",
+    "database": "connected",
+    "feature_version": "v11-224-exif-7f",
+    "search_artifacts_ready": true
+  },
+  "cases": [
+    {
+      "case": "Q1",
+      "url": "http://127.0.0.1:8011/search",
+      "input_source": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\source_word\\media\\image3.png",
+      "input_sha256": "a2ac1e9b1d30f4b4e864a3c5211735a1169c1e1a65b77efe6527ea867f126a0d",
+      "screenshot": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_khac_phuc_20261203\\figures\\web_results_Q1.png",
+      "screenshot_sha256": "f2a1069a2f1f70fb7f7dfbe5b4482b2a205c156c43fde5a5195f657a5876fbbb",
+      "cards": [
+        {
+          "rank": 1,
+          "image_id": 478,
+          "label": "CARDINALIS CARDINALIS",
+          "score_text": "75.2%",
+          "group_scores": [
+            "86.8%",
+            "81.0%",
+            "54.0%"
+          ]
+        },
+        {
+          "rank": 2,
+          "image_id": 487,
+          "label": "CARDINALIS CARDINALIS",
+          "score_text": "72.0%",
+          "group_scores": [
+            "80.4%",
+            "82.2%",
+            "50.7%"
+          ]
+        },
+        {
+          "rank": 3,
+          "image_id": 493,
+          "label": "CARDINALIS CARDINALIS",
+          "score_text": "71.3%",
+          "group_scores": [
+            "82.3%",
+            "81.7%",
+            "46.2%"
+          ]
+        },
+        {
+          "rank": 4,
+          "image_id": 483,
+          "label": "CARDINALIS CARDINALIS",
+          "score_text": "70.3%",
+          "group_scores": [
+            "82.1%",
+            "76.2%",
+            "48.6%"
+          ]
+        },
+        {
+          "rank": 5,
+          "image_id": 1049,
+          "label": "PYROCEPHALUS RUBINUS",
+          "score_text": "69.4%",
+          "group_scores": [
+            "72.9%",
+            "79.6%",
+            "54.4%"
+          ]
+        }
+      ],
+      "asset_urls": [
+        "/queries/07989400ca8248b4971e742f731a4980/original.png",
+        "/queries/07989400ca8248b4971e742f731a4980/processed.png",
+        "/queries/07989400ca8248b4971e742f731a4980/mask.png"
+      ],
+      "mask_quality": 0.9999999999999999,
+      "flip_horizontal": false,
+      "ui_and_api_same_top5": true,
+      "observed_workflow_ms": 33538.850800003274
+    },
+    {
+      "case": "Q2",
+      "url": "http://127.0.0.1:8011/search",
+      "input_source": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\source_word\\media\\image2.jpg",
+      "input_sha256": "b19bd56f8298953e96ff45bccba8746f1fc6f24f3ec0beac169f5baf8d58aa1c",
+      "screenshot": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_khac_phuc_20261203\\figures\\web_results_Q2.png",
+      "screenshot_sha256": "c53fdee13508d81f5878120872b133c2294d2bb27d8c42a89e14747f9ac2fb5b",
+      "cards": [
+        {
+          "rank": 1,
+          "image_id": 1192,
+          "label": "TREE SWALLOW",
+          "score_text": "58.0%",
+          "group_scores": [
+            "72.3%",
+            "57.0%",
+            "39.9%"
+          ]
+        },
+        {
+          "rank": 2,
+          "image_id": 1169,
+          "label": "TREE SWALLOW",
+          "score_text": "54.4%",
+          "group_scores": [
+            "66.1%",
+            "65.7%",
+            "27.5%"
+          ]
+        },
+        {
+          "rank": 3,
+          "image_id": 997,
+          "label": "PARADISE TANAGER",
+          "score_text": "52.8%",
+          "group_scores": [
+            "63.4%",
+            "60.4%",
+            "31.2%"
+          ]
+        },
+        {
+          "rank": 4,
+          "image_id": 979,
+          "label": "PARADISE TANAGER",
+          "score_text": "52.8%",
+          "group_scores": [
+            "51.6%",
+            "56.2%",
+            "51.1%"
+          ]
+        },
+        {
+          "rank": 5,
+          "image_id": 1344,
+          "label": "WOODLAND KINGFISHER",
+          "score_text": "51.7%",
+          "group_scores": [
+            "58.1%",
+            "56.4%",
+            "38.4%"
+          ]
+        }
+      ],
+      "asset_urls": [
+        "/queries/8d3c9cff649147838400df650d9f0765/original.png",
+        "/queries/8d3c9cff649147838400df650d9f0765/processed.png",
+        "/queries/8d3c9cff649147838400df650d9f0765/mask.png"
+      ],
+      "mask_quality": 0.9999999999999999,
+      "flip_horizontal": false,
+      "ui_and_api_same_top5": true,
+      "observed_workflow_ms": 17400.682899999083
+    },
+    {
+      "case": "Q3",
+      "url": "http://127.0.0.1:8011/search",
+      "input_source": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\source_word\\media\\image4.jpg",
+      "input_sha256": "4b66c8021e9f1648d422cf72c62f61fd286d6a698bb01b482b716245d73c175c",
+      "screenshot": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_khac_phuc_20261203\\figures\\web_results_Q3.png",
+      "screenshot_sha256": "9ad2408adf7ff3bdcf98da1d3b188834f44a89925cc8750d8e2f5a3a7cdb30ba",
+      "cards": [
+        {
+          "rank": 1,
+          "image_id": 1035,
+          "label": "PINK ROBIN",
+          "score_text": "55.9%",
+          "group_scores": [
+            "34.4%",
+            "80.3%",
+            "60.3%"
+          ]
+        },
+        {
+          "rank": 2,
+          "image_id": 1031,
+          "label": "PINK ROBIN",
+          "score_text": "55.3%",
+          "group_scores": [
+            "45.7%",
+            "78.2%",
+            "45.3%"
+          ]
+        },
+        {
+          "rank": 3,
+          "image_id": 1231,
+          "label": "VIOLET BACKED STARLING",
+          "score_text": "54.9%",
+          "group_scores": [
+            "39.4%",
+            "74.0%",
+            "56.5%"
+          ]
+        },
+        {
+          "rank": 4,
+          "image_id": 1025,
+          "label": "PINK ROBIN",
+          "score_text": "53.9%",
+          "group_scores": [
+            "36.4%",
+            "74.0%",
+            "56.9%"
+          ]
+        },
+        {
+          "rank": 5,
+          "image_id": 1010,
+          "label": "PINK ROBIN",
+          "score_text": "53.9%",
+          "group_scores": [
+            "33.8%",
+            "76.3%",
+            "58.1%"
+          ]
+        }
+      ],
+      "asset_urls": [
+        "/queries/4acf157319304f0aa32e0cdd9ea8ebb7/original.png",
+        "/queries/4acf157319304f0aa32e0cdd9ea8ebb7/processed.png",
+        "/queries/4acf157319304f0aa32e0cdd9ea8ebb7/mask.png"
+      ],
+      "mask_quality": 0.9999999999999999,
+      "flip_horizontal": false,
+      "ui_and_api_same_top5": true,
+      "observed_workflow_ms": 18533.457199999248
+    },
+    {
+      "case": "Q4",
+      "url": "http://127.0.0.1:8011/search",
+      "input_source": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\source_word\\media\\image8.jpg",
+      "input_sha256": "79c976da392693270d40b8fb6a6fd2074f1d43071c0bc2540170fe64c3eafb62",
+      "screenshot": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_khac_phuc_20261203\\figures\\web_results_Q4.png",
+      "screenshot_sha256": "1443b9b64e28d59d4cda25120eb97f6dee70592ffe24ec57d2ba9ee5f13a0f08",
+      "cards": [
+        {
+          "rank": 1,
+          "image_id": 558,
+          "label": "CERTHIA AMERICANA",
+          "score_text": "50.8%",
+          "group_scores": [
+            "74.3%",
+            "35.1%",
+            "35.0%"
+          ]
+        },
+        {
+          "rank": 2,
+          "image_id": 821,
+          "label": "HOUSE SPARROW",
+          "score_text": "49.9%",
+          "group_scores": [
+            "71.8%",
+            "29.3%",
+            "41.3%"
+          ]
+        },
+        {
+          "rank": 3,
+          "image_id": 451,
+          "label": "CALIFORNIA QUAIL",
+          "score_text": "48.4%",
+          "group_scores": [
+            "77.2%",
+            "36.1%",
+            "22.3%"
+          ]
+        },
+        {
+          "rank": 4,
+          "image_id": 444,
+          "label": "CALIFORNIA QUAIL",
+          "score_text": "48.1%",
+          "group_scores": [
+            "74.4%",
+            "29.1%",
+            "32.2%"
+          ]
+        },
+        {
+          "rank": 5,
+          "image_id": 1241,
+          "label": "VIOLET BACKED STARLING",
+          "score_text": "48.1%",
+          "group_scores": [
+            "55.2%",
+            "48.3%",
+            "38.3%"
+          ]
+        }
+      ],
+      "asset_urls": [
+        "/queries/f591d79b01a5446bb0f452abdf961030/original.png",
+        "/queries/f591d79b01a5446bb0f452abdf961030/processed.png",
+        "/queries/f591d79b01a5446bb0f452abdf961030/mask.png"
+      ],
+      "mask_quality": 0.9999999999999999,
+      "flip_horizontal": false,
+      "ui_and_api_same_top5": true,
+      "observed_workflow_ms": 16758.705500003998
+    },
+    {
+      "case": "Q5",
+      "url": "http://127.0.0.1:8011/search",
+      "input_source": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\source_word\\media\\image7.jpg",
+      "input_sha256": "0e8650b374664f9aba174c6d2118ac2bd0600f029801d3df3bb21536f6186e79",
+      "screenshot": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_khac_phuc_20261203\\figures\\web_results_Q5.png",
+      "screenshot_sha256": "c24195c8ef1dcff99431a15be9a484d5d00433ac98e2dcea306ba01b47d14eea",
+      "cards": [
+        {
+          "rank": 1,
+          "image_id": 377,
+          "label": "CALIFORNIA QUAIL",
+          "score_text": "55.6%",
+          "group_scores": [
+            "63.8%",
+            "63.2%",
+            "36.9%"
+          ]
+        },
+        {
+          "rank": 2,
+          "image_id": 93,
+          "label": "ANDEAN LAPWING",
+          "score_text": "55.0%",
+          "group_scores": [
+            "62.5%",
+            "60.0%",
+            "39.9%"
+          ]
+        },
+        {
+          "rank": 3,
+          "image_id": 15,
+          "label": "AFRICAN OYSTER CATCHER",
+          "score_text": "54.9%",
+          "group_scores": [
+            "64.6%",
+            "60.0%",
+            "37.0%"
+          ]
+        },
+        {
+          "rank": 4,
+          "image_id": 130,
+          "label": "ANTHUS RUBESCENS",
+          "score_text": "54.1%",
+          "group_scores": [
+            "61.5%",
+            "60.1%",
+            "38.1%"
+          ]
+        },
+        {
+          "rank": 5,
+          "image_id": 1206,
+          "label": "TREE SWALLOW",
+          "score_text": "54.0%",
+          "group_scores": [
+            "60.1%",
+            "57.7%",
+            "42.2%"
+          ]
+        }
+      ],
+      "asset_urls": [
+        "/queries/0f943af674854cec8ce95719064da076/original.png",
+        "/queries/0f943af674854cec8ce95719064da076/processed.png",
+        "/queries/0f943af674854cec8ce95719064da076/mask.png"
+      ],
+      "mask_quality": 0.9999999999999999,
+      "flip_horizontal": false,
+      "ui_and_api_same_top5": true,
+      "observed_workflow_ms": 13668.033899986767
+    }
+  ]
+}

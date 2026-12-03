@@ -1,0 +1,293 @@
+{
+  "gallery": 1402,
+  "groups": 33,
+  "named_groups": 32,
+  "unresolved_groups": [
+    {
+      "metadata": "0872",
+      "n": 19,
+      "known_name": false,
+      "P5": 0.6947368421052632,
+      "mAP5": 0.6271929824561404,
+      "Hit1": 0.7894736842105263,
+      "Hit5": 0.8947368421052632
+    }
+  ],
+  "named_valid_queries": 1383,
+  "all_valid_queries": 1402,
+  "random_P5": {
+    "named_metadata": 0.038310616887121736,
+    "all_metadata_groups": 0.03796554529523949
+  },
+  "exact_source_folder_match": true,
+  "independent_checks": 30,
+  "max_score_error": 3.3306690738754696e-16,
+  "vectorized_times_ms": [
+    11.301299993647262,
+    10.75489999493584,
+    9.529699993436225,
+    9.89129999652505,
+    9.969000006094575,
+    10.151099995709956,
+    10.098900005687028,
+    9.941199998138472,
+    9.806800007936545,
+    9.684199991170317
+  ],
+  "vectorized_mean_ms": 10.112839998328127,
+  "summary": [
+    {
+      "configuration": "Color",
+      "cohort": "named_metadata",
+      "N": 1383,
+      "P5": 0.48821402747650033,
+      "mAP5": 0.4341431670281996,
+      "Hit1": 0.5979754157628344,
+      "Hit5": 0.8047722342733189
+    },
+    {
+      "configuration": "Color",
+      "cohort": "all_metadata_groups",
+      "N": 1402,
+      "P5": 0.4880171184022825,
+      "mAP5": 0.43430575368521157,
+      "Hit1": 0.5970042796005706,
+      "Hit5": 0.8031383737517832
+    },
+    {
+      "configuration": "Texture",
+      "cohort": "named_metadata",
+      "N": 1383,
+      "P5": 0.5603759942154736,
+      "mAP5": 0.4982212581344902,
+      "Hit1": 0.6464208242950108,
+      "Hit5": 0.8568329718004338
+    },
+    {
+      "configuration": "Texture",
+      "cohort": "all_metadata_groups",
+      "N": 1402,
+      "P5": 0.556490727532097,
+      "mAP5": 0.49418212077983825,
+      "Hit1": 0.644793152639087,
+      "Hit5": 0.855206847360913
+    },
+    {
+      "configuration": "Shape",
+      "cohort": "named_metadata",
+      "N": 1383,
+      "P5": 0.5391178597252351,
+      "mAP5": 0.4800506146059292,
+      "Hit1": 0.6630513376717281,
+      "Hit5": 0.8582791033984093
+    },
+    {
+      "configuration": "Shape",
+      "cohort": "all_metadata_groups",
+      "N": 1402,
+      "P5": 0.5375178316690443,
+      "mAP5": 0.4777627199239182,
+      "Hit1": 0.6604850213980028,
+      "Hit5": 0.8580599144079886
+    },
+    {
+      "configuration": "C+T",
+      "cohort": "named_metadata",
+      "N": 1383,
+      "P5": 0.7032537960954446,
+      "mAP5": 0.6592022174017836,
+      "Hit1": 0.7968185104844541,
+      "Hit5": 0.928416485900217
+    },
+    {
+      "configuration": "C+T",
+      "cohort": "all_metadata_groups",
+      "N": 1402,
+      "P5": 0.7015691868758915,
+      "mAP5": 0.65726343319068,
+      "Hit1": 0.7945791726105563,
+      "Hit5": 0.927960057061341
+    },
+    {
+      "configuration": "C+S",
+      "cohort": "named_metadata",
+      "N": 1383,
+      "P5": 0.6885032537960954,
+      "mAP5": 0.6413641841407568,
+      "Hit1": 0.7903109182935647,
+      "Hit5": 0.9320318148951554
+    },
+    {
+      "configuration": "C+S",
+      "cohort": "all_metadata_groups",
+      "N": 1402,
+      "P5": 0.6887303851640514,
+      "mAP5": 0.6416785544460294,
+      "Hit1": 0.7902995720399429,
+      "Hit5": 0.9315263908701854
+    },
+    {
+      "configuration": "T+S",
+      "cohort": "named_metadata",
+      "N": 1383,
+      "P5": 0.7259580621836587,
+      "mAP5": 0.685056640154254,
+      "Hit1": 0.8134490238611713,
+      "Hit5": 0.9342010122921186
+    },
+    {
+      "configuration": "T+S",
+      "cohort": "all_metadata_groups",
+      "N": 1402,
+      "P5": 0.7219686162624822,
+      "mAP5": 0.6800332857822159,
+      "Hit1": 0.8081312410841655,
+      "Hit5": 0.9329529243937232
+    },
+    {
+      "configuration": "C+T+S",
+      "cohort": "named_metadata",
+      "N": 1383,
+      "P5": 0.8,
+      "mAP5": 0.76646902868161,
+      "Hit1": 0.8806941431670282,
+      "Hit5": 0.9645697758496024
+    },
+    {
+      "configuration": "C+T+S",
+      "cohort": "all_metadata_groups",
+      "N": 1402,
+      "P5": 0.7985734664764623,
+      "mAP5": 0.7645815501664289,
+      "Hit1": 0.8794579172610556,
+      "Hit5": 0.963623395149786
+    },
+    {
+      "configuration": "global_hsv",
+      "cohort": "named_metadata",
+      "N": 1383,
+      "P5": 0.4818510484454085,
+      "mAP5": 0.4265509761388286,
+      "Hit1": 0.584237165582068,
+      "Hit5": 0.7975415762834418
+    },
+    {
+      "configuration": "global_hsv",
+      "cohort": "all_metadata_groups",
+      "N": 1402,
+      "P5": 0.4817403708987162,
+      "mAP5": 0.4268592486923443,
+      "Hit1": 0.5841654778887304,
+      "Hit5": 0.7960057061340942
+    },
+    {
+      "configuration": "spatial_hsv",
+      "cohort": "named_metadata",
+      "N": 1383,
+      "P5": 0.4795372378886479,
+      "mAP5": 0.4244950590503736,
+      "Hit1": 0.579175704989154,
+      "Hit5": 0.7932031814895155
+    },
+    {
+      "configuration": "spatial_hsv",
+      "cohort": "all_metadata_groups",
+      "N": 1402,
+      "P5": 0.479172610556348,
+      "mAP5": 0.4242391821207798,
+      "Hit1": 0.579885877318117,
+      "Hit5": 0.7924393723252496
+    },
+    {
+      "configuration": "glcm",
+      "cohort": "named_metadata",
+      "N": 1383,
+      "P5": 0.28228488792480116,
+      "mAP5": 0.2171053265847192,
+      "Hit1": 0.34273318872017355,
+      "Hit5": 0.6384671005061461
+    },
+    {
+      "configuration": "glcm",
+      "cohort": "all_metadata_groups",
+      "N": 1402,
+      "P5": 0.28088445078459345,
+      "mAP5": 0.2159961959106039,
+      "Hit1": 0.34165477888730383,
+      "Hit5": 0.6362339514978602
+    },
+    {
+      "configuration": "gabor",
+      "cohort": "named_metadata",
+      "N": 1383,
+      "P5": 0.5169920462762111,
+      "mAP5": 0.45636538925042175,
+      "Hit1": 0.6030368763557483,
+      "Hit5": 0.8308026030368764
+    },
+    {
+      "configuration": "gabor",
+      "cohort": "all_metadata_groups",
+      "N": 1402,
+      "P5": 0.5134094151212553,
+      "mAP5": 0.4525772705658583,
+      "Hit1": 0.6005706134094151,
+      "Hit5": 0.8295292439372325
+    },
+    {
+      "configuration": "silhouette",
+      "cohort": "named_metadata",
+      "N": 1383,
+      "P5": 0.4857556037599422,
+      "mAP5": 0.42294287780188,
+      "Hit1": 0.5979754157628344,
+      "Hit5": 0.8235719450469993
+    },
+    {
+      "configuration": "silhouette",
+      "cohort": "all_metadata_groups",
+      "N": 1402,
+      "P5": 0.48345221112696146,
+      "mAP5": 0.4206181645268664,
+      "Hit1": 0.5977175463623395,
+      "Hit5": 0.8231098430813124
+    },
+    {
+      "configuration": "hu",
+      "cohort": "named_metadata",
+      "N": 1383,
+      "P5": 0.21619667389732466,
+      "mAP5": 0.1507278862376476,
+      "Hit1": 0.25668835864063627,
+      "Hit5": 0.5704989154013015
+    },
+    {
+      "configuration": "hu",
+      "cohort": "all_metadata_groups",
+      "N": 1402,
+      "P5": 0.21569186875891583,
+      "mAP5": 0.15007845934379455,
+      "Hit1": 0.2553495007132668,
+      "Hit5": 0.5706134094151213
+    },
+    {
+      "configuration": "hog",
+      "cohort": "named_metadata",
+      "N": 1383,
+      "P5": 0.59117859725235,
+      "mAP5": 0.5396890817064354,
+      "Hit1": 0.702819956616052,
+      "Hit5": 0.8792480115690527
+    },
+    {
+      "configuration": "hog",
+      "cohort": "all_metadata_groups",
+      "N": 1402,
+      "P5": 0.5874465049928672,
+      "mAP5": 0.5357703281027105,
+      "Hit1": 0.7011412268188303,
+      "Hit5": 0.8787446504992867
+    }
+  ],
+  "protocol": "Fixed stored gallery and scaler/p95. Stored-vector leave-one-out; exclude exact ID, q=1 controlled, stable ID ties. Relevance uses supplied metadata, not expert taxonomy or appearance. Primary excludes unresolved numeric query labels only; gallery remains 1402. No fit/tuning or production changes."
+}

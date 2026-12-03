@@ -1,0 +1,794 @@
+[
+  {
+    "case_id": "Q1",
+    "title": "Chim đỏ có mào",
+    "source": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\source_word\\media\\image3.png",
+    "status": "ok",
+    "provenance": "Lần truy vấn đã kiểm chứng trong báo cáo trước",
+    "top5": [
+      {
+        "rank": 1,
+        "image_id": 478,
+        "file_name": "084b1bd9eaed496eb21bdfd944fd1c05.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\Cardinalis cardinalis\\084b1bd9eaed496eb21bdfd944fd1c05.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\Cardinalis cardinalis\\084b1bd9eaed496eb21bdfd944fd1c05.png",
+        "species": "Cardinalis cardinalis",
+        "original_width": 1024,
+        "original_height": 675,
+        "descriptor_distances": {
+          "global_hsv": 0.10990416637480019,
+          "spatial_hsv": 0.2151816197418519,
+          "glcm": 1.970733302271797,
+          "gabor": 2.237397699656444,
+          "silhouette": 1.451223133768331,
+          "hu": 1.2262241273667025,
+          "hog": 6.191738329327124
+        },
+        "group_distances": {
+          "color": 0.12043191171150536,
+          "texture": 2.1840648201795148,
+          "shape": 2.282015968328751
+        },
+        "normalized_distances": {
+          "color": 0.1317090647980663,
+          "texture": 0.1902754538572821,
+          "shape": 0.46044953443388825
+        },
+        "group_contributions": {
+          "color": 0.052683625919226526,
+          "texture": 0.05708263615718463,
+          "shape": 0.13813486033016648
+        },
+        "weights": {
+          "color": 0.4000000000000001,
+          "texture": 0.30000000000000004,
+          "shape": 0.3
+        },
+        "similarity": 0.7520988775934223,
+        "group_similarities": {
+          "color": 0.8682909352019337,
+          "texture": 0.8097245461427179,
+          "shape": 0.5395504655661117
+        }
+      },
+      {
+        "rank": 2,
+        "image_id": 487,
+        "file_name": "69623d32c26344ff8857696bc05d298e.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\Cardinalis cardinalis\\69623d32c26344ff8857696bc05d298e.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\Cardinalis cardinalis\\69623d32c26344ff8857696bc05d298e.png",
+        "species": "Cardinalis cardinalis",
+        "original_width": 1024,
+        "original_height": 681,
+        "descriptor_distances": {
+          "global_hsv": 0.1776693553025362,
+          "spatial_hsv": 0.18886893239524216,
+          "glcm": 1.739812390534707,
+          "gabor": 2.116829396697486,
+          "silhouette": 1.4387148823499785,
+          "hu": 2.3864489882357436,
+          "hog": 6.5039975610835095
+        },
+        "group_distances": {
+          "color": 0.1787893130118068,
+          "texture": 2.0414259954649303,
+          "shape": 2.4452391751105904
+        },
+        "normalized_distances": {
+          "color": 0.1955310089993711,
+          "texture": 0.1778487772955461,
+          "shape": 0.4933835938859548
+        },
+        "group_contributions": {
+          "color": 0.07821240359974845,
+          "texture": 0.05335463318866384,
+          "shape": 0.14801507816578643
+        },
+        "weights": {
+          "color": 0.4000000000000001,
+          "texture": 0.30000000000000004,
+          "shape": 0.3
+        },
+        "similarity": 0.7204178850458013,
+        "group_similarities": {
+          "color": 0.8044689910006289,
+          "texture": 0.8221512227044538,
+          "shape": 0.5066164061140452
+        }
+      },
+      {
+        "rank": 3,
+        "image_id": 493,
+        "file_name": "c70e620ad3184c0b9730122e9527c93d.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\Cardinalis cardinalis\\c70e620ad3184c0b9730122e9527c93d.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\Cardinalis cardinalis\\c70e620ad3184c0b9730122e9527c93d.png",
+        "species": "Cardinalis cardinalis",
+        "original_width": 1024,
+        "original_height": 863,
+        "descriptor_distances": {
+          "global_hsv": 0.15846849727248066,
+          "spatial_hsv": 0.1961877966598994,
+          "glcm": 1.8940200932147089,
+          "gabor": 2.1583161355297174,
+          "silhouette": 1.8463840096612656,
+          "hu": 1.867469773435806,
+          "hog": 6.3814856900213615
+        },
+        "group_distances": {
+          "color": 0.16224042721122253,
+          "texture": 2.105456927066716,
+          "shape": 2.6648108885035366
+        },
+        "normalized_distances": {
+          "color": 0.17743249805431296,
+          "texture": 0.183427144044951,
+          "shape": 0.5376872686234614
+        },
+        "group_contributions": {
+          "color": 0.0709729992217252,
+          "texture": 0.05502814321348531,
+          "shape": 0.1613061805870384
+        },
+        "weights": {
+          "color": 0.4000000000000001,
+          "texture": 0.30000000000000004,
+          "shape": 0.3
+        },
+        "similarity": 0.7126926769777511,
+        "group_similarities": {
+          "color": 0.8225675019456871,
+          "texture": 0.816572855955049,
+          "shape": 0.4623127313765386
+        }
+      },
+      {
+        "rank": 4,
+        "image_id": 483,
+        "file_name": "3c1f8dfb99df41cfac207dc26609d4ad.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\Cardinalis cardinalis\\3c1f8dfb99df41cfac207dc26609d4ad.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\Cardinalis cardinalis\\3c1f8dfb99df41cfac207dc26609d4ad.png",
+        "species": "Cardinalis cardinalis",
+        "original_width": 1024,
+        "original_height": 585,
+        "descriptor_distances": {
+          "global_hsv": 0.15967783026149204,
+          "spatial_hsv": 0.19623321830302562,
+          "glcm": 2.269897476007279,
+          "gabor": 2.8445277706445005,
+          "silhouette": 1.55034333395058,
+          "hu": 1.773360957216829,
+          "hog": 6.973321826102846
+        },
+        "group_distances": {
+          "color": 0.16333336906564538,
+          "texture": 2.729601711717056,
+          "shape": 2.548781224864613
+        },
+        "normalized_distances": {
+          "color": 0.17862778215699773,
+          "texture": 0.23780255958881652,
+          "shape": 0.5142755987032944
+        },
+        "group_contributions": {
+          "color": 0.07145111286279911,
+          "texture": 0.07134076787664496,
+          "shape": 0.15428267961098832
+        },
+        "weights": {
+          "color": 0.4000000000000001,
+          "texture": 0.30000000000000004,
+          "shape": 0.3
+        },
+        "similarity": 0.7029254396495677,
+        "group_similarities": {
+          "color": 0.8213722178430023,
+          "texture": 0.7621974404111835,
+          "shape": 0.4857244012967056
+        }
+      },
+      {
+        "rank": 5,
+        "image_id": 1049,
+        "file_name": "4c0c3c37480044bd8743fdc9dfaddcd9.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\Pyrocephalus rubinus\\4c0c3c37480044bd8743fdc9dfaddcd9.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\Pyrocephalus rubinus\\4c0c3c37480044bd8743fdc9dfaddcd9.png",
+        "species": "Pyrocephalus rubinus",
+        "original_width": 1024,
+        "original_height": 680,
+        "descriptor_distances": {
+          "global_hsv": 0.26032482603721185,
+          "spatial_hsv": 0.13538580019740548,
+          "glcm": 1.2322927651015252,
+          "gabor": 2.620802082126139,
+          "silhouette": 1.4605039881541106,
+          "hu": 1.3510327512559188,
+          "hog": 5.951011136806422
+        },
+        "group_distances": {
+          "color": 0.2478309234532312,
+          "texture": 2.3431002187212164,
+          "shape": 2.2578481512217072
+        },
+        "normalized_distances": {
+          "color": 0.27103762360145156,
+          "texture": 0.2041305978792479,
+          "shape": 0.45557311801539524
+        },
+        "group_contributions": {
+          "color": 0.10841504944058064,
+          "texture": 0.061239179363774376,
+          "shape": 0.13667193540461856
+        },
+        "weights": {
+          "color": 0.4000000000000001,
+          "texture": 0.30000000000000004,
+          "shape": 0.3
+        },
+        "similarity": 0.6936738357910264,
+        "group_similarities": {
+          "color": 0.7289623763985484,
+          "texture": 0.7958694021207521,
+          "shape": 0.5444268819846048
+        }
+      }
+    ],
+    "quality": {
+      "valid": true,
+      "object_ratio": 0.17280210069181437,
+      "num_components": 1,
+      "touches_border": false,
+      "quality_score": 0.9999999999999999
+    },
+    "flip_horizontal": false
+  },
+  {
+    "case_id": "Q2",
+    "title": "Chim có màu xanh nổi bật",
+    "source": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\source_word\\media\\image2.jpg",
+    "sha256": "b19bd56f8298953e96ff45bccba8746f1fc6f24f3ec0beac169f5baf8d58aa1c",
+    "provenance": "Media của Word nguồn; truy vấn bổ sung, không phải tập test độc lập",
+    "flip_horizontal": false,
+    "status": "ok",
+    "top5": [
+      {
+        "rank": 1,
+        "image_id": 1192,
+        "file_name": "train_77482.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\TREE SWALLOW\\train_77482.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\TREE SWALLOW\\train_77482.png",
+        "species": "TREE SWALLOW",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.5801364683936026,
+        "group_similarities": {
+          "color": 0.7234149410535221,
+          "texture": 0.5704541612254315,
+          "shape": 0.39878081201521454
+        }
+      },
+      {
+        "rank": 2,
+        "image_id": 1169,
+        "file_name": "train_77429.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\TREE SWALLOW\\train_77429.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\TREE SWALLOW\\train_77429.png",
+        "species": "TREE SWALLOW",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.543933873136534,
+        "group_similarities": {
+          "color": 0.6605898449002057,
+          "texture": 0.6568437809906424,
+          "shape": 0.2754826695975301
+        }
+      },
+      {
+        "rank": 3,
+        "image_id": 997,
+        "file_name": "train_60722.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\PARADISE TANAGER\\train_60722.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\PARADISE TANAGER\\train_60722.png",
+        "species": "PARADISE TANAGER",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.5280662486076413,
+        "group_similarities": {
+          "color": 0.6336572830185008,
+          "texture": 0.6035026494092267,
+          "shape": 0.3118418019249103
+        }
+      },
+      {
+        "rank": 4,
+        "image_id": 979,
+        "file_name": "train_60638.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\PARADISE TANAGER\\train_60638.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\PARADISE TANAGER\\train_60638.png",
+        "species": "PARADISE TANAGER",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.5279834984297157,
+        "group_similarities": {
+          "color": 0.515700713974427,
+          "texture": 0.5617657540864587,
+          "shape": 0.5105782887133581
+        }
+      },
+      {
+        "rank": 5,
+        "image_id": 1344,
+        "file_name": "train_83551.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\WOODLAND KINGFISHER\\train_83551.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\WOODLAND KINGFISHER\\train_83551.png",
+        "species": "WOODLAND KINGFISHER",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.5168921651228221,
+        "group_similarities": {
+          "color": 0.5813799684021014,
+          "texture": 0.5636927350217255,
+          "shape": 0.3841078575182132
+        }
+      }
+    ],
+    "quality": {
+      "valid": true,
+      "object_ratio": 0.20086669921875,
+      "num_components": 1,
+      "touches_border": false,
+      "quality_score": 0.9999999999999999
+    },
+    "rank_ms": 158.81690000242088,
+    "raw_shape": [
+      384,
+      384,
+      3
+    ],
+    "processed_shape": [
+      224,
+      224,
+      3
+    ],
+    "elapsed_ms": 21336.06420000433
+  },
+  {
+    "case_id": "Q3",
+    "title": "Chim có nhiều mảng màu",
+    "source": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\source_word\\media\\image4.jpg",
+    "sha256": "4b66c8021e9f1648d422cf72c62f61fd286d6a698bb01b482b716245d73c175c",
+    "provenance": "Media của Word nguồn; truy vấn bổ sung, không phải tập test độc lập",
+    "flip_horizontal": false,
+    "status": "ok",
+    "top5": [
+      {
+        "rank": 1,
+        "image_id": 1035,
+        "file_name": "train_61970.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\PINK ROBIN\\train_61970.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\PINK ROBIN\\train_61970.png",
+        "species": "PINK ROBIN",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.5594961359030246,
+        "group_similarities": {
+          "color": 0.34429411617050565,
+          "texture": 0.8027975555362898,
+          "shape": 0.6031307425797847
+        }
+      },
+      {
+        "rank": 2,
+        "image_id": 1031,
+        "file_name": "train_61949.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\PINK ROBIN\\train_61949.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\PINK ROBIN\\train_61949.png",
+        "species": "PINK ROBIN",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.5531271191239461,
+        "group_similarities": {
+          "color": 0.45677334736156205,
+          "texture": 0.7818642435181128,
+          "shape": 0.4528616904129582
+        }
+      },
+      {
+        "rank": 3,
+        "image_id": 1231,
+        "file_name": "train_79564.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\VIOLET BACKED STARLING\\train_79564.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\VIOLET BACKED STARLING\\train_79564.png",
+        "species": "VIOLET BACKED STARLING",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.5490600919051547,
+        "group_similarities": {
+          "color": 0.3935521351071688,
+          "texture": 0.7400166860102783,
+          "shape": 0.5654474401973457
+        }
+      },
+      {
+        "rank": 4,
+        "image_id": 1025,
+        "file_name": "train_61922.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\PINK ROBIN\\train_61922.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\PINK ROBIN\\train_61922.png",
+        "species": "PINK ROBIN",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.5385872347457105,
+        "group_similarities": {
+          "color": 0.36442801119167334,
+          "texture": 0.7401672459500752,
+          "shape": 0.5692195216133953
+        }
+      },
+      {
+        "rank": 5,
+        "image_id": 1010,
+        "file_name": "train_61867.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\PINK ROBIN\\train_61867.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\PINK ROBIN\\train_61867.png",
+        "species": "PINK ROBIN",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.5385591922320256,
+        "group_similarities": {
+          "color": 0.3383517839075959,
+          "texture": 0.7627588387924196,
+          "shape": 0.5813027567708714
+        }
+      }
+    ],
+    "quality": {
+      "valid": true,
+      "object_ratio": 0.1640964084201389,
+      "num_components": 1,
+      "touches_border": false,
+      "quality_score": 0.9999999999999999
+    },
+    "rank_ms": 190.73049999133218,
+    "raw_shape": [
+      384,
+      384,
+      3
+    ],
+    "processed_shape": [
+      224,
+      224,
+      3
+    ],
+    "elapsed_ms": 965.1640000083717
+  },
+  {
+    "case_id": "Q4",
+    "title": "Chim có hoa văn sọc",
+    "source": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\source_word\\media\\image8.jpg",
+    "sha256": "79c976da392693270d40b8fb6a6fd2074f1d43071c0bc2540170fe64c3eafb62",
+    "provenance": "Media của Word nguồn; truy vấn bổ sung, không phải tập test độc lập",
+    "flip_horizontal": false,
+    "status": "ok",
+    "top5": [
+      {
+        "rank": 1,
+        "image_id": 558,
+        "file_name": "2e3763188f9e4b86bb98ce7f402ac369.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\Certhia americana\\2e3763188f9e4b86bb98ce7f402ac369.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\Certhia americana\\2e3763188f9e4b86bb98ce7f402ac369.png",
+        "species": "Certhia americana",
+        "original_width": 600,
+        "original_height": 456,
+        "similarity": 0.5077096609734396,
+        "group_similarities": {
+          "color": 0.7432449980128353,
+          "texture": 0.3509260358004589,
+          "shape": 0.350446170093893
+        }
+      },
+      {
+        "rank": 2,
+        "image_id": 821,
+        "file_name": "train_46528.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\HOUSE SPARROW\\train_46528.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\HOUSE SPARROW\\train_46528.png",
+        "species": "HOUSE SPARROW",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.4988126858843406,
+        "group_similarities": {
+          "color": 0.7176883117478863,
+          "texture": 0.2930448497880126,
+          "shape": 0.41274635416260785
+        }
+      },
+      {
+        "rank": 3,
+        "image_id": 451,
+        "file_name": "train_19661.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\CALIFORNIA QUAIL\\train_19661.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\CALIFORNIA QUAIL\\train_19661.png",
+        "species": "CALIFORNIA QUAIL",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.4839045777721567,
+        "group_similarities": {
+          "color": 0.7716889138647578,
+          "texture": 0.36142285932811336,
+          "shape": 0.22267384809273194
+        }
+      },
+      {
+        "rank": 4,
+        "image_id": 444,
+        "file_name": "train_19643.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\CALIFORNIA QUAIL\\train_19643.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\CALIFORNIA QUAIL\\train_19643.png",
+        "species": "CALIFORNIA QUAIL",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.4813015664587864,
+        "group_similarities": {
+          "color": 0.743766321899149,
+          "texture": 0.29082663044977597,
+          "shape": 0.32182349521398024
+        }
+      },
+      {
+        "rank": 5,
+        "image_id": 1241,
+        "file_name": "train_79619.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\VIOLET BACKED STARLING\\train_79619.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\VIOLET BACKED STARLING\\train_79619.png",
+        "species": "VIOLET BACKED STARLING",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.4805206901498381,
+        "group_similarities": {
+          "color": 0.5517378941747622,
+          "texture": 0.4826987723512637,
+          "shape": 0.3833863359151808
+        }
+      }
+    ],
+    "quality": {
+      "valid": true,
+      "object_ratio": 0.19209798177083334,
+      "num_components": 1,
+      "touches_border": false,
+      "quality_score": 0.9999999999999999
+    },
+    "rank_ms": 181.4159999921685,
+    "raw_shape": [
+      384,
+      384,
+      3
+    ],
+    "processed_shape": [
+      224,
+      224,
+      3
+    ],
+    "elapsed_ms": 944.2704000102822
+  },
+  {
+    "case_id": "Q5",
+    "title": "Chim cổ và chân dài",
+    "source": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\source_word\\media\\image7.jpg",
+    "sha256": "0e8650b374664f9aba174c6d2118ac2bd0600f029801d3df3bb21536f6186e79",
+    "provenance": "Media của Word nguồn; truy vấn bổ sung, không phải tập test độc lập",
+    "flip_horizontal": false,
+    "status": "ok",
+    "top5": [
+      {
+        "rank": 1,
+        "image_id": 377,
+        "file_name": "19867849634141379ff3eaa247987073.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\CALIFORNIA QUAIL\\19867849634141379ff3eaa247987073.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\CALIFORNIA QUAIL\\19867849634141379ff3eaa247987073.png",
+        "species": "CALIFORNIA QUAIL",
+        "original_width": 384,
+        "original_height": 384,
+        "similarity": 0.5555231053160107,
+        "group_similarities": {
+          "color": 0.6381849157398733,
+          "texture": 0.6315555132379661,
+          "shape": 0.36927495016223866
+        }
+      },
+      {
+        "rank": 2,
+        "image_id": 93,
+        "file_name": "train_04413.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\ANDEAN LAPWING\\train_04413.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\ANDEAN LAPWING\\train_04413.png",
+        "species": "ANDEAN LAPWING",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.5495562201680106,
+        "group_similarities": {
+          "color": 0.6247047906968253,
+          "texture": 0.5998740086546371,
+          "shape": 0.39904033764296465
+        }
+      },
+      {
+        "rank": 3,
+        "image_id": 15,
+        "file_name": "train_00980.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\AFRICAN OYSTER CATCHER\\train_00980.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\AFRICAN OYSTER CATCHER\\train_00980.png",
+        "species": "AFRICAN OYSTER CATCHER",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.5493600164064936,
+        "group_similarities": {
+          "color": 0.6461047324230992,
+          "texture": 0.5997778448109948,
+          "shape": 0.36994923331318497
+        }
+      },
+      {
+        "rank": 4,
+        "image_id": 130,
+        "file_name": "39523537907e44d89a8a822bec33102b.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\Anthus rubescens\\39523537907e44d89a8a822bec33102b.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\Anthus rubescens\\39523537907e44d89a8a822bec33102b.png",
+        "species": "Anthus rubescens",
+        "original_width": 1024,
+        "original_height": 697,
+        "similarity": 0.5405060575210199,
+        "group_similarities": {
+          "color": 0.6152297628803127,
+          "texture": 0.6006633157302202,
+          "shape": 0.3807171921660958
+        }
+      },
+      {
+        "rank": 5,
+        "image_id": 1206,
+        "file_name": "train_77541.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\TREE SWALLOW\\train_77541.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\TREE SWALLOW\\train_77541.png",
+        "species": "TREE SWALLOW",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.5403894850149823,
+        "group_similarities": {
+          "color": 0.6013551620984992,
+          "texture": 0.5771154601515238,
+          "shape": 0.4223759404337518
+        }
+      }
+    ],
+    "quality": {
+      "valid": true,
+      "object_ratio": 0.13447401258680555,
+      "num_components": 1,
+      "touches_border": false,
+      "quality_score": 0.9999999999999999
+    },
+    "rank_ms": 172.87999999825843,
+    "raw_shape": [
+      384,
+      384,
+      3
+    ],
+    "processed_shape": [
+      224,
+      224,
+      3
+    ],
+    "elapsed_ms": 1043.7299000041094
+  },
+  {
+    "case_id": "Q6",
+    "title": "Chim thân tròn, hoa văn dày",
+    "source": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\source_word\\media\\image13.jpg",
+    "sha256": "136711669cefdeb4a907d6fc3a70b67761aa341c988a06591643ccf348d4d5c6",
+    "provenance": "Media của Word nguồn; truy vấn bổ sung, không phải tập test độc lập",
+    "flip_horizontal": false,
+    "status": "ok",
+    "top5": [
+      {
+        "rank": 1,
+        "image_id": 378,
+        "file_name": "2240060f5c8f4ed688b00f3aa5a869bf.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\CALIFORNIA QUAIL\\2240060f5c8f4ed688b00f3aa5a869bf.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\CALIFORNIA QUAIL\\2240060f5c8f4ed688b00f3aa5a869bf.png",
+        "species": "CALIFORNIA QUAIL",
+        "original_width": 384,
+        "original_height": 384,
+        "similarity": 1.0,
+        "group_similarities": {
+          "color": 1.0,
+          "texture": 1.0,
+          "shape": 1.0
+        }
+      },
+      {
+        "rank": 2,
+        "image_id": 404,
+        "file_name": "a641f85df5214fb6ace13051176409fa.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\CALIFORNIA QUAIL\\a641f85df5214fb6ace13051176409fa.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\CALIFORNIA QUAIL\\a641f85df5214fb6ace13051176409fa.png",
+        "species": "CALIFORNIA QUAIL",
+        "original_width": 384,
+        "original_height": 384,
+        "similarity": 0.7136119276119008,
+        "group_similarities": {
+          "color": 0.8711519971049513,
+          "texture": 0.8135877047950772,
+          "shape": 0.4035827244379905
+        }
+      },
+      {
+        "rank": 3,
+        "image_id": 416,
+        "file_name": "train_19575.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\CALIFORNIA QUAIL\\train_19575.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\CALIFORNIA QUAIL\\train_19575.png",
+        "species": "CALIFORNIA QUAIL",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.6709790581347986,
+        "group_similarities": {
+          "color": 0.766904242165321,
+          "texture": 0.6360339851750034,
+          "shape": 0.5780238857205642
+        }
+      },
+      {
+        "rank": 4,
+        "image_id": 1110,
+        "file_name": "5fe419e45663401f93cf8b55e879949f.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\Setophaga coronata\\5fe419e45663401f93cf8b55e879949f.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\Setophaga coronata\\5fe419e45663401f93cf8b55e879949f.png",
+        "species": "Setophaga coronata",
+        "original_width": 1024,
+        "original_height": 914,
+        "similarity": 0.6540802203904871,
+        "group_similarities": {
+          "color": 0.8633944949572547,
+          "texture": 0.763719706286373,
+          "shape": 0.26535503507224445
+        }
+      },
+      {
+        "rank": 5,
+        "image_id": 451,
+        "file_name": "train_19661.jpg",
+        "file_path": "D:\\PROJECT\\DATA_SET\\CALIFORNIA QUAIL\\train_19661.jpg",
+        "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\processed_dataset_v2_224\\CALIFORNIA QUAIL\\train_19661.png",
+        "species": "CALIFORNIA QUAIL",
+        "original_width": 224,
+        "original_height": 224,
+        "similarity": 0.6500804950572276,
+        "group_similarities": {
+          "color": 0.6575826897002572,
+          "texture": 0.8075640187554731,
+          "shape": 0.4825940451682762
+        }
+      }
+    ],
+    "quality": {
+      "valid": true,
+      "object_ratio": 0.2907647026909722,
+      "num_components": 1,
+      "touches_border": false,
+      "quality_score": 0.9999999999999999
+    },
+    "rank_ms": 228.75710000516847,
+    "raw_shape": [
+      384,
+      384,
+      3
+    ],
+    "processed_shape": [
+      224,
+      224,
+      3
+    ],
+    "elapsed_ms": 1197.2678000020096
+  }
+]

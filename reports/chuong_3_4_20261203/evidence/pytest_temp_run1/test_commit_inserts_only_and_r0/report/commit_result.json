@@ -1,0 +1,14 @@
+{
+  "inserted_now": 0,
+  "already_present": 1,
+  "batch_size": 1,
+  "total_images": 2,
+  "image_ids": [
+    2
+  ],
+  "original_records_unchanged": true,
+  "production_artifacts_unchanged": true,
+  "feature_version": "v10-224-exif",
+  "processed_directory": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\evidence\\pytest_temp_run1\\test_commit_inserts_only_and_r0\\processed\\new_batch",
+  "committed_at": "2026-12-03T06:43:07.986180+00:00"
+}

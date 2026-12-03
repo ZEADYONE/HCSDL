@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "report": "BIRD_CBIR_CLEAN — academic chapters 3–4",
+  "pages": 52,
+  "editable_equations": 47,
+  "data_tables": 25,
+  "figures": 18,
+  "functional_diagrams": 6,
+  "qualitative_queries": 5,
+  "self_match_excluded_from_main_quality": "Q6 / ID 378",
+  "comparison_rows": 3537,
+  "body_paragraphs_justified": 237,
+  "word_rendered": true,
+  "all_equation_labels_visible": true,
+  "critical_numeric_formula_results_visible": true,
+  "no_detected_page_overflow": true,
+  "native_font_pt": 13,
+  "body_font": "Times New Roman",
+  "equation_font": "Cambria Math",
+  "production_files_unchanged": true,
+  "protected_file_count": 54,
+  "database_unchanged": true,
+  "database_read_only": true,
+  "db_fingerprint": {
+    "images": "cd19a0d5753db5b5f89471005f1bfd24",
+    "image_features": "fdc606b089297c25cf9b7b62f256a6b9"
+  },
+  "original_reports_unchanged": true,
+  "chapters_1_2_unchanged": true,
+  "visual_review": {
+    "page_overview": "All 52 pages in contact sheets",
+    "detail_pages": [
+      4,
+      5,
+      7,
+      19,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      47,
+      48,
+      49,
+      50
+    ],
+    "notes": "Corrected clipped numeric equations and consecutive-table merging; kept short tables and each Top-5 illustration/score table together."
+  },
+  "deliverable_sha256": {
+    "BAO_CAO_CHUONG_3_4_TIEU_LUAN.docx": "999b79c90f42c9125435448b89d921001abcac6f102adb582149d54cf376ce32",
+    "BAO_CAO_CHUONG_3_4_TIEU_LUAN.pdf": "5ff754a732091759b22687f2c8a2e780d64d40aba52b58b0f934854eba44aed6",
+    "BAO_CAO_CHUONG_3_4_TIEU_LUAN.md": "35e5232f97413914e8e3ad111b0dba48dd42719d8e83733043e8542182846939",
+    "PHU_LUC_KY_THUAT.md": "c7874c7f6df3cb86ba86784a19528122418142e25323e6e8f08d1688ba1c102a",
+    "DANH_SACH_DIEU_CHINH.md": "0e0af2726ff71a4b198a8b35b39c765b87be7eb6f040d995cd4a572f2015f6fa"
+  }
+}

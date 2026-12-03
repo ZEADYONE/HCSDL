@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Bird CBIR — Web/API",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "app",
+      "args": ["serve", "--port", "8001"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

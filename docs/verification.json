@@ -1,0 +1,47 @@
+{
+  "verified_at_utc": "2026-10-24T14:14:38.651477+00:00",
+  "project_root": "D:\\PROJECT\\BIRD_CBIR_CLEAN",
+  "database": "bird_cbir_clean",
+  "images": 1784,
+  "features": 1784,
+  "snapshot_vectors_exact": true,
+  "processed_assets_hash_verified": 1784,
+  "saved_artifacts_hash_verified": true,
+  "feature_parity_samples": 8,
+  "top5_exact_ranking_parity_samples": 8,
+  "feature_version": "v8-hu7",
+  "stored_dimensions": 3565,
+  "active_dimensions": 3537,
+  "lbp_score_enabled": false,
+  "tests": {
+    "tests": 36,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "http": {
+    "/": 200,
+    "/api/health": 200,
+    "/api/stats": 200,
+    "/api/images/1": 200,
+    "/api/images/1469": 200,
+    "/api/images/1784": 200,
+    "POST /api/search": {
+      "status": 200,
+      "results": 5,
+      "top1_id": 1469,
+      "top1_similarity": 1.0,
+      "mask_quality": 0.9999999999999999
+    }
+  },
+  "new_gallery_unchanged_after_search": true,
+  "original_protected_files_unchanged": true,
+  "original_database_fingerprint_rechecked": true,
+  "dedicated_venv_created": false,
+  "verification_interpreter": "D:\\PROJECT\\TEST CSDL\\.venv\\Scripts\\python.exe",
+  "notes": [
+    "No re-extraction or scaler/p95 refit during migration.",
+    "HTTP smoke test uses real YOLO11l-seg and the new database.",
+    "Set up the dedicated environment using setup.ps1 before start.ps1."
+  ]
+}

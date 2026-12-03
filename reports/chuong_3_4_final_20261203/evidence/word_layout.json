@@ -1,0 +1,33 @@
+﻿{
+    "docx":  "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_final_20261203\\BAO_CAO_CHUONG_3_4_FINAL.docx",
+    "pdf":  "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_final_20261203\\BAO_CAO_CHUONG_3_4_FINAL.pdf",
+    "pages":  71,
+    "equations":  23,
+    "tables":  81,
+    "indexes":  [
+                    {
+                        "index":  1,
+                        "paragraphs":  62,
+                        "text":  "CHƯƠNG 3. TRIỂN KHAI TRÍCH XUẤT VÀ QUẢN TRỊ CÁC ĐẶC TRƯNG ẢNH CHIM\t5\r3.1. Tổng quan phương pháp triển khai\t5\r3.2. Các công cụ và thư viện sử dụng\t6\r3.3. Tiền xử lý ảnh\t7\r3.3.1. Mục đích tiền xử lý\t7\r3.3.2. Xác định và phân đoạn vùng chim\t8\r3.3.3. Làm sạch và kiểm tra mặt nạ\t10\r3.3.4. Chuẩn hóa kích thước và bố cục ảnh\t11\r3.4. Triển khai trích xuất các bộ đặc trưng\t14\r3.4.1. Global HSV Histogram\t14\r3.4.2. Spatial HSV Histogram\t17\r3.4.3. GLCM\t18\r3.4.4. Gabor\t22\r3.4.5. BBox Silhouette Grid\t26\r3.4.6. Hu Moments\t27\r3.4.7. HOG\t29\r3.5. Chuẩn hóa và tổ chức dữ liệu đặc trưng\t34\r3.6. Xây dựng hệ cơ sở dữ liệu quản trị đặc trưng\t37\r3.6.1. Mục đích và lựa chọn hệ quản trị cơ sở dữ liệu\t37\r3.6.2. Thiết kế lược đồ cơ sở dữ liệu\t37\r3.6.3. Tổ chức lưu trữ các bộ đặc trưng\t39\r3.6.4. Quy trình lưu trữ và quản trị dữ liệu\t40\r3.6.5. Kết quả xây dựng cơ sở dữ liệu\t42\r3.7. Kết luận chương\t43\rCHƯƠNG 4. XÂY DỰNG HỆ THỐNG TÌM KIẾM ẢNH CHIM TƯƠNG ĐỒNG\t44\r4.1. Phát biểu bài toán\t44\r4.2. Sơ đồ khối và quy trình hoạt động\t44\r4.2.1. Sơ đồ khối tổng thể\t44\r4.2.2. Chức năng của từng khối\t45\r4.2.2.1. Khối tiếp nhận ảnh truy vấn\t45\r4.2.2.2. Khối tiền xử lý ảnh\t46\r4.2.2.3. Khối trích xuất đặc trưng\t46\r4.2.2.4. Khối chuẩn hóa đặc trưng\t47\r4.2.2.5. Khối cơ sở dữ liệu ảnh và đặc trưng\t47\r4.2.2.6. Khối so sánh đặc trưng\t48\r4.2.2.7. Khối chuẩn hóa khoảng cách\t48\r4.2.2.8. Khối tính độ tương đồng\t49\r4.2.2.9. Khối xếp hạng\t49\r4.2.2.10. Khối hiển thị kết quả\t49\r4.2.3. Mô tả quy trình hoạt động tổng thể\t50\r4.3. Phương pháp đo khoảng cách giữa các ảnh\t51\r4.3.1. Khoảng cách Chi-square\t51\r4.3.2. Khoảng cách Euclidean\t52\r4.3.3. Khoảng cách của từng nhóm thuộc tính\t52\r4.4. Xác định độ tương đồng tổng hợp\t53\r4.4.1. Chuẩn hóa khoảng cách\t53\r4.4.2. Xác định trọng số các nhóm thuộc tính\t54\r4.4.3. Tính điểm tương đồng\t54\r4.5. Xếp hạng và truy xuất kết quả\t55\r4.6. Minh họa quá trình truy vấn ảnh\t57\r4.6.1. Ảnh truy vấn và kết quả tiền xử lý\t57\r4.6.2. Kết quả trích xuất đặc trưng\t57\r4.6.3. Minh họa tính khoảng cách trực tiếp từ hai vector\t58\r4.6.4. Minh họa tính độ tương đồng tổng hợp\t61\r4.6.5. Kết quả truy xuất Top 5\t63\r4.7. Đánh giá kết quả đạt được\t64\r4.7.1. Đánh giá khả năng đáp ứng bài toán\t64\r4.7.2. Đánh giá chất lượng truy xuất\t64\r4.7.3. Đánh giá hiệu năng\t70\r4.7.4. Ưu điểm và hạn chế\t71\r4.8. Kết luận chương\t71\r"
+                    },
+                    {
+                        "index":  2,
+                        "paragraphs":  19,
+                        "text":  "Hình 3.1. Quy trình trích xuất và lưu trữ các đặc trưng ảnh chim.\t5\rHình 3.2. Các bước tiền xử lý ảnh trước khi trích xuất đặc trưng.\t8\rHình 3.3. Ảnh gốc, mặt nạ được chọn, mặt nạ sạch và ảnh chuẩn hóa của ví dụ truy vấn.\t12\rHình 3.4. Histogram màu ở các giai đoạn xử lý và ba vùng Spatial.\t16\rHình 3.5. Bốn ma trận GLCM được tạo từ các cặp pixel hợp lệ của Q1.\t21\rHình 3.6. Các kernel Gabor và đáp ứng thực tế theo bước sóng, hướng.\t24\rHình 3.7. Mặt nạ sau chuẩn hóa bbox và lưới tỷ lệ chiếm diện tích.\t27\rHình 3.8. Ảnh cường độ sau căn, độ lớn gradient và hình minh họa HOG của Q1.\t32\rHình 3.9. Các bước L2-Hys của một khối thực tế trong dữ liệu minh chứng.\t33\rHình 3.10. Lược đồ quan hệ giữa bảng ảnh và bảng đặc trưng.\t38\rHình 3.11. Tổ chức các bộ đặc trưng trong ba nhóm lưu trữ.\t40\rHình 4.1. Hai luồng xử lý và dữ liệu trao đổi giữa các khối của hệ thống.\t45\rHình 4.2. Quy trình tính độ tương đồng và xếp hạng từ các vector đặc trưng.\t56\rHình 4.3. Ảnh truy vấn Q1 và năm kết quả theo thứ hạng thực tế.\t63\rHình 4.4. Ảnh truy vấn Q2 và Top-5 thực tế.\t66\rHình 4.5. Ảnh truy vấn Q3 và Top-5 thực tế.\t67\rHình 4.6. Ảnh truy vấn Q4 và Top-5 thực tế.\t68\rHình 4.7. Ảnh truy vấn Q5 và Top-5 thực tế.\t69\r"
+                    },
+                    {
+                        "index":  3,
+                        "paragraphs":  28,
+                        "text":  "Bảng 3.1. Vai trò của các công cụ trong hệ thống.\t6\rBảng 3.2. Mười thành phần GLCM trước và sau StandardScaler.\t22\rBảng 3.3. Mean và Std của 18 bộ lọc trước StandardScaler.\t25\rBảng 3.4. Ánh xạ kết quả cv2.moments() với đại lượng Chương 2.\t28\rBảng 3.5. Ba tầng giá trị của bảy Hu trên Q1.\t29\rBảng 3.6. Đối số của skimage.feature.hog() trong hệ thống.\t31\rBảng 3.7. Histogram ô minh họa trước chuẩn hóa khối.\t32\rBảng 3.8. Đối chiếu bộ đặc trưng, Chương 2 và hàm triển khai.\t34\rBảng 3.9. Phân biệt mục đích các phép chuẩn hóa.\t35\rBảng 3.10. Các trường trong bảng images.\t38\rBảng 3.11. Các trường trong bảng image_features.\t39\rBảng 3.12. Ánh xạ bộ đặc trưng vào các vị trí của mảng lưu trữ.\t40\rBảng 4.1. Tóm tắt đầu vào và đầu ra của các khối trong luồng tìm kiếm.\t51\rBảng 4.2. Các mốc p95 dùng chuẩn hóa khoảng cách nhóm.\t53\rBảng 4.3. Những kết quả trung gian đại diện của bảy bộ trên Q1.\t57\rBảng 4.4. Tính Euclidean từ hai vector GLCM thực tế.\t58\rBảng 4.5. Tính Euclidean từ hai vector Hu thực tế.\t59\rBảng 4.6. Một số thành phần Global HSV của Q1 và ảnh 478.\t59\rBảng 4.7. Thành phần Spatial HSV đại diện ở ba vùng.\t60\rBảng 4.8. Một số thành phần Euclidean của ba bộ còn lại.\t61\rBảng 4.9. Điểm thành phần và điểm tổng hợp của Top-5 đối với Q1.\t63\rBảng 4.10. Đóng góp của từng nhóm vào lợi thế của hạng 1 so với hạng 2.\t64\rBảng 4.11. Điểm tương đồng của trường hợp Q2.\t66\rBảng 4.12. Điểm tương đồng của trường hợp Q3.\t67\rBảng 4.13. Điểm tương đồng của trường hợp Q4.\t68\rBảng 4.14. Điểm tương đồng của trường hợp Q5.\t69\rBảng 4.15. Thời gian đo trực tiếp trên hệ thống bảy bộ đặc trưng.\t70\r"
+                    }
+                ],
+    "page_history":  [
+                         71,
+                         71,
+                         71
+                     ],
+    "owned_word_pid":  28996,
+    "existing_user_word_ids":  [
+                                   22744
+                               ]
+}

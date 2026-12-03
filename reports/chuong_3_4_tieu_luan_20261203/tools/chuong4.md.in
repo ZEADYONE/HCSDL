@@ -1,0 +1,265 @@
+# CHƯƠNG 4. XÂY DỰNG HỆ THỐNG TÌM KIẾM ẢNH CHIM TƯƠNG ĐỒNG
+
+## 4.1. Phát biểu bài toán
+
+Hệ thống nhận một ảnh chim làm truy vấn và tìm trong tập ảnh đã lưu những ảnh có nội dung gần nhất theo màu sắc, kết cấu và hình dạng. Kết quả là năm ảnh được sắp giảm dần theo điểm tương đồng. Ảnh truy vấn có thể cùng hoặc khác loài với các ảnh đang có; tên loài không được sử dụng làm điều kiện lọc hoặc thành phần tính điểm.
+
+Sự tương đồng ở đây được xác định trên các biểu diễn số đã xây dựng ở Chương 3. Hai ảnh khác loài vẫn có thể đứng gần nhau nếu có màu lông, cấu trúc bề mặt và hình thể tương tự. Ngược lại, cùng loài nhưng khác giới tính, ánh sáng hoặc tư thế có thể có khoảng cách lớn. Mục tiêu là tìm kiếm dựa trên nội dung, không thay thế việc nhận dạng hay phân loại sinh học.
+
+Để so sánh có ý nghĩa, ảnh truy vấn trải qua cùng quy trình tiền xử lý, trích xuất và chuẩn hóa với tập ảnh lưu trữ. Tham số thống kê đã xác định từ tập lưu trữ được sử dụng lại cho truy vấn, không được tính riêng theo mỗi ảnh mới.
+
+## 4.2. Sơ đồ khối và quy trình hoạt động
+
+### 4.2.1. Sơ đồ khối tổng thể
+
+![Hình 4.1. Hai luồng chuẩn bị dữ liệu và tìm kiếm ảnh trong hệ thống.](figures/04_01_tong_the.png)
+
+Luồng chuẩn bị dữ liệu chuyển ảnh thu thập thành các vector đã chuẩn hóa và liên kết chúng với ảnh trong cơ sở dữ liệu. Luồng tìm kiếm tạo vector của ảnh truy vấn, đọc các vector đã lưu, xác định độ tương đồng rồi xếp hạng. Cơ sở dữ liệu cung cấp dữ liệu cho khối so sánh, không tham gia dự đoán tên loài. Thống kê chuẩn hóa được xác định ở luồng chuẩn bị và dùng chung cho cả hai luồng.
+
+### 4.2.2. Chức năng của từng khối
+
+**Bảng 4.1. Chức năng và dữ liệu vào/ra của các khối xử lý.**
+
+@@BLOCK_FUNCTIONS@@
+
+Sau khi tiếp nhận ảnh hợp lệ, hệ thống tạo ảnh chuẩn hóa và mặt nạ, trích bảy bộ đặc trưng, áp dụng các thống kê đã lưu rồi so sánh với từng ảnh ứng viên. Mỗi ứng viên nhận ba khoảng cách nhóm và một điểm tổng hợp. Thông tin quản lý ảnh chỉ được liên kết lại khi trả kết quả, giúp người sử dụng xem đúng ảnh và các điểm thành phần.
+
+## 4.3. Phương pháp đo khoảng cách giữa các ảnh
+
+### 4.3.1. Khoảng cách Chi-square
+
+Các histogram HSV là những vector không âm đã chuẩn hóa theo tổng trọng số pixel. Hệ thống sử dụng Chi-square để đo mức khác biệt giữa histogram của ảnh truy vấn a và ảnh ứng viên b:
+
+@@E_CHI@@
+
+a_i và b_i là tỷ lệ của cùng một ô histogram ở hai ảnh. Bình phương hiệu đo độ chênh tại ô đó; chia cho a_i+b_i làm mức đóng góp phụ thuộc tương đối vào khối lượng của ô. Hệ số 1/2 thuộc định nghĩa khoảng cách đang dùng. Hằng ε=10⁻¹⁰ tránh phép chia 0 khi cả hai ô đều rỗng. Đầu ra là một số không âm; 0 biểu thị hai histogram bằng nhau theo phép đo này.
+
+Global được tính trên đủ 288 thành phần. Spatial được tính riêng cho từng histogram vùng 72D rồi lấy trung bình ba khoảng cách. Cách làm này giữ ý nghĩa mỗi vùng đã được chuẩn hóa L1 riêng, thay vì coi toàn bộ 216 thành phần là một phân bố tổng bằng 1.
+
+Chi-square phù hợp với cách biểu diễn phân bố của hệ thống vì xét chênh lệch tương đối theo từng ô. Euclidean hoặc Manhattan cũng có thể dùng cho histogram; Euclidean nhấn mạnh bình phương chênh lệch, còn Manhattan cộng độ lệch tuyệt đối. Chúng không sử dụng cùng cơ chế chia cho khối lượng ô như Chi-square. Lựa chọn hiện tại là một cách kết hợp phù hợp với dữ liệu histogram, không phải khẳng định ưu thế tuyệt đối trên mọi tập ảnh.
+
+### 4.3.2. Khoảng cách Euclidean
+
+GLCM, Gabor, Silhouette, Hu và HOG sử dụng khoảng cách Euclidean:
+
+@@E_L2@@
+
+d là số chiều của bộ đặc trưng tương ứng; a_i và b_i là hai giá trị được dùng so sánh tại cùng chỉ số. Các hiệu được bình phương, cộng trên toàn vector rồi lấy căn bậc hai. Kết quả là một số không âm, tăng khi nhiều thành phần khác nhau hoặc một số thành phần chênh lệch lớn.
+
+Đối với GLCM/Gabor/Hu, a và b là vector sau StandardScaler. Silhouette giữ tỷ lệ chiếm diện tích; HOG giữ các giá trị sau L2-Hys. Chuẩn hóa là cần thiết để các đại lượng số khác thang không bị so sánh như thể có cùng ý nghĩa. Riêng các z có thể âm nên không được đưa vào công thức Chi-square dành cho histogram không âm.
+
+### 4.3.3. Khoảng cách của từng nhóm thuộc tính
+
+Các khoảng cách riêng được kết hợp thành ba đại lượng màu sắc, kết cấu và hình dạng:
+
+@@E_GROUP_COLOR@@
+
+@@E_GROUP_TEXTURE@@
+
+@@E_GROUP_SHAPE@@
+
+d_Global là Chi-square toàn cục; d_Spatial,r là Chi-square vùng r. Các d còn lại là Euclidean của bộ tương ứng. Những hệ số ở vế phải là trọng số hiện được sử dụng: Global/Spatial=0,90/0,10; GLCM/Gabor=0,20/0,80; Silhouette/Hu/HOG=0,72/0,10/0,18. LBP có trọng số 0 nên không tạo đóng góp vào d_T. Đây là các hệ số kết hợp khoảng cách, khác với trọng số Saturation của từng pixel hoặc hệ số làm trơn Hue.
+
+Tách ba nhóm thay vì ghép toàn bộ 3537 giá trị để tính một Euclidean duy nhất giúp giữ phép đo thích hợp cho từng dạng dữ liệu và điều chỉnh rõ mức ảnh hưởng của từng nguồn thông tin. HOG có 2916 chiều, lớn hơn nhiều các bộ khác; nếu ghép trực tiếp, độ dài và thang vector có thể làm vai trò của các bộ không còn theo ý định thiết kế. Cách kết hợp từng nhóm có khả năng giải thích tốt hơn, nhưng vẫn phụ thuộc trọng số và thang khoảng cách; những trọng số hiện tại chưa được xem là tối ưu chung.
+
+## 4.4. Xác định độ tương đồng tổng hợp
+
+### 4.4.1. Chuẩn hóa khoảng cách
+
+Ba khoảng cách d_C,d_T,d_S vẫn có thang giá trị khác nhau. Hệ thống xác định một mốc phân vị 95% cho mỗi nhóm từ khoảng cách giữa các cặp ảnh trong tập lưu trữ. Phân vị p95_g là mức mà xấp xỉ 95% khoảng cách mẫu của nhóm g không vượt quá nó. Các mốc được ước lượng từ tối đa 20000 cặp ảnh khác nhau, không lặp, với hạt giống ngẫu nhiên 42; chúng không dùng độ phù hợp đã gán cho ảnh truy vấn.
+
+Khoảng cách được đưa về [0,1] bằng:
+
+@@E_P95@@
+
+d_g lấy từ phép kết hợp ở mục 4.3.3; p95_g lấy từ thống kê đã xác định của tập lưu trữ; ε=10⁻¹⁰ là hằng ổn định. Hàm giới hạn nhận 0 khi đầu vào nhỏ hơn 0, giữ giá trị trong khoảng và nhận 1 khi đầu vào lớn hơn 1. Các mốc thực tế của cấu hình được trình bày ở Bảng 4.2.
+
+**Bảng 4.2. Các mốc p95 dùng chuẩn hóa khoảng cách nhóm.**
+
+@@P95_VALUES@@
+
+Việc dùng phân vị giảm tác động của một vài khoảng cách cực lớn so với lấy giá trị lớn nhất làm mốc. Tuy nhiên, các khoảng cách từ p95 trở lên đều về 1, nên không còn phân biệt ở vùng bão hòa. Phương pháp giữ thứ tự nội nhóm trong vùng chưa bị giới hạn, không bảo toàn mọi khác biệt trên toàn miền. Mốc p5 cũng được lưu để mô tả phân bố nhưng không được trừ trong phép chuẩn hóa hiện tại, nhờ đó khoảng cách thật bằng 0 vẫn về 0 mà không tạo một vùng gần nhất cùng bị cắt về 0.
+
+Chuẩn hóa khoảng cách khác với StandardScaler: StandardScaler cân từng chiều trước khi đo, còn p95 cân khoảng cách cấp nhóm sau khi kết hợp. Hai bước này bổ sung cho nhau để các nhóm có thể tham gia cùng một công thức tổng hợp.
+
+### 4.4.2. Xác định trọng số các nhóm thuộc tính
+
+Trọng số cơ sở của màu sắc, kết cấu và hình dạng lần lượt là 0,40;0,30;0,30. Chất lượng mặt nạ ảnh truy vấn q được đưa vào trọng số hình dạng rồi chuẩn hóa lại:
+
+@@E_WEIGHTS@@
+
+q lấy từ quy trình ở mục 3.3.3 và được giới hạn trong [0,1]. Khi q=1, các trọng số hiệu dụng W bằng bộ cơ sở. Khi q giảm, Shape giảm tương đối và Color/Texture tăng sau chia tổng. Quy tắc nhằm giảm ảnh hưởng hình thể khi mặt nạ có dấu hiệu nhỏ, phân mảnh hoặc chiếm nhiều phần biên; nó không dùng nhãn loài.
+
+q chỉ là chỉ số theo quy tắc nên không bảo đảm giảm Shape luôn làm kết quả tốt hơn. Mặt nạ sai còn có thể làm biến đổi màu sắc và kết cấu. Vì vậy bộ trọng số này được mô tả như cấu hình đang sử dụng, với hiệu quả tổng quát cần được xác nhận trên dữ liệu đánh giá phù hợp.
+
+### 4.4.3. Tính điểm tương đồng
+
+Ba khoảng cách đã chuẩn hóa được kết hợp thành khoảng cách tổng hợp, rồi chuyển thành điểm tương đồng:
+
+@@E_SIMILARITY@@
+
+@@E_GROUP_SIMILARITY@@
+
+D là tổng có trọng số; S là điểm dùng xếp hạng, còn S_g là điểm riêng từng nhóm để diễn giải kết quả. Các giá trị được giới hạn trong [0,1] và hiển thị dưới dạng phần trăm. Khi khoảng cách thấp hơn, S cao hơn. Vì tổng W bằng 1, S cũng tương ứng với tổng có trọng số của ba điểm nhóm trong sai số tính toán.
+
+Điểm này không phải xác suất hai ảnh thuộc cùng loài, cũng không phải tỷ lệ pixel giống nhau. Nó là thang điểm do những bộ đặc trưng, phép đo và tham số kết hợp đã xác định tạo ra. Ý nghĩa của việc một ảnh được xếp cao cần được đọc cùng các điểm nhóm và nội dung ảnh.
+
+## 4.5. Xếp hạng và truy xuất kết quả
+
+Hệ thống đọc các bản ghi đặc trưng có phiên bản phù hợp, tạo các vector số thực tương ứng rồi so sánh với ảnh truy vấn. Mỗi ảnh nhận bảy khoảng cách bộ, ba khoảng cách nhóm và một điểm tổng hợp. Các ứng viên được sắp theo S giảm dần và lấy năm ảnh đầu tiên; nếu tập lưu trữ có ít hơn năm ảnh hợp lệ thì chỉ trả số lượng hiện có.
+
+![Hình 4.2. Quy trình tính độ tương đồng và xếp hạng từ các vector đặc trưng.](figures/04_02_tuong_dong_xep_hang.png)
+
+Phương pháp hiện tại quét toàn bộ tập lưu trữ, không phân cụm hoặc dùng chỉ mục láng giềng gần đúng. Với N ảnh và chi phí vector xấp xỉ d, phần so sánh có độ phức tạp O(Nd), phần sắp xếp O(N log N). Cách làm này thuận lợi cho kiểm chứng từng đóng góp và phù hợp quy mô hiện tại 1402 ảnh, nhưng thời gian và lượng dữ liệu cần đọc tăng khi N lớn.
+
+Khi mở rộng, có thể khảo sát tính toán theo lô hoặc cơ chế tạo tập ứng viên rồi xếp hạng lại. Những hướng này cần kiểm tra khả năng giữ các ảnh tốt theo hàm điểm cuối, vì một chỉ mục Euclidean trên vector ghép không tự động tương đương tổ hợp Chi-square, Euclidean, p95 và W(q) hiện có. Chúng chưa được tính là chức năng đã triển khai trong kết quả của chương này.
+
+## 4.6. Minh họa quá trình truy vấn ảnh
+
+### 4.6.1. Ảnh truy vấn và kết quả tiền xử lý
+
+Ví dụ xuyên suốt là ảnh chim đỏ có mào, ký hiệu Q1. Ảnh được lấy từ hình minh họa trong tài liệu nguồn; không có tệp trùng byte với ảnh nguồn hoặc PNG của tập lưu trữ tại lần đối chiếu. Tuy nhiên chưa loại trừ mọi biến thể cắt ảnh hoặc nén lại, và ảnh này từng được xem trong quá trình xây dựng. Vì vậy đây là minh họa quy trình, không phải mẫu kiểm tra độc lập để ước lượng độ chính xác.
+
+Ảnh nguồn có kích thước 492 × 322 pixel. Vùng bird được chọn có độ tin cậy khoảng 0,9569; mặt nạ sạch có 27376 pixel, tỷ lệ 0,1728 và một thành phần liên thông đáng kể. q gần bằng 1. Khung cắt có đệm là (115,0,492,322), thu phóng theo hệ số khoảng 0,5942 thành 224 × 191 rồi đặt vào canvas 224 × 224 tại độ lệch (0,16). Mặt nạ cuối có 9650 pixel, giữ hướng ảnh không lật ngang.
+
+Hình 3.3 thể hiện ảnh gốc, mặt nạ và ảnh chuẩn hóa của Q1. q cao cho biết các điều kiện quy mô, liên thông và tỷ lệ biên đạt mức thuận lợi theo quy tắc; nó không xác nhận rằng mọi phần đuôi hoặc chân đều được phân đoạn hoàn hảo.
+
+### 4.6.2. Kết quả trích xuất đặc trưng
+
+**Bảng 4.3. Những kết quả trung gian đại diện của bảy bộ trên Q1.**
+
+@@FEATURE_OVERVIEW@@
+
+Những giá trị này liên hệ trực tiếp với các bảng và hình Chương 3. Toàn bộ 3537 thành phần dùng so sánh được lưu trong bảng số liệu kèm theo; ở mục này, chúng được dùng cùng vector thực của ảnh hạng 1, mã 478, để minh họa phép tính. GLCM, Gabor và Hu dưới đây là giá trị z sau chuẩn hóa, không trộn với các giá trị thô trong bảng trích xuất.
+
+### 4.6.3. Minh họa tính khoảng cách trực tiếp từ hai vector
+
+**a. GLCM: sử dụng đầy đủ mười thành phần**
+
+Gọi a_i là GLCM của Q1 và b_i là GLCM của ảnh 478, cùng sau StandardScaler. Mỗi hàng ở Bảng 4.4 tạo hiệu δ_i=a_i−b_i và bình phương δ_i². Các giá trị trình bày đã làm tròn; phép cộng trong chương trình dùng độ chính xác đầy đủ.
+
+**Bảng 4.4. Tính Euclidean từ hai vector GLCM thực tế.**
+
+@@GLCM_COMPARISON@@
+
+@@E_GLCM_NUMERIC@@
+
+@@GLCM_SUM_TEXT@@
+
+**b. Hu Moments: sử dụng đầy đủ bảy thành phần**
+
+Ở đây các a_i,b_i là bảy giá trị Hu sau signed-log và StandardScaler. Bảng 4.5 minh họa lại từng phép trừ, bình phương và tổng, tránh nhầm với khoảng cách giữa các φ gốc rất khác thang.
+
+**Bảng 4.5. Tính Euclidean từ hai vector Hu thực tế.**
+
+@@HU_COMPARISON@@
+
+@@E_HU_NUMERIC@@
+
+**c. Global HSV và Spatial HSV**
+
+Với histogram, đóng góp của mỗi thành phần là 0,5(a_i−b_i)²/(a_i+b_i+10⁻¹⁰), không chỉ bình phương hiệu. Bảng 4.6 chọn một số thành phần có đóng góp rõ để minh họa; khoảng cách cuối vẫn được tính từ toàn bộ vector.
+
+**Bảng 4.6. Một số thành phần Global HSV của Q1 và ảnh 478.**
+
+@@GLOBAL_COMPARISON@@
+
+@@E_CHI_NUMERIC@@
+
+**Bảng 4.7. Thành phần Spatial HSV đại diện ở ba vùng.**
+
+@@SPATIAL_COMPARISON@@
+
+@@E_SPATIAL_NUMERIC@@
+
+Chỉ số vùng được quy ước 0,1,2 theo trái, giữa, phải. Mỗi khoảng cách vùng sử dụng đủ 72 thành phần; phép lấy trung bình diễn ra sau khi đã cộng Chi-square riêng từng vùng. Các hàng đại diện trong bảng không đủ để tự thay thế ba phép tính đầy đủ.
+
+**d. Gabor, Silhouette và HOG**
+
+**Bảng 4.8. Một số thành phần Euclidean của ba bộ còn lại.**
+
+@@OTHER_COMPARISON@@
+
+@@OTHER_DISTANCES@@
+
+Các số bình phương trong bảng chỉ là một phần của tổng. Gabor dùng đủ 36 thành phần sau StandardScaler; Silhouette dùng 64 tỷ lệ; HOG dùng 2916 giá trị sau chuẩn hóa khối. Chỉ số HOG có thể được truy ngược về khối, ô và hướng bằng công thức ở mục 3.4.7. Việc tính lại độc lập từ toàn bộ vector cho khoảng cách trùng kết quả của hệ thống trong sai số số học.
+
+### 4.6.4. Minh họa tính độ tương đồng tổng hợp
+
+Từ các khoảng cách vừa xác định, quá trình tính cho ảnh 478 gồm các bước liên tiếp dưới đây.
+
+@@E_GROUPS_NUMERIC@@
+
+@@E_NORMALIZED_NUMERIC@@
+
+@@E_WEIGHTS_NUMERIC@@
+
+@@E_FINAL_NUMERIC@@
+
+@@GROUPS_NUMERIC_EXPLANATION@@
+
+Giá trị cuối S≈75,21% là điểm dùng so sánh ảnh 478 với các ứng viên khác. Số hiển thị được làm tròn sau khi xếp hạng, không làm tròn khoảng cách ở các bước trung gian. Nó chỉ có ý nghĩa theo hàm điểm của hệ thống, không phải xác suất nhận dạng đúng loài.
+
+### 4.6.5. Kết quả truy xuất Top 5
+
+![Hình 4.3. Ảnh truy vấn Q1 và năm kết quả theo thứ hạng thực tế.](figures/ket_qua_Q1.png)
+
+**Bảng 4.9. Điểm thành phần và điểm tổng hợp của Top-5 đối với Q1.**
+
+@@TOP5_SCORES@@
+
+Để giải thích ảnh 478 đứng trên ảnh 487, cần xem mức chênh lệch có trọng số chứ không chỉ một điểm riêng. Ảnh hạng 2 có điểm kết cấu cao hơn một chút, nhưng hạng 1 thuận lợi hơn về màu sắc và hình dạng. Bảng 4.10 trình bày đóng góp vào chênh lệch điểm tổng, đơn vị điểm phần trăm.
+
+**Bảng 4.10. Đóng góp của từng nhóm vào lợi thế của hạng 1 so với hạng 2.**
+
+@@RANK_ADVANTAGE@@
+
+@@RANK_ADVANTAGE_TEXT@@
+
+Quan sát hình cho thấy các ảnh đầu có tông đỏ/nâu đỏ, vùng mặt sẫm và cấu trúc mào–thân–đuôi tương đối gần Q1, nhưng khác độ nghiêng thân và hướng đuôi. Ảnh thứ năm có vùng đỏ/cam và cánh sẫm, dù mang metadata khác nhóm bốn ảnh đầu. Đây là nhận xét thị giác mô tả, không phải kết quả chấm mức phù hợp độc lập. Thuật toán tính trực tiếp phân bố màu, đáp ứng kết cấu và hình học, chứ chưa đo riêng màu mỏ hoặc độ dài từng bộ phận giải phẫu.
+
+## 4.7. Đánh giá kết quả đạt được
+
+### 4.7.1. Đánh giá khả năng đáp ứng bài toán
+
+Hệ thống đã thực hiện được chuỗi xử lý từ ảnh đầu vào đến năm ảnh kết quả: xác định vùng chim, chuẩn hóa bố cục, trích bảy bộ đặc trưng, quản trị vector cùng thông tin ảnh, tính độ tương đồng và xếp hạng giảm dần. Các ảnh không có vùng chim hợp lệ được ghi nhận lỗi thay vì tạo mặt nạ hoặc vector tùy ý.
+
+Bộ kiểm thử phần mềm gồm 82 trường hợp đã đạt trong vòng kiểm chứng dữ liệu trước. Ba ảnh được trích lại cho vector trùng dữ liệu đã lưu ở độ chính xác float32. Với Q1, phép tính độc lập trên toàn tập 1402 ảnh và truy vấn thực tế cùng cho Top-5 [478,487,493,483,1049]; sai số khoảng cách nhóm lớn nhất khoảng 3,6×10⁻¹⁵. Những kết quả này xác nhận tính nhất quán triển khai và lưu trữ, không phải 82 đánh giá chất lượng thị giác.
+
+### 4.7.2. Đánh giá chất lượng truy xuất
+
+Để quan sát hành vi trên những ngoại hình khác nhau, năm trường hợp Q1–Q5 được minh họa bằng ảnh lấy từ tài liệu nguồn, giữ cùng tập lưu trữ, trọng số và thống kê. Các trường hợp gồm chim đỏ có mào, chim màu xanh nổi bật, chim nhiều mảng màu, chim có hoa văn sọc và chim cổ/chân dài. Q1 đã phân tích đầy đủ ở mục 4.6; các trường hợp còn lại được thể hiện dưới đây.
+
+Những ví dụ này không được chọn ngẫu nhiên, ảnh từng xuất hiện trong tài liệu và chưa có người chấm mức phù hợp độc lập. Do đó chúng được dùng để nhận xét định tính, không dùng để tính Precision, Recall, mAP hoặc nDCG. Sự khác nhau về metadata loài không được coi là nhãn không phù hợp. Một trường hợp bổ sung Q6 cho vector tự khớp với ảnh đang lưu được tách sang phụ lục kiểm chứng, không đưa vào năm ví dụ chất lượng ảnh mới.
+
+@@QUALITATIVE_CASES@@
+
+Qua các ví dụ, hệ thống có khả năng tìm những ảnh gần về thành phần màu và một phần cấu trúc, nhưng các yếu tố này chưa luôn cân bằng theo cảm nhận người xem. Kết quả với chim cổ dài hoặc nhiều mảng màu cho thấy việc dùng thống kê tổng hợp có thể đánh mất những quan hệ bộ phận nổi bật. Tỷ lệ kết quả quan sát phù hợp không được suy thành độ chính xác tổng quát khi chưa có tiêu chuẩn và tập đánh giá độc lập.
+
+Các thí nghiệm của bộ dữ liệu và cấu hình cũ được lưu ở phụ lục kỹ thuật với điều kiện thực nghiệm riêng. Chúng không được dùng thay cho số đo chất lượng của tập 1402 ảnh hiện tại. Đặc biệt, mức phù hợp dựa trên cùng loài và mức tương đồng ngoại hình là hai tiêu chí khác nhau.
+
+### 4.7.3. Đánh giá hiệu năng
+
+**Bảng 4.11. Thời gian xử lý được ghi nhận với truy vấn minh họa Q1.**
+
+@@TIMING_VALUES@@
+
+Phân đoạn và khởi tạo mô hình chiếm thời gian đáng kể so với trích xuất đặc trưng trên ảnh đã chuẩn hóa. Việc đọc toàn bộ vector từ cơ sở dữ liệu cũng lớn hơn riêng phần so sánh trong lần đo. Khi tăng số ảnh, quét toàn bộ và truyền dữ liệu là các thành phần cần chú ý; khi tăng số người dùng, chi phí phân đoạn và chia sẻ mô hình cũng cần được khảo sát.
+
+Các thời gian thuộc những phạm vi đo được ghi rõ: trích xuất không bao gồm YOLO, so sánh không bao gồm đọc cơ sở dữ liệu, còn số đo toàn truy vấn có cả các công đoạn và lưu ảnh minh họa. Không cộng các phép đo từ lần chạy khác nhau để suy ra một thời gian tổng mới. Trung bình năm lần so sánh trên cùng dữ liệu không phải phân vị 95% thời gian đáp ứng hay thông lượng nhiều người dùng. Chưa có cơ sở thống kê để coi chênh lệch vài mili giây là cải thiện chắc chắn.
+
+### 4.7.4. Ưu điểm và hạn chế
+
+Ưu điểm của phương pháp là biểu diễn được nhiều khía cạnh nội dung và có khả năng giải thích. Có thể truy ngược một histogram về vùng màu, một giá trị Gabor về thang/hướng, một ô Silhouette về vùng chiếm diện tích, hoặc một thành phần HOG về khối/ô/hướng. Ba nhóm khoảng cách và trọng số cho phép giải thích vì sao một ảnh đứng trên ảnh khác, thay vì chỉ đưa ra một điểm không rõ nguồn gốc. Cơ sở dữ liệu liên kết được ảnh với các biểu diễn và hỗ trợ bổ sung, kiểm tra, khôi phục dữ liệu.
+
+Hạn chế đầu tiên là phụ thuộc phân đoạn: nền sót, chân hoặc đuôi bị cắt sẽ thay đổi nhiều bộ đặc trưng cùng lúc. Tư thế chụp chéo, hướng đầu và đuôi vểnh làm các vị trí màu, lưới và gradient thay đổi dù cùng một kiểu ngoại hình. EXIF được xử lý để giữ hướng hiển thị, nhưng hệ thống chưa tự phân đoạn riêng đầu, mỏ, cánh hoặc đuôi nhằm so sánh từng bộ phận.
+
+Ánh sáng có thể làm thay đổi H,S,V và độ tương phản; giảm độ phân giải hoặc thống kê toàn vùng có thể làm mất vân lông nhỏ. Các bộ có phần giao nhau về thông tin: GLCM/Gabor cùng mô tả kết cấu; Silhouette/Hu/HOG cùng chịu ảnh hưởng đường bao nhưng giữ các cấu trúc khác nhau. Sự giao nhau không tự chứng minh một bộ vô ích, song cần được khảo sát bằng thí nghiệm loại thành phần trên tập đánh giá thích hợp.
+
+Cuối cùng, trọng số và tham số hiện tại chưa được xác nhận tối ưu trên tập độc lập. Phương pháp quét toàn bộ hạn chế khi số lượng ảnh tăng. Các minh họa định tính và kiểm thử nhất quán chưa cung cấp một ước lượng đầy đủ về mức phù hợp thị giác trong mọi tình huống. Đây là những giới hạn cần được xem xét trước khi mở rộng kết luận hoặc chốt loại đặc trưng.
+
+## 4.8. Kết luận chương
+
+Chương 4 đã xây dựng quy trình tìm kiếm ảnh chim dựa trên các đặc trưng được trích xuất và lưu trữ ở Chương 3. Sơ đồ khối cùng dữ liệu vào/ra làm rõ yêu cầu 4a; ví dụ Q1 với các vector thực, phép đo và công thức thay số đáp ứng yêu cầu 4b; các minh họa đa dạng, kết quả kiểm chứng, thời gian và phân tích giới hạn cung cấp cơ sở đánh giá theo yêu cầu 4c.
+
+Kết quả cho thấy hệ thống hoạt động nhất quán từ ảnh mới đến Top-5 và giải thích được đóng góp của các nhóm nội dung. Mức tương đồng theo cảm nhận trên toàn bộ các tình huống vẫn cần tập đánh giá độc lập. Vì vậy, kết luận tập trung vào khả năng triển khai, quản trị và diễn giải truy xuất, không khẳng định hiệu quả tối ưu hoặc độ chính xác cao khi chưa có số đo phù hợp.

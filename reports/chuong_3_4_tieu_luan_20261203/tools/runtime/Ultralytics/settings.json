@@ -1,0 +1,19 @@
+{
+  "settings_version": "0.0.8",
+  "datasets_dir": "D:\\PROJECT\\datasets",
+  "weights_dir": "D:\\PROJECT\\TEST CSDL\\weights",
+  "runs_dir": "D:\\PROJECT\\TEST CSDL\\runs",
+  "uuid": "46d5c849629194a0f6c52b73c771bc6e9f1e94933d90bbbeb6714bd51c07b865",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "mlflow": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": true
+}

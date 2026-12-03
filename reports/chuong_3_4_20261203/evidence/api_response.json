@@ -1,0 +1,59 @@
+{
+  "query_original_url": "/queries/683f492dad124dcd8c1952c37099f776/original.png",
+  "query_processed_url": "/queries/683f492dad124dcd8c1952c37099f776/processed.png",
+  "query_mask_url": "/queries/683f492dad124dcd8c1952c37099f776/mask.png",
+  "mask_quality": 0.9999999999999999,
+  "results": [
+    {
+      "image_id": 478,
+      "file_name": "084b1bd9eaed496eb21bdfd944fd1c05.jpg",
+      "species": "Cardinalis cardinalis",
+      "image_url": "/api/images/478",
+      "similarity": 0.7520988775934224,
+      "color_similarity": 0.8682909352019337,
+      "texture_similarity": 0.8097245461427179,
+      "shape_similarity": 0.5395504655661119
+    },
+    {
+      "image_id": 487,
+      "file_name": "69623d32c26344ff8857696bc05d298e.jpg",
+      "species": "Cardinalis cardinalis",
+      "image_url": "/api/images/487",
+      "similarity": 0.7204178850458013,
+      "color_similarity": 0.8044689910006289,
+      "texture_similarity": 0.8221512227044538,
+      "shape_similarity": 0.5066164061140452
+    },
+    {
+      "image_id": 493,
+      "file_name": "c70e620ad3184c0b9730122e9527c93d.jpg",
+      "species": "Cardinalis cardinalis",
+      "image_url": "/api/images/493",
+      "similarity": 0.7126926769777511,
+      "color_similarity": 0.8225675019456871,
+      "texture_similarity": 0.816572855955049,
+      "shape_similarity": 0.4623127313765386
+    },
+    {
+      "image_id": 483,
+      "file_name": "3c1f8dfb99df41cfac207dc26609d4ad.jpg",
+      "species": "Cardinalis cardinalis",
+      "image_url": "/api/images/483",
+      "similarity": 0.7029254396495677,
+      "color_similarity": 0.8213722178430023,
+      "texture_similarity": 0.7621974404111835,
+      "shape_similarity": 0.4857244012967057
+    },
+    {
+      "image_id": 1049,
+      "file_name": "4c0c3c37480044bd8743fdc9dfaddcd9.jpg",
+      "species": "Pyrocephalus rubinus",
+      "image_url": "/api/images/1049",
+      "similarity": 0.6936738357910264,
+      "color_similarity": 0.7289623763985484,
+      "texture_similarity": 0.7958694021207521,
+      "shape_similarity": 0.5444268819846048
+    }
+  ],
+  "debug": null
+}

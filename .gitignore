@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/processed/
+data/processed_dataset_v2_224/
+data/queries/
+data/debug/
+data/snapshots/*.gz
+models/*.pt
+models/*.joblib
+models/**/*.joblib
+runs/
+reports/**/backup/

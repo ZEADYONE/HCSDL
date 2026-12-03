@@ -1,0 +1,866 @@
+{
+  "pages": 66,
+  "fonts": [
+    [
+      "CambriaMath",
+      7.56
+    ],
+    [
+      "CambriaMath",
+      9.0
+    ],
+    [
+      "CambriaMath",
+      12.96
+    ],
+    [
+      "TimesNewRomanPS-BoldMT",
+      8.52
+    ],
+    [
+      "TimesNewRomanPS-BoldMT",
+      12.96
+    ],
+    [
+      "TimesNewRomanPSMT",
+      8.52
+    ],
+    [
+      "TimesNewRomanPSMT",
+      12.96
+    ]
+  ],
+  "page_details": [
+    {
+      "page": 1,
+      "text_length": 1147,
+      "equation_labels": [],
+      "first_lines": [
+        "1 ",
+        "CHƯƠNG 3. TRIỂN KHAI TRÍCH XUẤT VÀ QUẢN TRỊ CÁC ĐẶC TRƯNG ",
+        "ẢNH CHIM ",
+        "3.1. Tổng quan phương pháp triển khai "
+      ],
+      "png": "evidence\\layout_review\\page_01.png"
+    },
+    {
+      "page": 2,
+      "text_length": 1842,
+      "equation_labels": [],
+      "first_lines": [
+        "2 ",
+        "kênh trong suốt biểu diễn phần nền đã loại bỏ. Trong tổng số 1407 ảnh đầu vào, 5 ảnh ",
+        "chưa vượt qua bước phát hiện chim nên không được đưa vào tập vector. Hệ thống chỉ tạo ",
+        "dữ liệu đặc trưng khi vùng đối tượng đáp ứng các điều kiện sử dụng được. "
+      ],
+      "png": "evidence\\layout_review\\page_02.png"
+    },
+    {
+      "page": 3,
+      "text_length": 2060,
+      "equation_labels": [],
+      "first_lines": [
+        "3 ",
+        "phân đoạn hỗ trợ chuẩn bị dữ liệu, còn thứ hạng tìm kiếm được quyết định bởi các đặc ",
+        "trưng màu sắc, kết cấu và hình dạng. ",
+        "3.3. Tiền xử lý ảnh "
+      ],
+      "png": "evidence\\layout_review\\page_03.png"
+    },
+    {
+      "page": 4,
+      "text_length": 1168,
+      "equation_labels": [],
+      "first_lines": [
+        "4 ",
+        "Đoạn mã 3.3. Đọc mã định hướng EXIF bằng Pillow. ",
+        "with Image.open(BytesIO(data)) as metadata: ",
+        "    orientation = int(metadata.getexif().get(274, 1)) "
+      ],
+      "png": "evidence\\layout_review\\page_04.png"
+    },
+    {
+      "page": 5,
+      "text_length": 1923,
+      "equation_labels": [],
+      "first_lines": [
+        "5 ",
+        "Đoạn mã 3.4. preprocess_array() chọn nhánh tiền xử lý. ",
+        "bgr, alpha = bgr_and_alpha(image) ",
+        "if already_preprocessed: "
+      ],
+      "png": "evidence\\layout_review\\page_05.png"
+    },
+    {
+      "page": 6,
+      "text_length": 2239,
+      "equation_labels": [
+        "(3.1)"
+      ],
+      "first_lines": [
+        "6 ",
+        "nhật chứa đối tượng; mặt nạ xác định cụ thể những pixel được xem là thuộc đối tượng đó. ",
+        "Nhãn “bird” ở bước này chỉ phân biệt chim với các loại đối tượng khác, không xác định ",
+        "loài chim. "
+      ],
+      "png": "evidence\\layout_review\\page_06.png"
+    },
+    {
+      "page": 7,
+      "text_length": 2353,
+      "equation_labels": [
+        "(3.2)",
+        "(3.3)"
+      ],
+      "first_lines": [
+        "7 ",
+        "Các ",
+        "hàm ",
+        "làm "
+      ],
+      "png": "evidence\\layout_review\\page_07.png"
+    },
+    {
+      "page": 8,
+      "text_length": 1724,
+      "equation_labels": [
+        "(3.4)"
+      ],
+      "first_lines": [
+        "8 ",
+        "mặt nạ chiếm nhiều phần biên ảnh. q được tính trên mặt nạ sạch ở kích thước nguồn, ",
+        "trước khi chuẩn hóa ảnh về 224 × 224. ",
+        "Các thành phần qA, qB, qC, qE có giá trị trong khoảng từ 0 đến 1; tổng có trọng số tạo "
+      ],
+      "png": "evidence\\layout_review\\page_08.png"
+    },
+    {
+      "page": 9,
+      "text_length": 864,
+      "equation_labels": [],
+      "first_lines": [
+        "9 ",
+        " ",
+        "Hình 3.3. Ảnh gốc, mặt nạ được chọn, mặt nạ sạch và ảnh chuẩn hóa của ví dụ truy vấn. ",
+        "Triển khai cắt, đổi kích thước và đặt giữa. normalize_bird() nhận ảnh BGR, mask "
+      ],
+      "png": "evidence\\layout_review\\page_09.png"
+    },
+    {
+      "page": 10,
+      "text_length": 2483,
+      "equation_labels": [],
+      "first_lines": [
+        "10 ",
+        "Đoạn mã 3.10. normalize_bird() đổi kích thước ảnh và mask. ",
+        "scale = min(config.target_size / width, config.target_size / height) ",
+        "new_width = max(1, min(config.target_size, round(width * scale))) "
+      ],
+      "png": "evidence\\layout_review\\page_10.png"
+    },
+    {
+      "page": 11,
+      "text_length": 2258,
+      "equation_labels": [],
+      "first_lines": [
+        "11 ",
+        "Đầu vào chung là processed.image, mảng BGR uint8 kích thước 224 × 224 × 3 với ",
+        "giá trị từ 0 đến 255, và processed.mask, mảng bool 224 × 224. Hai mảng được tạo bởi ",
+        "preprocess_array() thông qua normalize_bird(). BirdFeatureExtractor.extract() trong "
+      ],
+      "png": "evidence\\layout_review\\page_11.png"
+    },
+    {
+      "page": 12,
+      "text_length": 1922,
+      "equation_labels": [],
+      "first_lines": [
+        "12 ",
+        "Đoạn mã 3.13. _joint_hsv_histogram() cộng trọng số vào histogram. ",
+        "saturation_weights = 0.10 + 0.90 * pixels[:, 1].astype(np.float32) / 255.0 ",
+        "histogram, _ = np.histogramdd( "
+      ],
+      "png": "evidence\\layout_review\\page_12.png"
+    },
+    {
+      "page": 13,
+      "text_length": 1187,
+      "equation_labels": [],
+      "first_lines": [
+        "13 ",
+        " ",
+        "Hình 3.4. Histogram màu ở các giai đoạn xử lý và ba vùng Spatial. ",
+        "Đầu ra Global là np.ndarray có dtype=float32, shape=(288,), không âm; tổng bằng 1 "
+      ],
+      "png": "evidence\\layout_review\\page_13.png"
+    },
+    {
+      "page": 14,
+      "text_length": 2373,
+      "equation_labels": [],
+      "first_lines": [
+        "14 ",
+        "b. Dữ liệu đầu vào và tham số ",
+        "Ảnh HSV 224 × 224 × 3 đã chuyển ở nhánh Global được dùng lại, không chuyển ",
+        "màu lần nữa. mask_bbox(binary) trả bộ bốn số nguyên (x1,y1,x2,y2) theo khoảng nửa "
+      ],
+      "png": "evidence\\layout_review\\page_14.png"
+    },
+    {
+      "page": 15,
+      "text_length": 2161,
+      "equation_labels": [],
+      "first_lines": [
+        "15 ",
+        "e. Lý do lựa chọn cách triển khai ",
+        "Khung bao giúp các vùng bám theo vị trí tương đối của chim thay vì phụ thuộc phần ",
+        "đệm. Dùng chung helper giảm lặp thuật toán và làm rõ chỉ có bộ bin, mặt nạ, ngưỡng "
+      ],
+      "png": "evidence\\layout_review\\page_15.png"
+    },
+    {
+      "page": 16,
+      "text_length": 1704,
+      "equation_labels": [],
+      "first_lines": [
+        "16 ",
+        "Đoạn mã 3.17. _masked_glcm() chỉ đếm cặp hợp lệ. ",
+        "source = quantized[y0_start:y0_stop, x0_start:x0_stop] ",
+        "target = quantized[y0_start + dy : y0_stop + dy, x0_start + dx : x0_stop + dx] "
+      ],
+      "png": "evidence\\layout_review\\page_16.png"
+    },
+    {
+      "page": 17,
+      "text_length": 960,
+      "equation_labels": [],
+      "first_lines": [
+        "17 ",
+        "Đoạn mã 3.19. Correlation, Entropy và quy tắc số học. ",
+        "denominator = std_i * std_j ",
+        "correlation = ( "
+      ],
+      "png": "evidence\\layout_review\\page_17.png"
+    },
+    {
+      "page": 18,
+      "text_length": 1711,
+      "equation_labels": [],
+      "first_lines": [
+        "18 ",
+        "Bảng 3.2. Mười thành phần GLCM trước và sau StandardScaler. ",
+        "Thành phần ",
+        "Trước chuẩn hóa "
+      ],
+      "png": "evidence\\layout_review\\page_18.png"
+    },
+    {
+      "page": 19,
+      "text_length": 1943,
+      "equation_labels": [],
+      "first_lines": [
+        "19 ",
+        "filter2D(). NumPy chuẩn hóa kernel, lấy trị tuyệt đối và Mean/Std. Các thao tác này triển ",
+        "khai kernel, đáp ứng thực và thống kê ở mục 2.2.2, không phải Gabor phức. ",
+        "b. Dữ liệu đầu vào và tham số "
+      ],
+      "png": "evidence\\layout_review\\page_19.png"
+    },
+    {
+      "page": 20,
+      "text_length": 1236,
+      "equation_labels": [],
+      "first_lines": [
+        "20 ",
+        "Đoạn mã 3.22. Co mask, lọc ảnh và thống kê đáp ứng. ",
+        "erosion_radius = max(1, int(round(wavelength / 2.0))) ",
+        "support = cv2.getStructuringElement( "
+      ],
+      "png": "evidence\\layout_review\\page_20.png"
+    },
+    {
+      "page": 21,
+      "text_length": 1321,
+      "equation_labels": [],
+      "first_lines": [
+        "21 ",
+        "Bảng 3.3. Mean và Std của 18 bộ lọc trước StandardScaler. ",
+        "λ ",
+        "θ (độ) "
+      ],
+      "png": "evidence\\layout_review\\page_21.png"
+    },
+    {
+      "page": 22,
+      "text_length": 2248,
+      "equation_labels": [],
+      "first_lines": [
+        "22 ",
+        "3.4.5. BBox Silhouette Grid ",
+        "a. Công cụ và thuật toán sử dụng ",
+        "extract_shape_features() trong app.features.shape gọi _silhouette_grid(), rồi "
+      ],
+      "png": "evidence\\layout_review\\page_22.png"
+    },
+    {
+      "page": 23,
+      "text_length": 1363,
+      "equation_labels": [],
+      "first_lines": [
+        "23 ",
+        "chuyển thành float32(64,). extract_shape_features() kiểm chiều và giá trị trước trả kết ",
+        "quả. ",
+        "d. Kết quả đầu ra và minh họa thực tế "
+      ],
+      "png": "evidence\\layout_review\\page_23.png"
+    },
+    {
+      "page": 24,
+      "text_length": 2129,
+      "equation_labels": [],
+      "first_lines": [
+        "24 ",
+        "b. Dữ liệu đầu vào và tham số ",
+        "Mask ",
+        "224 "
+      ],
+      "png": "evidence\\layout_review\\page_24.png"
+    },
+    {
+      "page": 25,
+      "text_length": 1726,
+      "equation_labels": [],
+      "first_lines": [
+        "25 ",
+        "mới dùng scaler Hu để tạo z. Tách hai bước tránh nhầm giá trị có ý nghĩa mômen với giá ",
+        "trị dùng khoảng cách. ",
+        "d. Kết quả đầu ra và minh họa thực tế "
+      ],
+      "png": "evidence\\layout_review\\page_25.png"
+    },
+    {
+      "page": 26,
+      "text_length": 1178,
+      "equation_labels": [],
+      "first_lines": [
+        "26 ",
+        "b. Dữ liệu đầu vào và tham số ",
+        "Ảnh BGR/mask lấy từ tiền xử lý 224 × 224. Các hằng trong app.features.hog xác ",
+        "định kích thước HOG 160, số hướng 9, cell 16 và block 2 cell. Vì ảnh đã được chuyển "
+      ],
+      "png": "evidence\\layout_review\\page_26.png"
+    },
+    {
+      "page": 27,
+      "text_length": 1636,
+      "equation_labels": [],
+      "first_lines": [
+        "27 ",
+        "Bảng 3.6. Đối số của skimage.feature.hog() trong hệ thống. ",
+        "Đối số ",
+        "Giá trị truyền vào / "
+      ],
+      "png": "evidence\\layout_review\\page_27.png"
+    },
+    {
+      "page": 28,
+      "text_length": 792,
+      "equation_labels": [],
+      "first_lines": [
+        "28 ",
+        "d. Kết quả đầu ra và minh họa thực tế ",
+        " ",
+        "Hình 3.8. Ảnh cường độ sau căn, độ lớn gradient và hình minh họa HOG của Q1. "
+      ],
+      "png": "evidence\\layout_review\\page_28.png"
+    },
+    {
+      "page": 29,
+      "text_length": 829,
+      "equation_labels": [],
+      "first_lines": [
+        "29 ",
+        " ",
+        "Hình 3.9. Các bước L2-Hys của một khối thực tế trong dữ liệu minh chứng. ",
+        "Ảnh/histogram trung gian được tạo phục vụ minh họa từ bộ số liệu đã có; lời gọi "
+      ],
+      "png": "evidence\\layout_review\\page_29.png"
+    },
+    {
+      "page": 30,
+      "text_length": 1638,
+      "equation_labels": [
+        "(3.5)"
+      ],
+      "first_lines": [
+        "30 ",
+        "Bảng 3.8. Đối chiếu bộ đặc trưng, Chương 2 và hàm triển khai. ",
+        "Bộ đặc trưng ",
+        "Mục "
+      ],
+      "png": "evidence\\layout_review\\page_30.png"
+    },
+    {
+      "page": 31,
+      "text_length": 2012,
+      "equation_labels": [],
+      "first_lines": [
+        "31 ",
+        "x_nj là giá trị trước chuẩn hóa ở ảnh n, chiều j; μj và v_j là trung bình và phương sai ",
+        "tổng thể của chiều đó. Thông thường s_j=√v_j; các chiều có phương sai bằng 0 hoặc gần ",
+        "hằng theo quy tắc thư viện dùng s_j=1 để tránh chia 0. z_j là giá trị dùng so sánh và có "
+      ],
+      "png": "evidence\\layout_review\\page_31.png"
+    },
+    {
+      "page": 32,
+      "text_length": 2000,
+      "equation_labels": [],
+      "first_lines": [
+        "32 ",
+        "Đoạn mã 3.27. fit_dataset() xác định các thống kê của tập ảnh. ",
+        "self.normalizers = FeatureNormalizers.fit(values) ",
+        "normalized = [self.normalizers.transform(bundle) for bundle in values] "
+      ],
+      "png": "evidence\\layout_review\\page_32.png"
+    },
+    {
+      "page": 33,
+      "text_length": 2333,
+      "equation_labels": [],
+      "first_lines": [
+        "33 ",
+        "save(directory) ",
+        "dùng ",
+        "joblib.dump() "
+      ],
+      "png": "evidence\\layout_review\\page_33.png"
+    },
+    {
+      "page": 34,
+      "text_length": 1170,
+      "equation_labels": [],
+      "first_lines": [
+        "34 ",
+        "dụng, không phải lệnh truy vấn tương đồng. sessionmaker() trả bộ tạo Session gắn ",
+        "engine; autoflush=False không tự flush trước mọi truy vấn, expire_on_commit=False giữ ",
+        "thuộc tính đối tượng sau commit. "
+      ],
+      "png": "evidence\\layout_review\\page_34.png"
+    },
+    {
+      "page": 35,
+      "text_length": 518,
+      "equation_labels": [],
+      "first_lines": [
+        "35 ",
+        " ",
+        "Hình 3.10. Lược đồ quan hệ giữa bảng ảnh và bảng đặc trưng. ",
+        "Bảng 3.10. Các trường trong bảng images. "
+      ],
+      "png": "evidence\\layout_review\\page_35.png"
+    },
+    {
+      "page": 36,
+      "text_length": 1446,
+      "equation_labels": [],
+      "first_lines": [
+        "36 ",
+        "Bảng 3.11. Các trường trong bảng image_features. ",
+        "Trường ",
+        "Kiểu dữ liệu "
+      ],
+      "png": "evidence\\layout_review\\page_36.png"
+    },
+    {
+      "page": 37,
+      "text_length": 854,
+      "equation_labels": [],
+      "first_lines": [
+        "37 ",
+        " ",
+        "Hình 3.11. Tổ chức các bộ đặc trưng trong ba nhóm lưu trữ. ",
+        "Bảng 3.12. Ánh xạ bộ đặc trưng vào các vị trí của mảng lưu trữ. "
+      ],
+      "png": "evidence\\layout_review\\page_37.png"
+    },
+    {
+      "page": 38,
+      "text_length": 2840,
+      "equation_labels": [],
+      "first_lines": [
+        "38 ",
+        "3.6.4. Quy trình lưu trữ và quản trị dữ liệu ",
+        "Từ mỗi ảnh hợp lệ, bộ trích xuất tạo ba vector có kích thước cố định. Hệ thống kiểm ",
+        "tra số phần tử và tính hữu hạn, áp dụng tham số chuẩn hóa thích hợp, gắn phiên bản đặc "
+      ],
+      "png": "evidence\\layout_review\\page_38.png"
+    },
+    {
+      "page": 39,
+      "text_length": 2057,
+      "equation_labels": [],
+      "first_lines": [
+        "39 ",
+        "Đoạn mã 3.36. FeatureBundle.validate() kiểm chiều và giá trị hữu hạn. ",
+        "expected = ((self.color, COLOR_DIM), (self.texture, TEXTURE_DIM), (self.shape, ",
+        "SHAPE_DIM)) "
+      ],
+      "png": "evidence\\layout_review\\page_39.png"
+    },
+    {
+      "page": 40,
+      "text_length": 2342,
+      "equation_labels": [
+        "(3.6)"
+      ],
+      "first_lines": [
+        "40 ",
+        "Đoạn mã 3.40. search_similar_images() đọc ứng viên đúng phiên bản. ",
+        "records = session.scalars( ",
+        "    select(ImageRecord) "
+      ],
+      "png": "evidence\\layout_review\\page_40.png"
+    },
+    {
+      "page": 41,
+      "text_length": 1315,
+      "equation_labels": [],
+      "first_lines": [
+        "41 ",
+        "đã chuẩn hóa lưu trong mảng hình dạng là -0.617245674. Ví dụ này cho thấy cần đọc ",
+        "đúng tầng xử lý khi đối chiếu dữ liệu. ",
+        "Để kiểm chứng chất lượng dữ liệu, ba ảnh PNG đã chuẩn hóa được trích xuất lại và "
+      ],
+      "png": "evidence\\layout_review\\page_41.png"
+    },
+    {
+      "page": 42,
+      "text_length": 1022,
+      "equation_labels": [],
+      "first_lines": [
+        "42 ",
+        "CHƯƠNG 4. XÂY DỰNG HỆ THỐNG TÌM KIẾM ẢNH CHIM TƯƠNG ĐỒNG ",
+        "4.1. Phát biểu bài toán ",
+        "Hệ thống nhận một ảnh chim làm truy vấn và tìm trong tập ảnh đã lưu những ảnh có "
+      ],
+      "png": "evidence\\layout_review\\page_42.png"
+    },
+    {
+      "page": 43,
+      "text_length": 402,
+      "equation_labels": [],
+      "first_lines": [
+        "43 ",
+        "4.2. Sơ đồ khối và quy trình hoạt động ",
+        "4.2.1. Sơ đồ khối tổng thể ",
+        " "
+      ],
+      "png": "evidence\\layout_review\\page_43.png"
+    },
+    {
+      "page": 44,
+      "text_length": 1769,
+      "equation_labels": [],
+      "first_lines": [
+        "44 ",
+        "cho khối so sánh, không tham gia dự đoán tên loài. Thống kê chuẩn hóa được xác định ở ",
+        "luồng chuẩn bị và dùng chung cho cả hai luồng. ",
+        "4.2.2. Chức năng của từng khối "
+      ],
+      "png": "evidence\\layout_review\\page_44.png"
+    },
+    {
+      "page": 45,
+      "text_length": 2238,
+      "equation_labels": [
+        "(4.1)"
+      ],
+      "first_lines": [
+        "45 ",
+        "4.3. Phương pháp đo khoảng cách giữa các ảnh ",
+        "4.3.1. Khoảng cách Chi-square ",
+        "Các histogram HSV là những vector không âm đã chuẩn hóa theo tổng trọng số "
+      ],
+      "png": "evidence\\layout_review\\page_45.png"
+    },
+    {
+      "page": 46,
+      "text_length": 2069,
+      "equation_labels": [
+        "(4.2)",
+        "(4.3)",
+        "(4.4)",
+        "(4.5)"
+      ],
+      "first_lines": [
+        "46 ",
+        "4.3.2. Khoảng cách Euclidean ",
+        "GLCM, Gabor, Silhouette, Hu và HOG sử dụng khoảng cách Euclidean: ",
+        "𝑑2(𝑎, 𝑏) = √∑𝑖=1"
+      ],
+      "png": "evidence\\layout_review\\page_46.png"
+    },
+    {
+      "page": 47,
+      "text_length": 2108,
+      "equation_labels": [
+        "(4.6)"
+      ],
+      "first_lines": [
+        "47 ",
+        "Tách ba nhóm thay vì ghép toàn bộ 3537 giá trị để tính một Euclidean duy nhất giúp ",
+        "giữ phép đo thích hợp cho từng dạng dữ liệu và điều chỉnh rõ mức ảnh hưởng của từng ",
+        "nguồn thông tin. HOG có 2916 chiều, lớn hơn nhiều các bộ khác; nếu ghép trực tiếp, độ "
+      ],
+      "png": "evidence\\layout_review\\page_47.png"
+    },
+    {
+      "page": 48,
+      "text_length": 2110,
+      "equation_labels": [
+        "(4.7)"
+      ],
+      "first_lines": [
+        "48 ",
+        "Bảng 4.2. Các mốc p95 dùng chuẩn hóa khoảng cách nhóm. ",
+        "Nhóm ",
+        "p95 "
+      ],
+      "png": "evidence\\layout_review\\page_48.png"
+    },
+    {
+      "page": 49,
+      "text_length": 1990,
+      "equation_labels": [
+        "(4.8)",
+        "(4.9)"
+      ],
+      "first_lines": [
+        "49 ",
+        "q chỉ là chỉ số theo quy tắc nên không bảo đảm giảm Shape luôn làm kết quả tốt hơn. ",
+        "Mặt nạ sai còn có thể làm biến đổi màu sắc và kết cấu. Vì vậy bộ trọng số này được mô tả ",
+        "như cấu hình đang sử dụng, với hiệu quả tổng quát cần được xác nhận trên dữ liệu đánh "
+      ],
+      "png": "evidence\\layout_review\\page_49.png"
+    },
+    {
+      "page": 50,
+      "text_length": 1312,
+      "equation_labels": [],
+      "first_lines": [
+        "50 ",
+        "Hàm thực hiện. similarities(distances,scaling,weights) nhận ba khoảng cách, đối ",
+        "tượng thống kê đã nạp và dictionary W(q). Hàm trả tuple bốn float theo thứ tự điểm tổng, ",
+        "màu, kết cấu, hình dạng: "
+      ],
+      "png": "evidence\\layout_review\\page_50.png"
+    },
+    {
+      "page": 51,
+      "text_length": 1026,
+      "equation_labels": [],
+      "first_lines": [
+        "51 ",
+        " ",
+        "Hình 4.2. Quy trình tính độ tương đồng và xếp hạng từ các vector đặc trưng. ",
+        "Phương pháp hiện tại quét toàn bộ tập lưu trữ, không phân cụm hoặc dùng chỉ mục "
+      ],
+      "png": "evidence\\layout_review\\page_51.png"
+    },
+    {
+      "page": 52,
+      "text_length": 2126,
+      "equation_labels": [],
+      "first_lines": [
+        "52 ",
+        "Đoạn mã 4.7. rank() so sánh một ứng viên với truy vấn. ",
+        "score = similarities( ",
+        "    component_distances(query, candidate, self.settings), "
+      ],
+      "png": "evidence\\layout_review\\page_52.png"
+    },
+    {
+      "page": 53,
+      "text_length": 1123,
+      "equation_labels": [],
+      "first_lines": [
+        "53 ",
+        "4.6.2. Kết quả trích xuất đặc trưng ",
+        "Bảng 4.3. Những kết quả trung gian đại diện của bảy bộ trên Q1. ",
+        "Bộ "
+      ],
+      "png": "evidence\\layout_review\\page_53.png"
+    },
+    {
+      "page": 54,
+      "text_length": 1362,
+      "equation_labels": [
+        "(4.10)"
+      ],
+      "first_lines": [
+        "54 ",
+        "Bảng 4.4. Tính Euclidean từ hai vector GLCM thực tế. ",
+        "Thành phần ",
+        "Q1: ai "
+      ],
+      "png": "evidence\\layout_review\\page_54.png"
+    },
+    {
+      "page": 55,
+      "text_length": 1286,
+      "equation_labels": [
+        "(4.11)",
+        "(4.12)"
+      ],
+      "first_lines": [
+        "55 ",
+        "Bảng 4.5. Tính Euclidean từ hai vector Hu thực tế. ",
+        "Thành phần ",
+        "Q1: ai "
+      ],
+      "png": "evidence\\layout_review\\page_55.png"
+    },
+    {
+      "page": 56,
+      "text_length": 1383,
+      "equation_labels": [
+        "(4.13)"
+      ],
+      "first_lines": [
+        "56 ",
+        "Bảng 4.7. Thành phần Spatial HSV đại diện ở ba vùng. ",
+        "Vùng i trong ",
+        "vùng "
+      ],
+      "png": "evidence\\layout_review\\page_56.png"
+    },
+    {
+      "page": 57,
+      "text_length": 1830,
+      "equation_labels": [
+        "(4.14)",
+        "(4.15)",
+        "(4.16)",
+        "(4.17)"
+      ],
+      "first_lines": [
+        "57 ",
+        " ",
+        "Gabor: tổng δ²=5.005948466, d=√(5.005948466)=2.237397700. Silhouette: tổng ",
+        "δ²=2.106048584, d=√(2.106048584)=1.451223134. HOG: tổng δ²=38.337623539, "
+      ],
+      "png": "evidence\\layout_review\\page_57.png"
+    },
+    {
+      "page": 58,
+      "text_length": 706,
+      "equation_labels": [],
+      "first_lines": [
+        "58 ",
+        "4.6.5. Kết quả truy xuất Top 5 ",
+        " ",
+        "Hình 4.3. Ảnh truy vấn Q1 và năm kết quả theo thứ hạng thực tế. "
+      ],
+      "png": "evidence\\layout_review\\page_58.png"
+    },
+    {
+      "page": 59,
+      "text_length": 2087,
+      "equation_labels": [],
+      "first_lines": [
+        "59 ",
+        "Bảng 4.10. Đóng góp của từng nhóm vào lợi thế của hạng 1 so với hạng 2. ",
+        "Nhóm ",
+        "W × (Shạng1 − "
+      ],
+      "png": "evidence\\layout_review\\page_59.png"
+    },
+    {
+      "page": 60,
+      "text_length": 554,
+      "equation_labels": [],
+      "first_lines": [
+        "60 ",
+        "hoa văn sọc và chim cổ/chân dài. Q1 đã phân tích đầy đủ ở mục 4.6; các trường hợp còn ",
+        "lại được thể hiện dưới đây. ",
+        "Những ví dụ này không được chọn ngẫu nhiên, ảnh từng xuất hiện trong tài liệu và "
+      ],
+      "png": "evidence\\layout_review\\page_60.png"
+    },
+    {
+      "page": 61,
+      "text_length": 713,
+      "equation_labels": [],
+      "first_lines": [
+        "61 ",
+        "Trường hợp Q2: Chim có màu xanh nổi bật. ",
+        " ",
+        "Hình 4.4. Ảnh truy vấn Q2 và Top-5 thực tế. "
+      ],
+      "png": "evidence\\layout_review\\page_61.png"
+    },
+    {
+      "page": 62,
+      "text_length": 751,
+      "equation_labels": [],
+      "first_lines": [
+        "62 ",
+        "Trường hợp Q3: Chim có nhiều mảng màu. ",
+        " ",
+        "Hình 4.5. Ảnh truy vấn Q3 và Top-5 thực tế. "
+      ],
+      "png": "evidence\\layout_review\\page_62.png"
+    },
+    {
+      "page": 63,
+      "text_length": 703,
+      "equation_labels": [],
+      "first_lines": [
+        "63 ",
+        "Trường hợp Q4: Chim có hoa văn sọc. ",
+        " ",
+        "Hình 4.6. Ảnh truy vấn Q4 và Top-5 thực tế. "
+      ],
+      "png": "evidence\\layout_review\\page_63.png"
+    },
+    {
+      "page": 64,
+      "text_length": 956,
+      "equation_labels": [],
+      "first_lines": [
+        "64 ",
+        "Trường hợp Q5: Chim cổ và chân dài. ",
+        " ",
+        "Hình 4.7. Ảnh truy vấn Q5 và Top-5 thực tế. "
+      ],
+      "png": "evidence\\layout_review\\page_64.png"
+    },
+    {
+      "page": 65,
+      "text_length": 2054,
+      "equation_labels": [],
+      "first_lines": [
+        "65 ",
+        "quả với chim cổ dài hoặc nhiều mảng màu cho thấy việc dùng thống kê tổng hợp có thể ",
+        "đánh mất những quan hệ bộ phận nổi bật. Tỷ lệ kết quả quan sát phù hợp không được suy ",
+        "thành độ chính xác tổng quát khi chưa có tiêu chuẩn và tập đánh giá độc lập. "
+      ],
+      "png": "evidence\\layout_review\\page_65.png"
+    },
+    {
+      "page": 66,
+      "text_length": 2424,
+      "equation_labels": [],
+      "first_lines": [
+        "66 ",
+        "4.7.4. Ưu điểm và hạn chế ",
+        "Ưu điểm của phương pháp là biểu diễn được nhiều khía cạnh nội dung và có khả ",
+        "năng giải thích. Có thể truy ngược một histogram về vùng màu, một giá trị Gabor về "
+      ],
+      "png": "evidence\\layout_review\\page_66.png"
+    }
+  ],
+  "overflow": [],
+  "replacement_characters": 0
+}

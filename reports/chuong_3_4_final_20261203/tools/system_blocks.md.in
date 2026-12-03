@@ -1,0 +1,117 @@
+## 4.2. Sơ đồ khối và quy trình hoạt động
+
+### 4.2.1. Sơ đồ khối tổng thể
+
+Hệ thống được tổ chức thành hai luồng có chung quy tắc biểu diễn ảnh. Luồng chuẩn bị xử lý tập ảnh trước khi cung cấp dịch vụ tìm kiếm; luồng truy vấn xử lý một ảnh mới bằng các tham số đã được xác định. Sự phân biệt này có ý nghĩa quan trọng: tập ảnh lưu trữ cung cấp hệ quy chiếu chuẩn hóa, còn ảnh truy vấn chỉ được chuyển vào hệ quy chiếu đó, không làm thay đổi nó.
+
+![Hình 4.1. Hai luồng xử lý và dữ liệu trao đổi giữa các khối của hệ thống.](figures/04_01_tong_the.png)
+
+Các mũi tên liền thể hiện dữ liệu ảnh hoặc vector được chuyển theo thứ tự xử lý. Các nhánh tham số cho thấy trung bình và độ lệch chuẩn được sử dụng lại tại khối chuẩn hóa đặc trưng; p95 được xác định từ khoảng cách giữa các ảnh lưu trữ và cấp cho khối chuẩn hóa khoảng cách. Chất lượng mặt nạ q không ghép vào vector 3537 chiều mà đi riêng từ tiền xử lý đến khối tính tương đồng. Cơ sở dữ liệu cấp vector ứng viên cho khối so sánh và cấp thông tin liên kết ảnh cho khối hiển thị.
+
+### 4.2.2. Chức năng của từng khối
+
+#### 4.2.2.1. Khối tiếp nhận ảnh truy vấn
+
+Khối tiếp nhận đưa ảnh do người dùng cung cấp vào hệ thống và bảo đảm dữ liệu có thể được giải mã. Đầu vào là một tệp ảnh, chẳng hạn JPEG, PNG, BMP, WebP hoặc TIFF; kích thước nguồn chưa bắt buộc là 224 × 224. Trên giao diện, dung lượng tải lên được giới hạn ở 15 MB. Tệp không phải ảnh có thể giải mã được không được chuyển tiếp như một ma trận ảnh hợp lệ.
+
+Ảnh được đọc thành ma trận cường độ 8 bit, giữ kích thước nguồn H × W. Ảnh xám được đưa về biểu diễn màu ba kênh khi cần; ảnh có alpha giữ riêng thông tin trong suốt. Thông tin định hướng EXIF được áp dụng một lần để ma trận phù hợp với hướng hiển thị của ảnh. Bước này không suy đoán đầu chim hay tự lật trái–phải theo hình thể.
+
+Đầu ra là ma trận ảnh màu nguồn H × W × 3 với giá trị kênh trong [0,255], kích thước nguồn và thông tin alpha nếu có. Dữ liệu được chuyển tới tiền xử lý. Nếu giải mã sai hoặc áp dụng định hướng không nhất quán, cả bố trí màu lẫn đường nét của ảnh truy vấn có thể lệch với tập lưu trữ; vì vậy tiếp nhận ảnh là bước bảo đảm tính nhất quán đầu tiên, không phải một bước nhận dạng loài.
+
+#### 4.2.2.2. Khối tiền xử lý ảnh
+
+Khối này loại ảnh hưởng của nền và đưa con chim về bố cục có thể so sánh. Đầu vào là ảnh nguồn từ khối tiếp nhận. Với ảnh mới còn nền, mô hình phân đoạn xác định vùng chim; mặt nạ được nhị phân hóa, làm sạch bằng các phép hình thái, kiểm tra diện tích, kích thước và tính liên thông. Cách triển khai và các ngưỡng cụ thể đã trình bày ở mục 3.3.
+
+Sau khi có mặt nạ phù hợp, ảnh và mặt nạ được cắt theo khung bao có đệm, thu phóng giữ tỷ lệ rồi đặt vào khung vuông. Đầu ra là ảnh màu 224 × 224 × 3, mặt nạ nhị phân 224 × 224 và chỉ số chất lượng q thuộc [0,1]. Mặt nạ xác định pixel nào được xem là thuộc con chim; các vùng ngoài chim không được đưa vào histogram hay thống kê như một phần lông chim.
+
+Ảnh màu và mặt nạ đi tới khối trích xuất, còn q được chuyển riêng đến khối tính tương đồng để điều chỉnh trọng số hình dạng. q được suy ra từ quy mô, liên thông và mức tiếp xúc biên của mặt nạ, không phải độ chính xác phân đoạn do chuyên gia xác nhận. Nền sót hoặc đuôi, chân bị mất có thể ảnh hưởng nhiều nhóm đặc trưng cùng lúc; q cao cũng không bảo đảm mọi bộ phận đều được giữ đúng.
+
+#### 4.2.2.3. Khối trích xuất đặc trưng
+
+Khối trích xuất chuyển nội dung ảnh thành các giá trị số có ý nghĩa và thứ tự cố định. Đầu vào là ảnh màu 224 × 224 × 3 và mặt nạ tương ứng. Trên vùng chim, hệ thống tạo ba nhóm gồm bảy bộ đặc trưng đã xác định ở Chương 2 và triển khai tại mục 3.4.
+
+Nhóm màu gồm Global HSV 288 giá trị mô tả thành phần màu chung và Spatial HSV 216 giá trị mô tả màu tại ba vùng theo chiều ngang khung bao. Nhóm kết cấu gồm GLCM 10 giá trị thống kê quan hệ mức xám và Gabor 36 giá trị phản ánh đáp ứng ở nhiều thang, nhiều hướng. Nhóm hình dạng gồm BBox Silhouette Grid 64 giá trị tỷ lệ chiếm diện tích theo lưới, Hu Moments 7 giá trị sau signed-log và HOG 2916 giá trị hướng gradient cục bộ.
+
+Đầu ra là vector màu 504 chiều, vector kết cấu 46 chiều và vector hình dạng 2987 chiều, tổng 3537 giá trị. Histogram màu không âm và được chuẩn hóa L1 riêng cho toàn cục hoặc từng vùng; Silhouette nằm trong [0,1]; HOG không âm sau chuẩn hóa khối; các đại lượng số còn lại có thang khác nhau. Những biểu diễn này cho phép so sánh màu lông, bề mặt và hình thể bằng phép đo số, nhưng không tự mang ý nghĩa một nhãn loài. Ba vector được chuyển tiếp tới khối chuẩn hóa đặc trưng.
+
+#### 4.2.2.4. Khối chuẩn hóa đặc trưng
+
+Mục đích của khối là đưa ảnh mới vào đúng hệ quy chiếu của các vector lưu trữ. Đầu vào gồm ba vector vừa trích xuất và những tham số trung bình, độ lệch chuẩn đã xác định từ tập ảnh lưu trữ. Việc xử lý không làm thay đổi số chiều hoặc thứ tự các thành phần.
+
+Với GLCM, Gabor và Hu sau signed-log, chuẩn hóa StandardScaler trừ trung bình rồi chia độ lệch chuẩn theo từng chiều, như mục 3.5. Ba bộ sử dụng ba tập tham số riêng, lần lượt có 10, 36 và 7 chiều. Giá trị sau chuẩn hóa có thể âm hoặc lớn hơn 1. Global HSV, Spatial HSV, Silhouette và HOG giữ kết quả sau các phép biến đổi riêng của bộ trích xuất; chúng không được đưa đồng loạt qua một phép chuẩn hóa toàn vector.
+
+Đầu ra vẫn là ba vector 504, 46 và 2987 chiều, nhưng các phần số học đã cùng thang quy chiếu với dữ liệu trong CSDL. Dữ liệu này đi tới khối so sánh. Nếu xác định lại trung bình và độ lệch chuẩn trên riêng ảnh truy vấn, hai phía sẽ thuộc hai hệ quy chiếu khác nhau; khoảng cách khi đó không còn phản ánh cùng một phép so sánh. Vì vậy tham số được tái sử dụng, không được điều chỉnh theo mỗi lượt tìm kiếm.
+
+#### 4.2.2.5. Khối cơ sở dữ liệu ảnh và đặc trưng
+
+Cơ sở dữ liệu quản trị sự liên kết giữa ảnh và biểu diễn nội dung. Trong luồng chuẩn bị, các vector đã chuẩn hóa được lưu cùng mã ảnh, thông tin tệp, đường dẫn ảnh nguồn và ảnh đã xử lý, kích thước nguồn và phiên bản đặc trưng. Nội dung ảnh được giữ trong các tệp bên ngoài; CSDL lưu đường dẫn để tìm đúng tệp khi hiển thị. Lược đồ và cách lưu trữ đã trình bày ở mục 3.6.
+
+Trong luồng tìm kiếm, khối này nhận điều kiện tương thích với cấu trúc và phiên bản đang dùng. Đầu ra là tập ứng viên gồm mã ảnh, thông tin ảnh, đường dẫn, ba vector màu sắc–kết cấu–hình dạng và phiên bản đặc trưng. Mỗi ảnh hiện tại có đúng một bộ vector 3537 giá trị; toàn bộ tập lưu trữ có 1402 ảnh hợp lệ.
+
+Điều kiện lựa chọn ứng viên dựa vào khả năng so sánh dữ liệu, không dựa vào tên loài. Thông tin tên thư mục hoặc loài, nếu có, chỉ phục vụ quản lý và hiển thị, không được dùng để loại những loài khác trước xếp hạng. Các vector được chuyển cho khối so sánh; mã và đường dẫn được giữ đi kèm để liên kết điểm với đúng ảnh. Nhờ vậy, CSDL vừa là nơi quản trị dữ liệu ở luồng chuẩn bị, vừa là nguồn dữ liệu ở luồng tìm kiếm, nhưng không tự tính Top-5 trong cấu hình hiện tại.
+
+#### 4.2.2.6. Khối so sánh đặc trưng
+
+Khối so sánh nhận ba vector của ảnh truy vấn và ba vector tương ứng của một ảnh ứng viên, cùng các hệ số kết hợp trong từng nhóm. Hai phía đã có cùng cấu trúc, thứ tự và tham số chuẩn hóa. Đầu tiên, khối xác định bảy khoảng cách cho Global HSV, Spatial HSV, GLCM, Gabor, Silhouette, Hu Moments và HOG.
+
+Histogram màu dùng Chi-square; Spatial được đo riêng trên ba vùng rồi lấy trung bình. Năm bộ còn lại dùng Euclidean. Mỗi khoảng cách là một số không âm, bằng 0 khi hai biểu diễn tương ứng bằng nhau theo phép đo đó. Khoảng cách nhỏ biểu thị hai ảnh gần nhau theo nguồn thông tin đang xét, không bảo đảm toàn bộ ngoại hình giống nhau hoặc hai ảnh cùng loài.
+
+Tiếp theo, các khoảng cách riêng được kết hợp thành ba khoảng cách nhóm màu sắc, kết cấu và hình dạng theo trọng số cố định trong mục 4.3. Đầu ra gồm bảy khoảng cách bộ và ba khoảng cách nhóm; ba giá trị nhóm được chuyển tới khối chuẩn hóa khoảng cách. Tách từng bộ trước khi kết hợp giúp sử dụng phép đo phù hợp và giải thích được nguồn khác biệt, thay vì để một vector dài tự chi phối phép đo chung.
+
+#### 4.2.2.7. Khối chuẩn hóa khoảng cách
+
+Đầu vào của khối là ba khoảng cách nhóm và ba mốc phân vị p95 tương ứng, đã xác định từ phân bố khoảng cách giữa các ảnh lưu trữ. Dù các chiều GLCM, Gabor và Hu đã được chuẩn hóa, khoảng cách của các bộ khác chiều và các nhóm khác phép đo vẫn chưa có cùng thang. Vì vậy không nên cộng trực tiếp ba khoảng cách thô như những đại lượng tương đương.
+
+Mỗi khoảng cách được chia cho p95 của chính nhóm đó và giới hạn về [0,1]. Đầu ra là ba khoảng cách nhóm đã chuẩn hóa: 0 biểu thị không có khác biệt theo phép đo, còn 1 là mức đã đạt hoặc vượt ngưỡng bão hòa của thang. Các giá trị đi tới khối tính tương đồng. Nguồn dữ liệu, công thức và giới hạn của phép chuẩn hóa được trình bày tại mục 4.4.1.
+
+Mốc p95 được lấy từ tập lưu trữ, không từ điểm phù hợp của truy vấn mới. Dùng phân vị giúp hạn chế ảnh hưởng của một số khoảng cách cực lớn, nhưng các khoảng cách bị giới hạn ở 1 không còn được phân biệt với nhau trong riêng nhóm đó. Đây là bước cân thang khoảng cách sau phép đo, khác với bước cân từng chiều trước phép đo.
+
+#### 4.2.2.8. Khối tính độ tương đồng
+
+Khối tính tương đồng nhận ba khoảng cách đã chuẩn hóa, bộ trọng số nhóm màu–kết cấu–hình dạng là 0,40–0,30–0,30 và chỉ số q của mặt nạ truy vấn. Khối sử dụng q để giảm trọng số hình dạng khi mặt nạ có dấu hiệu kém thuận lợi, rồi chuẩn hóa lại ba trọng số để tổng bằng 1. Khi q gần 1, các trọng số hiệu dụng gần với bộ cơ sở.
+
+Ba khoảng cách được kết hợp bằng tổng có trọng số, tạo khoảng cách tổng hợp D trong [0,1]. Điểm tương đồng tổng hợp được lấy bằng 1−D; ba điểm nhóm cũng được tính bằng 1 trừ khoảng cách chuẩn hóa của từng nhóm. Đầu ra là bốn số trong [0,1] gắn với ảnh ứng viên, gồm điểm tổng hợp và các điểm màu, kết cấu, hình dạng. Điểm tổng hợp chuyển sang xếp hạng; các điểm nhóm được giữ để hiển thị và giải thích.
+
+Phép kết hợp cho phép những nguồn thông tin bổ sung nhau: một ảnh có hình thể gần nhưng khác màu có thể không đứng cao hơn ảnh phù hợp trên nhiều nhóm. Tuy nhiên, cơ chế bù trừ cũng có thể làm một đặc điểm ngoại hình nổi bật bị lấn át. Điểm 0,75 chỉ biểu thị mức điểm theo các đặc trưng và tham số hiện tại, không có nghĩa xác suất cùng loài là 75% hoặc hệ thống có độ chính xác 75%.
+
+#### 4.2.2.9. Khối xếp hạng
+
+Đầu vào là toàn bộ ảnh ứng viên đã có điểm tương đồng tổng hợp và thông tin liên kết. Khối so sánh các điểm, sắp theo thứ tự giảm dần rồi chọn tối đa năm ảnh có điểm cao nhất. Trong tập 1402 ảnh hiện tại, phép đo được thực hiện với toàn bộ ứng viên tương thích, không phân cụm và không thu hẹp theo loài trước khi chọn.
+
+Đầu ra là danh sách thứ hạng từ 1 đến 5, kèm mã ảnh, điểm tổng hợp và ba điểm nhóm. Ảnh đứng đầu là ảnh có điểm cao nhất trong tập đang xét theo đúng hàm điểm, không nhất thiết là ảnh mà mọi người quan sát đều chọn là giống nhất. Khi hai ảnh có điểm bằng nhau, hệ thống chưa quy định một tiêu chí phụ cố định theo mã ảnh; không nên diễn giải chênh lệch thứ tự của những trường hợp hòa điểm như khác biệt nội dung đã được chứng minh.
+
+Quét toàn bộ tránh bỏ sót ứng viên do bước tìm gần đúng, thuận lợi cho kiểm chứng ở quy mô hiện tại. Đổi lại, chi phí tăng theo số ảnh và số thành phần cần so sánh. Khối xếp hạng chuyển danh sách đã chọn cho hiển thị, không thay đổi vector hay cập nhật lại tham số của tập lưu trữ.
+
+#### 4.2.2.10. Khối hiển thị kết quả
+
+Khối hiển thị nhận danh sách đã xếp hạng, thông tin liên kết ảnh và các ảnh trung gian của truy vấn. Từ mã ảnh và đường dẫn quản lý trong CSDL, hệ thống lấy đúng ảnh đã xử lý tương ứng. Giao diện trình bày ảnh gốc của truy vấn, ảnh sau tiền xử lý và mặt nạ để người dùng nhận biết vùng nội dung được đưa vào phép so sánh.
+
+Năm kết quả được đặt theo thứ tự giảm dần, kèm số hạng, tên tệp, thông tin thư mục nếu có, điểm tổng hợp và các điểm màu sắc, kết cấu, hình dạng. Các điểm trong [0,1] được thể hiện theo phần trăm để dễ đọc. Đầu ra cuối cùng vì vậy không chỉ là năm đường dẫn mà là năm ảnh có thứ tự, có số điểm và có thông tin giúp người dùng đối chiếu trực quan.
+
+Hiển thị các điểm thành phần giúp giải thích một ảnh được chọn vì gần về màu hay vì kết cấu, hình dạng bù lại. Tuy nhiên, giao diện không biến điểm số thành kết luận đúng/sai về loài. Phản hồi của người quan sát vẫn cần thiết để đánh giá tương đồng ngoại hình, đặc biệt ở các trường hợp nhiều mảng màu hoặc hình thể khác rõ dù tổng điểm tương đối cao.
+
+### 4.2.3. Mô tả quy trình hoạt động tổng thể
+
+**Quy trình chuẩn bị tập ảnh lưu trữ.** Tập ảnh thu thập đi qua tiền xử lý để có ảnh màu và mặt nạ chuẩn hóa 224 × 224. Bảy bộ trích xuất chuyển từng ảnh thành ba vector thô 504, 46 và 2987 chiều. Từ các ảnh hợp lệ của tập lưu trữ, hệ thống xác định trung bình, độ lệch chuẩn riêng cho GLCM, Gabor và Hu signed-log, áp dụng chúng cho từng ảnh rồi lưu các vector cùng metadata. Các tham số này được lưu riêng để tái sử dụng, không chỉ giữ trong phiên xử lý hiện tại.
+
+Sau khi có các vector so sánh, hệ thống lấy mẫu các cặp ảnh khác nhau của tập lưu trữ, tính khoảng cách nhóm và xác định ba p95. Đây là bước tạo thang khoảng cách của tập ảnh, không phải bước gán relevance cho truy vấn. Kết quả của luồng chuẩn bị gồm CSDL ảnh–đặc trưng, tệp ảnh đã xử lý và bộ tham số chuẩn hóa đặc trưng, chuẩn hóa khoảng cách. Khi chỉ bổ sung ảnh mới vào hệ đang có, ảnh mới dùng lại bộ tham số hiện hành để tránh trộn các hệ quy chiếu.
+
+**Quy trình tìm kiếm khi có ảnh mới.** Người dùng cung cấp tệp ảnh; khối tiếp nhận tạo ma trận ảnh nguồn. Tiền xử lý tạo ảnh, mặt nạ chuẩn hóa và q. Khối trích xuất tạo ba vector, rồi khối chuẩn hóa áp dụng cùng trung bình và độ lệch chuẩn đã lưu. Song song với biểu diễn truy vấn, CSDL cung cấp các vector ứng viên đúng phiên bản cùng thông tin liên kết ảnh.
+
+Với từng ứng viên, khối so sánh xác định bảy khoảng cách và kết hợp thành ba khoảng cách nhóm. Khối chuẩn hóa khoảng cách chia cho p95 tương ứng, giới hạn về [0,1]; khối tính tương đồng sử dụng trọng số và q để tạo điểm tổng hợp, điểm nhóm. Sau khi mọi ứng viên có điểm, khối xếp hạng chọn năm ảnh tốt nhất theo thứ tự giảm dần. Khối hiển thị liên kết lại các ảnh và trình bày kết quả cho người dùng. Không có bước lấy tên loài làm bộ lọc và không có bước dùng truy vấn để xác định lại scaler hoặc p95.
+
+**Bảng 4.1. Tóm tắt đầu vào và đầu ra của các khối trong luồng tìm kiếm.**
+
+|Khối|Đầu vào|Đầu ra|
+|---|---|---|
+|Tiếp nhận|Tệp ảnh mới|Ma trận màu H × W × 3, thông tin nguồn.|
+|Tiền xử lý|Ảnh nguồn|Ảnh 224 × 224 × 3, mặt nạ 224 × 224, q.|
+|Trích xuất|Ảnh và mặt nạ|Ba vector 504, 46, 2987 chiều.|
+|Chuẩn hóa đặc trưng|Ba vector và trung bình, độ lệch chuẩn đã lưu|Ba vector cùng hệ quy chiếu CSDL.|
+|CSDL|Điều kiện tương thích phiên bản|Vector ứng viên, mã và liên kết ảnh.|
+|So sánh|Vector truy vấn, ứng viên và trọng số trong nhóm|Bảy khoảng cách bộ, ba khoảng cách nhóm.|
+|Chuẩn hóa khoảng cách|Ba khoảng cách nhóm, ba p95|Ba khoảng cách trong [0,1].|
+|Tính tương đồng|Khoảng cách chuẩn hóa, trọng số nhóm, q|Điểm tổng hợp và ba điểm nhóm.|
+|Xếp hạng|Điểm của toàn bộ ứng viên|Tối đa năm ảnh có hạng và điểm.|
+|Hiển thị|Danh sách đã chọn, liên kết ảnh|Năm ảnh, thứ hạng, điểm và ảnh trung gian truy vấn.|
+

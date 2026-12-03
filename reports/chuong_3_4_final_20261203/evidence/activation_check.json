@@ -1,0 +1,6 @@
+{
+  "source_database_unchanged": true,
+  "active_database": "bird_cbir_clean_v3_7features",
+  "weights_unchanged": true,
+  "other_extractors_and_preprocessing_unchanged": true
+}

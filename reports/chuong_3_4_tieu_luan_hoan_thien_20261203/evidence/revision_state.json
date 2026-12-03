@@ -1,0 +1,45 @@
+{
+  "code_blocks": {
+    "3": 41,
+    "4": 8
+  },
+  "chapter3_equations_old_to_new": {
+    "3.1": "3.1",
+    "3.2": "3.2",
+    "3.3": "3.3",
+    "3.4": "3.4",
+    "3.29": "3.5",
+    "3.30": "3.6"
+  },
+  "chapter3_table_map": {
+    "3.1": "3.1",
+    "3.2": "3.2",
+    "3.3": "3.3",
+    "3.11": "3.4",
+    "3.4": "3.5",
+    "3.12": "3.6",
+    "3.5": "3.7",
+    "3.6": "3.8",
+    "3.7": "3.9",
+    "3.8": "3.10",
+    "3.9": "3.11",
+    "3.10": "3.12"
+  },
+  "chapter4_examples_and_metrics_unchanged": true,
+  "chapter4_text_only_change": "Sửa một dẫn chiếu chỉ số HOG từ công thức tại 3.4.7 sang 2.3.3 và cách triển khai 3.4.7",
+  "chapter4_evidence_sha256": "561a06f0a2075891ef412f8b11e8dc09f5cd0845e2536bf3b358d032c56016ba",
+  "earlier_critical_equations": {
+    "3.18": "Gabor Mean/Std → mục 2.2.2; mean()/std() trong phần triển khai 3.4.4",
+    "3.19": "Silhouette occupancy → mục 2.3.1; np.mean(cell) ở phần triển khai 3.4.5",
+    "3.28": "Chỉ số/số chiều HOG → mục 2.3.3; lời gọi hog và tensor (9,9,2,2,9) ở 3.4.7"
+  },
+  "not_executed": [
+    "create_tables",
+    "index_dataset",
+    "fit_dataset",
+    "prepare",
+    "commit_prepared",
+    "database writes",
+    "new query evaluation"
+  ]
+}

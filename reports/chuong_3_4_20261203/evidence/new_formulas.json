@@ -1,0 +1,210 @@
+[
+  {
+    "id": "C3-01",
+    "latex": "j^*=\\arg\\max_j c_j\\sqrt{\\max(A_j/(HW),10^{-8})}",
+    "file": "app/preprocessing/core.py:YoloBirdSegmenter.segment",
+    "symbols": "c_j=confidence; A_j=sum(binary); H,W=image_bgr.shape; tên class từ result.names",
+    "io": "BGR H×W×3 → mask bool H×W",
+    "source": "c_j/A từ YOLO đang chạy; .05 từ Settings; 1e-8 và conf=.001 trong code"
+  },
+  {
+    "id": "C3-02",
+    "latex": "q=0.45q_A+0.25q_B+0.20q_C+0.10q_E",
+    "file": "app/preprocessing/core.py:validate_mask",
+    "symbols": "q_A=min(1,ratio/(2*MASK_MIN_RATIO)); q_B=min(1,min_bbox_dim/(2*MASK_MIN_DIMENSION)); q_C=1 nếu một component, ngược lại max(.25,1/max(1,n)); q_E=.65 nếu cờ biên, ngược lại1",
+    "io": "mask H×W → MaskQuality(valid,ratio,n,touches,q)",
+    "source": "ratio/bbox/components từ mask; hệ số .45/.25/.20/.10 và .65/.25 trong code, ngưỡng từ .env"
+  },
+  {
+    "id": "C3-03",
+    "latex": "s=\\min(224/w,224/h),\\quad w^\\prime=\\max(1,\\min(224,\\operatorname{round}(sw))),\\quad h^\\prime=\\max(1,\\min(224,\\operatorname{round}(sh)))",
+    "file": "app/preprocessing/core.py:normalize_bird",
+    "symbols": "w,h=crop_mask.shape đảo thứ tự; s=scale; w′/h′=new_width/new_height; T=Settings.target_size",
+    "io": "crop BGR/mask → resize + canvas224",
+    "source": "224 từ .env; padding .10 từ .env; phép round Python và clamp trong code"
+  },
+  {
+    "id": "C3-04",
+    "latex": "w(p)=a+(1-a)\\frac{S(p)}{255},\\quad C_{hsv}=\\sum_{p\\in\\Omega}w(p)\\,\\mathbf{1}[p\\mapsto(h,s,v)]",
+    "file": "app/features/color.py:_joint_hsv_histogram",
+    "symbols": "S(p)=pixels[:,1]; saturation_weights=w; histogram=C; Ω=mask true; h/s/v là chỉ số bin, không phải giá trị H/S/V",
+    "io": "HSV uint8 + mask → weighted count288",
+    "source": "a=.10 hardcoded; .90=1−a; bins=(18,4,4) hằng; S do cvtColor từ processed.image"
+  },
+  {
+    "id": "C3-05",
+    "latex": "\\widetilde C_{hsv}=bC_{hsv}+\\frac{1-b}{2}C_{(h-1)\\bmod H_b,s,v}+\\frac{1-b}{2}C_{(h+1)\\bmod H_b,s,v},\\quad f_i=\\frac{\\widetilde C_i}{\\sum_j\\widetilde C_j}",
+    "file": "app/features/color.py:_joint_hsv_histogram",
+    "symbols": "histogram trước/sau np.roll; H_b=18 Global hoặc12 Spatial; f=histogram sau /=total",
+    "io": "weighted counts → smoothing chỉ Hue → histogram L1 float32",
+    "source": "b=.50 hardcoded; hai lân cận=.25; np.roll axis0; total tính từ histogram đã ravel"
+  },
+  {
+    "id": "C3-06",
+    "latex": "\\operatorname{Contrast}=\\sum_{i,j}(i-j)^2P_{ij},\\quad \\operatorname{Energy}=\\sqrt{\\sum_{i,j}P_{ij}^2},\\quad \\operatorname{Homogeneity}=\\sum_{i,j}\\frac{P_{ij}}{1+(i-j)^2}",
+    "file": "app/features/texture.py:_glcm_properties",
+    "symbols": "matrix=P; i,j=np.indices; delta=i−j; energy không phải ASM",
+    "io": "P32×32 xác suất →3stats",
+    "source": "P từ _masked_glcm; công thức hằng trong code"
+  },
+  {
+    "id": "C3-07",
+    "latex": "\\operatorname{Corr}=\\frac{\\sum_{i,j}(i-\\mu_i)(j-\\mu_j)P_{ij}}{\\sigma_i\\sigma_j},\\quad \\operatorname{Entropy}=-\\sum_{P_{ij}>0}P_{ij}\\log_2(P_{ij}+10^{-12})",
+    "file": "app/features/texture.py:_glcm_properties",
+    "symbols": "μ_i/μ_j=marginal means; σ_i/σ_j=marginal std; positive=matrix[matrix>0]",
+    "io": "P32×32 → corr,entropy",
+    "source": "marginals tính từ ảnh; ngưỡng denominator>1e-12 trong code, nếu không thìcorr=1"
+  },
+  {
+    "id": "C3-08",
+    "latex": "x^\\prime=x\\cos\\theta+y\\sin\\theta,\\quad y^\\prime=-x\\sin\\theta+y\\cos\\theta,\\quad g(x,y)=\\exp\\left(-\\frac{x^{\\prime2}+\\gamma^2y^{\\prime2}}{2\\sigma^2}\\right)\\cos\\left(\\frac{2\\pi x^\\prime}{\\lambda}+\\psi\\right)",
+    "file": "app/features/gabor.py:_kernel",
+    "symbols": "σ=sigma; θ=orientation; λ=wavelength; gamma=.5,psi=0; cv2.getGaborKernel tính tọa độ centered từ −(K−1)/2..+(K−1)/2",
+    "io": "tham số kernel → ma trận K×K float32",
+    "source": "λ/θ/sigma/gamma/psi hằng trong module, không đọc .env"
+  },
+  {
+    "id": "C3-09",
+    "latex": "K=\\operatorname{oddceil}(6\\sigma),\\quad \\widehat g=\\frac{g-\\overline g}{\\sqrt{\\sum(g-\\overline g)^2}+10^{-8}},\\quad Q=|\\operatorname{filter2D}(I_{128},\\widehat g)|",
+    "file": "app/features/gabor.py:_kernel,extract_gabor_features",
+    "symbols": "kernel trừ mean rồi L2; resized=I128 đã fill nền; response=Q",
+    "io": "gray128 +18kernel →18abs response128",
+    "source": "oddceil:ceil rồi tăng1 nếu chẵn; BORDER_REFLECT; EPSILON1e−8 ngoài sqrt"
+  },
+  {
+    "id": "C3-10",
+    "latex": "f_{8r+c}=\\frac{1}{256}\\sum_{y=16r}^{16r+15}\\sum_{x=16c}^{16c+15}M_{128}(y,x),\\quad 0\\leq r,c<8",
+    "file": "app/features/shape.py:_silhouette_grid",
+    "symbols": "normalized=M128; cell là lát16×16; cells là list64 occupancy",
+    "io": "mask128bool →64float32[0,1]",
+    "source": "128/8 và square pad hằng; mask lấy từ processed.mask"
+  },
+  {
+    "id": "C3-11",
+    "latex": "m_{pq}=\\sum_{x,y}x^py^qM(x,y),\\quad \\bar x=m_{10}/m_{00},\\quad \\bar y=m_{01}/m_{00}",
+    "file": "app/features/hu.py:extract_hu_moments",
+    "symbols": "cv2.moments keys m00,m10,m01,m20,m11,m02,m30,m21,m12,m03; x=col,y=row",
+    "io": "maskbool224 → raw moments float64 +centroid",
+    "source": "coords từ ảnh raster224, không phải kích thước thật của chim"
+  },
+  {
+    "id": "C3-12",
+    "latex": "\\mu_{pq}=\\sum_{x,y}(x-\\bar x)^p(y-\\bar y)^qM(x,y),\\quad \\eta_{pq}=\\frac{\\mu_{pq}}{m_{00}^{1+(p+q)/2}}",
+    "file": "app/features/hu.py:extract_hu_moments",
+    "symbols": "moments[mu20/mu11/...], moments[nu20/nu11/...]; η tương ứng nu chứ không m",
+    "io": "raw moments → centered/normalized moments → cv2.HuMoments",
+    "source": "tính bởi OpenCV; mẫu số diện tích m00 từ mask không rỗng"
+  },
+  {
+    "id": "C3-13",
+    "latex": "\\ell_i=\\begin{cases}-\\operatorname{sign}(\\phi_i)\\log_{10}|\\phi_i|,&|\\phi_i|>10^{-30},\\\\0,&\\text{otherwise},\\end{cases}\\quad z_i=\\frac{\\ell_i-\\mu_i^{(data)}}{s_i^{(data)}}",
+    "file": "app/features/hu.py:extract_hu_moments;app/features/normalization.py:transform",
+    "symbols": "raw=φ float64; result=ℓ float32; shape[64:71] sau normalizers=z",
+    "io": "7Hu →7signedlog →7z",
+    "source": "1e−30 hardcoded; mean_/scale_ từ hu_scaler.joblib; nan_to_num nan0,+inf30,−inf−30"
+  },
+  {
+    "id": "C3-14",
+    "latex": "J=\\sqrt{\\operatorname{Resize}_{160}(M I_{gray}/255)},\\quad G_x(y,x)=J(y,x+1)-J(y,x-1),\\quad G_y(y,x)=J(y+1,x)-J(y-1,x)",
+    "file": "app/features/hog.py:extract_hog_features;skimage.feature._hog:_hog_channel_gradient",
+    "symbols": "resized=grayresize; transform_sqrt tạo J; g_col=Gx,g_row=Gy",
+    "io": "float32gray224+mask →J160→2gradient160",
+    "source": "sqrt=True,AREAresize; central differences không chia2; biên g_row hàng đầu/cuối=0, g_col cột đầu/cuối=0"
+  },
+  {
+    "id": "C3-15",
+    "latex": "m=\\sqrt{G_x^2+G_y^2},\\quad \\theta=(\\operatorname{atan2}(G_y,G_x)180/\\pi)\\bmod180,\\quad H_{rck}=\\frac{1}{256}\\sum_{p\\in cell(r,c)}m(p)\\mathbf1[20k\\leq\\theta(p)<20(k+1)]",
+    "file": "skimage.feature._hog:_hog_channel_gradient;skimage.feature._hoghistogram:hog_histograms",
+    "symbols": "orientation_histogram=H10×10×9; unsigned angle[0,180); gradient chuyển float64 trước extension",
+    "io": "Gx/Gy160 →cellhist10×10×9",
+    "source": "9binhard assignment; không nội suy góc/không bỏ chia diện tích; kiểm chứng độc lập fullcellhist"
+  },
+  {
+    "id": "C3-16",
+    "latex": "u=\\frac{v}{\\sqrt{\\sum_i v_i^2+\\epsilon^2}},\\quad c_i=\\min(u_i,0.2),\\quad z=\\frac{c}{\\sqrt{\\sum_i c_i^2+\\epsilon^2}},\\quad\\epsilon=10^{-5}",
+    "file": "skimage.feature._hog:_hog_normalize_block",
+    "symbols": "v=36cellhist(block); u=L2first; c=clipped; normalized_blocks=z",
+    "io": "36nonnegative →36L2-Hys float32",
+    "source": "eps1e−5 và clip.2 trong installed _hog.py; không phải EPSILON1e−10 của similarity"
+  },
+  {
+    "id": "C3-17",
+    "latex": "i=((((9b_r+b_c)2+c_r)2+c_c)9+k),\\quad D=9\\cdot9\\cdot2\\cdot2\\cdot9=2916",
+    "file": "app/features/hog.py:extract_hog_features;skimage.feature._hog:hog",
+    "symbols": "normalized_blocks shape(9,9,2,2,9); ravel Corder; br/bc0..8;cr/cc0..1;k0..8",
+    "io": "blocktensor →2916float32",
+    "source": "HOG_SIZE160,CELL16,BLOCK2,BINS9 constants; Shape storage offset71"
+  },
+  {
+    "id": "C3-18",
+    "latex": "\\mu_j^{(data)}=\\frac{1}{N}\\sum_{n=1}^N x_{nj},\\quad v_j^{(data)}=\\frac{1}{N}\\sum_{n=1}^N(x_{nj}-\\mu_j^{(data)})^2,\\quad z_j=\\frac{x_j-\\mu_j^{(data)}}{s_j^{(data)}}",
+    "file": "app/features/normalization.py:FeatureNormalizers.fit,transform",
+    "symbols": "StandardScaler.mean_/var_/scale_; scale thường sqrt(var), phương sai0/nearconstant dùngscale1 theo sklearn; không thêm epsilon tùy ý",
+    "io": "rawGLCM10/Gabor36/Husignedlog7 →standardized corresponding dimensions",
+    "source": "load ba joblib tại models/dataset_v2_224; fit_scope toàn1402galleryproduction; không fit trong query"
+  },
+  {
+    "id": "C3-19",
+    "latex": "B_{vector}=N\\cdot(504+74+2987)\\cdot4=1402\\cdot3565\\cdot4=19992520\\;\\mathrm{bytes}",
+    "file": "app/models/feature.py:ImageFeature",
+    "symbols": "N=count(image_features);3cardinality từ SQL;REAL=_float4 bốn byte thành phần",
+    "io": "sốảnh/chiều/kiểu →payload lý thuyết",
+    "source": "count/schema PostgreSQL live; chưa tínhheader,arrayalignment,metadata,index,TOAST"
+  },
+  {
+    "id": "C4-01",
+    "latex": "d_{\\chi^2}(a,b)=\\frac12\\sum_i\\frac{(a_i-b_i)^2}{a_i+b_i+10^{-10}}",
+    "file": "app/retrieval/similarity.py:chi_square_distance",
+    "symbols": "first/second là histogram float32 từ query/DB, castfloat64 trước tính;EPSILON1e−10",
+    "io": "hai histogram cùngchiều khôngâm →scalar d≥0",
+    "source": "query từ extractor; candidate từDB;epsilon/codehằng, khôngphải giátrịfit"
+  },
+  {
+    "id": "C4-02",
+    "latex": "d_2(a,b)=\\sqrt{\\sum_i(a_i-b_i)^2}",
+    "file": "app/retrieval/similarity.py:euclidean_distance",
+    "symbols": "GLCM/Gabor/Huz;Siloccupancy;HOGL2Hys; np.asarray(...float64) trước np.linalg.norm",
+    "io": "hai vector từngdescriptor →scalar distance",
+    "source": "scale của3descriptor lấy từ joblib; không áp χ² cho zâm"
+  },
+  {
+    "id": "C4-03",
+    "latex": "d_C=0.90d_{Global}+0.10\\frac{d_{Spatial,0}+d_{Spatial,1}+d_{Spatial,2}}3",
+    "file": "app/retrieval/similarity.py:component_distances",
+    "symbols": "joint_color=dGlobal; spatial_color=meanregionchi; color=dC",
+    "io": "288+216hist từngảnh →dC",
+    "source": "subweights từ Settings/.env: COLOR_JOINT_WEIGHT=.9,COLOR_SPATIAL_WEIGHT=.1"
+  },
+  {
+    "id": "C4-04",
+    "latex": "d_T=0d_{LBP}+0.20d_{GLCM}+0.80d_{Gabor},\\quad d_S=0.72d_{Sil}+0.10d_{Hu}+0.18d_{HOG}",
+    "file": "app/retrieval/similarity.py:component_distances",
+    "symbols": "texture/shape là scalar nhóm;rawdescriptor distances khôngphải điểm%",
+    "io": "5L2 scalars +LBPoff →dT,dS",
+    "source": "Settings/.env trọng số; noLBP0khôngtínhχ²LBP trongcomponent_distances"
+  },
+  {
+    "id": "C4-05",
+    "latex": "\\widehat d_g=\\operatorname{clip}\\left(\\frac{d_g}{p95_g+10^{-10}},0,1\\right),\\quad g\\in\\{C,T,S\\}",
+    "file": "app/retrieval/similarity.py:DistanceRange.normalize",
+    "symbols": "value=groupdistance; self.p95 từdistance_stats.json; p5chỉchẩn đoán",
+    "io": "scalar nhóm≥0 →normalized[0,1]",
+    "source": "p95ước lượng trên gallery profile hiện tại;EPSILON1e−10hằng"
+  },
+  {
+    "id": "C4-06",
+    "latex": "(W_C,W_T,W_S)=\\frac{(0.4,0.3,0.3\\operatorname{clip}(q,0,1))}{0.7+0.3\\operatorname{clip}(q,0,1)}",
+    "file": "app/retrieval/similarity.py:effective_weights",
+    "symbols": "q=processed.quality.quality_score chỉ query; weights dict; chuẩn hóa tổng1",
+    "io": "3baseweights+q →3Wfloat64",
+    "source": "WEIGHT_COLOR=.4,TEXTURE=.3,SHAPE=.3 từ.env; q từvalidate_mask"
+  },
+  {
+    "id": "C4-07",
+    "latex": "D=W_C\\widehat d_C+W_T\\widehat d_T+W_S\\widehat d_S,\\quad S=\\operatorname{clip}(1-D,0,1),\\quad S_g=\\operatorname{clip}(1-\\widehat d_g,0,1)",
+    "file": "app/retrieval/similarity.py:similarities",
+    "symbols": "normalized=GroupDistances; final_distance=D;score[0]=S;score[1:]=groupS",
+    "io": "normalized3groups +effectiveweights →4scores[0,1]",
+    "source": "weights từC4-06; normalized từC4-05; không cóspeciesprior"
+  }
+]

@@ -1,0 +1,935 @@
+{
+  "app\\__init__.py": {
+    "sha256": "df6a659ec40d000ffb57131103ec60624ea16b3e0fedbb8489c264ea19147c81",
+    "lines": 1,
+    "symbols": []
+  },
+  "app\\__main__.py": {
+    "sha256": "3853b7d9cb62c59f36859e01ba68ae14b836e3e32d345c8d0dfd1ae17655b9d9",
+    "lines": 5,
+    "symbols": []
+  },
+  "app\\cli.py": {
+    "sha256": "dac5167001699090ada9152a8c0890938ad7d43ed68db63efa91726800c4c9f4",
+    "lines": 165,
+    "symbols": [
+      {
+        "name": "json_print",
+        "line": 27,
+        "end": 28,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parser",
+        "line": 31,
+        "end": 60,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "preprocess",
+        "line": 63,
+        "end": 86,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run",
+        "line": 89,
+        "end": 154,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "line": 157,
+        "end": 165,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\config.py": {
+    "sha256": "a56de2d7366d6810863dd38683374f3892a34180621cac6ff4766e5f2744d151",
+    "lines": 80,
+    "symbols": [
+      {
+        "name": "Settings",
+        "line": 11,
+        "end": 75,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "get_settings",
+        "line": 79,
+        "end": 80,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "project_relative_path",
+        "line": 51,
+        "end": 52,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_weights",
+        "line": 55,
+        "end": 64,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ensure_directories",
+        "line": 66,
+        "end": 68,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "active_dimensions",
+        "line": 71,
+        "end": 75,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\database.py": {
+    "sha256": "e5d703dca271bfbe846bd4a955a8b16c66ffef17ab4973bf08d7ea730fd5da41",
+    "lines": 72,
+    "symbols": [
+      {
+        "name": "Base",
+        "line": 16,
+        "end": 17,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "get_db",
+        "line": 25,
+        "end": 29,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "create_tables",
+        "line": 32,
+        "end": 37,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "create_database_if_missing",
+        "line": 40,
+        "end": 72,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\datasets\\__init__.py": {
+    "sha256": "32b3dba334d02b99deb7eeb39bc706cdad7cb81a5a88dd2d909e37f991441bf9",
+    "lines": 1,
+    "symbols": []
+  },
+  "app\\datasets\\incremental.py": {
+    "sha256": "24971c1d4fec253c5b6ca037e99b56dc19ed5b229a65a2a76143fb58fcdc1390",
+    "lines": 300,
+    "symbols": [
+      {
+        "name": "sha256",
+        "line": 38,
+        "end": 43,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "path_key",
+        "line": 46,
+        "end": 47,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "protected_artifacts",
+        "line": 50,
+        "end": 56,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "verify_hashes",
+        "line": 59,
+        "end": 63,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_records",
+        "line": 66,
+        "end": 68,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "bundle_for",
+        "line": 71,
+        "end": 77,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "fingerprint",
+        "line": 80,
+        "end": 94,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_output",
+        "line": 97,
+        "end": 110,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "prepare",
+        "line": 113,
+        "end": 218,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "commit_prepared",
+        "line": 221,
+        "end": 299,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\datasets\\rebuild.py": {
+    "sha256": "83f9c0693b4956d2b8cda260692c159532621eaa6de7c65345dc12b72605d0fd",
+    "lines": 147,
+    "symbols": [
+      {
+        "name": "PendingImage",
+        "line": 31,
+        "end": 38,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "IndexSummary",
+        "line": 42,
+        "end": 45,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "collect_images",
+        "line": 48,
+        "end": 57,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_species",
+        "line": 60,
+        "end": 62,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_processed_path",
+        "line": 65,
+        "end": 67,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "index_dataset",
+        "line": 70,
+        "end": 147,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\datasets\\snapshot.py": {
+    "sha256": "ded3f768c907c6bf03f109975b5d03ecc2e3ecd18879b152ecd01436eb051f25",
+    "lines": 79,
+    "symbols": [
+      {
+        "name": "file_hash",
+        "line": 18,
+        "end": 22,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "safe_asset",
+        "line": 25,
+        "end": 29,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_snapshot",
+        "line": 32,
+        "end": 53,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "restore_snapshot",
+        "line": 56,
+        "end": 79,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\features\\__init__.py": {
+    "sha256": "d594e647823d233607df9a84610149033ab423491c696c60cf3e1308e2a3c5a2",
+    "lines": 1,
+    "symbols": []
+  },
+  "app\\features\\color.py": {
+    "sha256": "1eb819dfc30625bf406357f2d9ce2ef6bc4f66c0ccd26b6f631dcaf035071f2a",
+    "lines": 84,
+    "symbols": [
+      {
+        "name": "_joint_hsv_histogram",
+        "line": 20,
+        "end": 54,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "extract_color_features",
+        "line": 57,
+        "end": 84,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\features\\extractor.py": {
+    "sha256": "529ed8b2d0546d455498a55656a7204829431e8c82427bdf4cb173927fb01135",
+    "lines": 59,
+    "symbols": [
+      {
+        "name": "FeatureBundle",
+        "line": 22,
+        "end": 34,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "BirdFeatureExtractor",
+        "line": 37,
+        "end": 59,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "validate",
+        "line": 27,
+        "end": 34,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "line": 40,
+        "end": 41,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "extract",
+        "line": 43,
+        "end": 59,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\features\\gabor.py": {
+    "sha256": "66ec57375cd7745333667685ed80b76d2732533fbafe2edc29d6686ea082c878",
+    "lines": 75,
+    "symbols": [
+      {
+        "name": "_kernel",
+        "line": 17,
+        "end": 33,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "extract_gabor_features",
+        "line": 43,
+        "end": 75,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\features\\hog.py": {
+    "sha256": "c9b83dcab8fc97a1143f56c61e699981884a99654e55132c7d6ac97024ee059a",
+    "lines": 47,
+    "symbols": [
+      {
+        "name": "extract_hog_features",
+        "line": 20,
+        "end": 47,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\features\\hu.py": {
+    "sha256": "4ca08fb770770c441c4e69de4250fc9bb4214fdc4c9a8b9cc3724caf190b5198",
+    "lines": 31,
+    "symbols": [
+      {
+        "name": "extract_hu_moments",
+        "line": 12,
+        "end": 31,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\features\\normalization.py": {
+    "sha256": "8449b40cb10981c2d929ae32d8c25eb549c71252b9827306f9edf17d49bc8642",
+    "lines": 71,
+    "symbols": [
+      {
+        "name": "FeatureNormalizers",
+        "line": 19,
+        "end": 71,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "fit",
+        "line": 25,
+        "end": 42,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "transform",
+        "line": 44,
+        "end": 56,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "save",
+        "line": 58,
+        "end": 62,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load",
+        "line": 65,
+        "end": 71,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\features\\shape.py": {
+    "sha256": "68aad835d2f63dc6bd2eea33791a27c7ffa61af5624af5e2584176273a874988",
+    "lines": 51,
+    "symbols": [
+      {
+        "name": "_bbox_normalized_mask",
+        "line": 16,
+        "end": 30,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_silhouette_grid",
+        "line": 33,
+        "end": 39,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "extract_shape_features",
+        "line": 42,
+        "end": 51,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\features\\texture.py": {
+    "sha256": "5c0a2037bdc73252f2a902d826f83ba47261674afc75393476065c6cde38f258",
+    "lines": 125,
+    "symbols": [
+      {
+        "name": "_lbp_histogram",
+        "line": 16,
+        "end": 35,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_masked_glcm",
+        "line": 38,
+        "end": 62,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_glcm_properties",
+        "line": 65,
+        "end": 88,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "extract_texture_features",
+        "line": 91,
+        "end": 125,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\main.py": {
+    "sha256": "2d4ae4559a98a501e6f2bfee861f56c0d5ef77da78b4477f9da8765d1f3aa71d",
+    "lines": 39,
+    "symbols": [
+      {
+        "name": "lifespan",
+        "line": 23,
+        "end": 25,
+        "kind": "AsyncFunctionDef"
+      },
+      {
+        "name": "favicon",
+        "line": 36,
+        "end": 39,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\models\\__init__.py": {
+    "sha256": "182b45f7ddb0666f1f85433d050c626de0ac22bfb7fa3c5ad32a8ece433c2c42",
+    "lines": 6,
+    "symbols": []
+  },
+  "app\\models\\feature.py": {
+    "sha256": "5c7cbc947676a215841d10c746cf5f0ba5e20829b0d50d60ac6219b16041bea4",
+    "lines": 29,
+    "symbols": [
+      {
+        "name": "ImageFeature",
+        "line": 14,
+        "end": 29,
+        "kind": "ClassDef"
+      }
+    ]
+  },
+  "app\\models\\image.py": {
+    "sha256": "49379bbc30217df0f211b7de489844a98a8c37ddc98b0555cde25fa22a69bec8",
+    "lines": 29,
+    "symbols": [
+      {
+        "name": "ImageRecord",
+        "line": 13,
+        "end": 29,
+        "kind": "ClassDef"
+      }
+    ]
+  },
+  "app\\pipeline.py": {
+    "sha256": "c3f9c3fa88961ef5c7cb92ed2da6cc84c1b4ec782d1287c9545bdc6fc7f76f38",
+    "lines": 178,
+    "symbols": [
+      {
+        "name": "ExtractedBird",
+        "line": 30,
+        "end": 34,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "RankedFeature",
+        "line": 38,
+        "end": 45,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "BirdCBIRPipeline",
+        "line": 48,
+        "end": 178,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "__init__",
+        "line": 60,
+        "end": 79,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "from_saved_artifacts",
+        "line": 82,
+        "end": 96,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "process",
+        "line": 98,
+        "end": 117,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "fit_dataset",
+        "line": 119,
+        "end": 137,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "normalize",
+        "line": 139,
+        "end": 144,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "rank",
+        "line": 146,
+        "end": 178,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\preprocessing\\__init__.py": {
+    "sha256": "f0c52dfb14db4c789f66c0ee8b4054afba6aef9404d24e4e042cc94922029e51",
+    "lines": 1,
+    "symbols": []
+  },
+  "app\\preprocessing\\core.py": {
+    "sha256": "4adfe7ee57150fe167212ef2a003b9c009dbd263722903954c7db084b0cc03c7",
+    "lines": 379,
+    "symbols": [
+      {
+        "name": "MaskQuality",
+        "line": 25,
+        "end": 30,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ProcessedBird",
+        "line": 34,
+        "end": 40,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_to_uint8",
+        "line": 43,
+        "end": 49,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_decode_oriented",
+        "line": 52,
+        "end": 86,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "decode_image",
+        "line": 89,
+        "end": 97,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load_image",
+        "line": 100,
+        "end": 113,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "bgr_and_alpha",
+        "line": 116,
+        "end": 131,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "infer_foreground_mask",
+        "line": 134,
+        "end": 154,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "clean_mask",
+        "line": 157,
+        "end": 167,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "mask_bbox",
+        "line": 170,
+        "end": 176,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_mask",
+        "line": 179,
+        "end": 217,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_padded_bbox",
+        "line": 220,
+        "end": 227,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "normalize_bird",
+        "line": 230,
+        "end": 276,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "YoloBirdSegmenter",
+        "line": 279,
+        "end": 329,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "get_yolo_segmenter",
+        "line": 333,
+        "end": 336,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "preprocess_array",
+        "line": 339,
+        "end": 360,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "rgba_image",
+        "line": 363,
+        "end": 368,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write_image",
+        "line": 371,
+        "end": 379,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "line": 282,
+        "end": 285,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_load",
+        "line": 287,
+        "end": 296,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "segment",
+        "line": 298,
+        "end": 329,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\preprocessing\\orientation.py": {
+    "sha256": "2f3a8eabde25696ca0b4695f36a85b5283f83a361cb6496e8dd41d469e241760",
+    "lines": 31,
+    "symbols": [
+      {
+        "name": "normalize_orientation",
+        "line": 14,
+        "end": 31,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\preprocessing\\visualization.py": {
+    "sha256": "d02f4ae2eeb1514347014c6ac0cbe2af5703a2d43b75d66ae39e99eb67f54bf1",
+    "lines": 45,
+    "symbols": [
+      {
+        "name": "save_debug_outputs",
+        "line": 13,
+        "end": 45,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\retrieval\\__init__.py": {
+    "sha256": "c90ee50f50927fce7708f5374ba9b867bfa8d6956f1b56169e060675effc39ef",
+    "lines": 1,
+    "symbols": []
+  },
+  "app\\retrieval\\search.py": {
+    "sha256": "d16ae0c8b409ccbb3ef2b8c37e3dadf736521819a45963fe0bb94915cf828e88",
+    "lines": 129,
+    "symbols": [
+      {
+        "name": "_save_query_artifacts",
+        "line": 28,
+        "end": 49,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "search_similar_images",
+        "line": 52,
+        "end": 129,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\retrieval\\similarity.py": {
+    "sha256": "1832e20f8977bf73b4ab68fa40346ceb47bf2bbe329355b6b8e0efabee64e331",
+    "lines": 206,
+    "symbols": [
+      {
+        "name": "chi_square_distance",
+        "line": 22,
+        "end": 25,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "euclidean_distance",
+        "line": 28,
+        "end": 29,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "GroupDistances",
+        "line": 33,
+        "end": 36,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "DistanceRange",
+        "line": 40,
+        "end": 55,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "DistanceScaling",
+        "line": 59,
+        "end": 80,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "component_distances",
+        "line": 83,
+        "end": 142,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "effective_weights",
+        "line": 145,
+        "end": 158,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "similarities",
+        "line": 161,
+        "end": 177,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "fit_distance_scaling",
+        "line": 180,
+        "end": 206,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "normalize",
+        "line": 44,
+        "end": 55,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "normalize",
+        "line": 64,
+        "end": 69,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "save",
+        "line": 71,
+        "end": 73,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load",
+        "line": 76,
+        "end": 80,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\routes\\__init__.py": {
+    "sha256": "5420f769255222a276580534861e900ad8345f0c2afb23b437f060ac9aa560a4",
+    "lines": 1,
+    "symbols": []
+  },
+  "app\\routes\\api.py": {
+    "sha256": "b4fd53c27ece35884cf0ed2ac288b9c87edbd418c3cf285aefa97f45949e7d8d",
+    "lines": 101,
+    "symbols": [
+      {
+        "name": "_read_upload",
+        "line": 25,
+        "end": 32,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "search_api",
+        "line": 36,
+        "end": 54,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "image_file",
+        "line": 58,
+        "end": 65,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "health",
+        "line": 69,
+        "end": 86,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "stats",
+        "line": 90,
+        "end": 101,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\routes\\web.py": {
+    "sha256": "590d782359396452966c1db758161d549c94a4fecfbef6cbd971f32f2e5f8c63",
+    "lines": 75,
+    "symbols": [
+      {
+        "name": "_stats",
+        "line": 22,
+        "end": 29,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "index",
+        "line": 33,
+        "end": 44,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "search_page",
+        "line": 48,
+        "end": 75,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "app\\schemas\\__init__.py": {
+    "sha256": "13d7528a130355f83761d3035d1afaff522404da6dc5231052f9b53985586489",
+    "lines": 1,
+    "symbols": []
+  },
+  "app\\schemas\\image.py": {
+    "sha256": "9dcc17fd077efcb5a213cb49da1870957f4f1bd2c26bb0c8a0876efe59575ccc",
+    "lines": 14,
+    "symbols": [
+      {
+        "name": "ImageResponse",
+        "line": 6,
+        "end": 14,
+        "kind": "ClassDef"
+      }
+    ]
+  },
+  "app\\schemas\\search.py": {
+    "sha256": "ea778f549cd98436bac12742d39edc7198f45dd4f506566071067c886d7e7529",
+    "lines": 28,
+    "symbols": [
+      {
+        "name": "SearchResult",
+        "line": 6,
+        "end": 14,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SearchDebug",
+        "line": 17,
+        "end": 19,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SearchResponse",
+        "line": 22,
+        "end": 28,
+        "kind": "ClassDef"
+      }
+    ]
+  }
+}

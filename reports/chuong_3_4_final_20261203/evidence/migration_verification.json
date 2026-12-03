@@ -1,0 +1,57 @@
+{
+  "source_database": "bird_cbir_clean_v2",
+  "target_database": "bird_cbir_clean_v3_7features",
+  "source_unchanged": true,
+  "images": 1402,
+  "features": 1402,
+  "version": "v11-224-exif-7f",
+  "dimensions": [
+    504,
+    46,
+    2987
+  ],
+  "finite": true,
+  "retained_values_bit_exact": true,
+  "scalers_refit": false,
+  "artifacts_unchanged": true,
+  "pair_checks": 20000,
+  "maximum_group_distance_difference": 0.0,
+  "top5_cases_equal": 6,
+  "raw_and_normalized_fixture_images": 16,
+  "storage_bytes": {
+    "images": 565248,
+    "image_features": 12926976,
+    "database": 21960383
+  },
+  "theoretical_per_image": 14148,
+  "theoretical_total": 19835496,
+  "portable_snapshot": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\data\\snapshots\\gallery_v11_7features.jsonl.gz",
+  "snapshot_sha256": "7f4afbb55f364331a0f6f4810cd81960452949542a831c5de2e250f652b99904",
+  "latency_samples": [
+    {
+      "case": "Q1",
+      "rank_ms": 352.15900000184774
+    },
+    {
+      "case": "Q2",
+      "rank_ms": 255.3872999997111
+    },
+    {
+      "case": "Q3",
+      "rank_ms": 295.22220000217203
+    },
+    {
+      "case": "Q4",
+      "rank_ms": 299.9248999985866
+    },
+    {
+      "case": "Q5",
+      "rank_ms": 297.93380000046454
+    },
+    {
+      "case": "Q6",
+      "rank_ms": 329.59769999433775
+    }
+  ],
+  "note": "SQL slices are 1-based. Only the clone was updated; original database and artifacts are unchanged."
+}

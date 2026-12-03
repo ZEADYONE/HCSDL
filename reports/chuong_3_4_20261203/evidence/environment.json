@@ -1,0 +1,23 @@
+{
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "D:\\PROJECT\\TEST CSDL\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "versions": {
+    "numpy": "2.5.3",
+    "opencv-python": "5.0.0.93",
+    "scikit-image": "0.26.0",
+    "scikit-learn": "1.9.1",
+    "ultralytics": "8.4.157",
+    "torch": "2.14.0",
+    "sqlalchemy": "2.0.54",
+    "psycopg": "3.3.6",
+    "fastapi": "0.141.1",
+    "uvicorn": "0.53.0",
+    "pydantic": "2.13.5",
+    "pydantic-settings": "2.15.0",
+    "pillow": "12.3.0",
+    "jinja2": "3.1.6",
+    "joblib": "1.6.0"
+  }
+}

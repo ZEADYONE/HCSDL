@@ -1,0 +1,79 @@
+[
+  {
+    "test": "missing_image",
+    "status": 422,
+    "expected": 422,
+    "passed": true,
+    "elapsed_ms": 10.096600002725609
+  },
+  {
+    "test": "wrong_mime",
+    "status": 415,
+    "expected": 415,
+    "passed": true,
+    "elapsed_ms": 2.467399994202424
+  },
+  {
+    "test": "empty",
+    "status": 422,
+    "expected": 422,
+    "passed": true,
+    "elapsed_ms": 3.147399998852052
+  },
+  {
+    "test": "corrupt",
+    "status": 422,
+    "expected": 422,
+    "passed": true,
+    "elapsed_ms": 2.6532000047154725
+  },
+  {
+    "test": "invalid_top_k",
+    "status": 422,
+    "expected": 422,
+    "passed": true,
+    "elapsed_ms": 2.0178999984636903
+  },
+  {
+    "test": "too_large",
+    "status": 413,
+    "expected": 413,
+    "passed": true,
+    "elapsed_ms": 36.80489999533165
+  },
+  {
+    "test": "valid_top5",
+    "status": 200,
+    "expected": 200,
+    "passed": true,
+    "elapsed_ms": 7262.671699994826,
+    "top5_ids": [
+      478,
+      487,
+      493,
+      483,
+      1049
+    ],
+    "same_top5_as_trace": true
+  },
+  {
+    "test": "/api/health",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "test": "/api/stats",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "test": "/api/images/478",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "test": "/api/images/-1",
+    "status": 404,
+    "passed": true
+  }
+]

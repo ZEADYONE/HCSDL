@@ -1,0 +1,21 @@
+{
+  "database_bytes": 22025919,
+  "vector_storage_column_bytes": 10895234,
+  "attributes": [
+    {
+      "attname": "color_vector",
+      "attstorage": "x",
+      "attcompression": ""
+    },
+    {
+      "attname": "texture_vector",
+      "attstorage": "x",
+      "attcompression": ""
+    },
+    {
+      "attname": "shape_vector",
+      "attstorage": "x",
+      "attcompression": ""
+    }
+  ]
+}

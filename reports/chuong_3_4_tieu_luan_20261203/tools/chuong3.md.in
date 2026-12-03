@@ -1,0 +1,499 @@
+# CHƯƠNG 3. TRIỂN KHAI TRÍCH XUẤT VÀ QUẢN TRỊ CÁC ĐẶC TRƯNG ẢNH CHIM
+
+## 3.1. Tổng quan phương pháp triển khai
+
+Các bộ đặc trưng ở Chương 2 mô tả những khía cạnh khác nhau của một con chim: thành phần và vị trí màu sắc, sự biến thiên của kết cấu lông, hình thể tổng thể và phân bố đường nét. Để sử dụng các thông tin này trong tìm kiếm ảnh, mỗi ảnh cần được chuyển thành một tập giá trị số có cấu trúc thống nhất. Chương này trình bày cách triển khai quá trình chuyển đổi đó, các giá trị thu được trên ảnh thực tế và phương pháp quản trị chúng trong cơ sở dữ liệu.
+
+Quy trình gồm bốn công đoạn chính: tiền xử lý để xác định vùng chim và chuẩn hóa bố cục; trích xuất bảy bộ đặc trưng; chuẩn hóa những đại lượng có thang đo khác nhau; lưu trữ các vector cùng thông tin quản lý ảnh. Nhờ thực hiện cùng quy trình, đặc trưng của ảnh trong tập lưu trữ và ảnh truy vấn có thể được so sánh trực tiếp ở Chương 4.
+
+![Hình 3.1. Quy trình trích xuất và lưu trữ các đặc trưng ảnh chim.](figures/03_01_trich_xuat_luu_tru.png)
+
+Trong bộ dữ liệu đang sử dụng, 1402 ảnh đã được xử lý và có đầy đủ bản ghi đặc trưng. Ảnh sau tiền xử lý có kích thước 224 × 224 pixel, chứa vùng chim ở giữa và có kênh trong suốt biểu diễn phần nền đã loại bỏ. Trong tổng số 1407 ảnh đầu vào, 5 ảnh chưa vượt qua bước phát hiện chim nên không được đưa vào tập vector. Hệ thống chỉ tạo dữ liệu đặc trưng khi vùng đối tượng đáp ứng các điều kiện sử dụng được.
+
+Đối với tập ảnh lưu trữ ban đầu, các thống kê chuẩn hóa được xác định từ tập ảnh này. Khi xử lý ảnh truy vấn hoặc bổ sung ảnh mới, hệ thống sử dụng lại cùng các tham số đã xác định. Cách tổ chức này giữ cho các vector nằm trong cùng hệ quy chiếu; việc chuẩn hóa không được thực hiện độc lập theo từng ảnh.
+
+## 3.2. Các công cụ và thư viện sử dụng
+
+Python được sử dụng để tổ chức quy trình xử lý ảnh, tính toán đặc trưng và thực hiện truy vấn. Những công cụ chính cùng vai trò cụ thể được tổng hợp trong Bảng 3.1. Việc lựa chọn thư viện tập trung vào khả năng thực hiện các phép toán đã xác định ở Chương 2 và liên kết kết quả với hệ cơ sở dữ liệu.
+
+**Bảng 3.1. Vai trò của các công cụ trong hệ thống.**
+
+@@TOOLS@@
+
+Mô hình YOLO11l-seg đã huấn luyện trước được dùng để xác định vùng chim. Sau bước này, biểu diễn dùng tìm kiếm được xây dựng bằng các phép trích xuất đặc trưng thủ công, không sử dụng vector nhúng học sâu hoặc bộ phân loại loài. Như vậy, mô hình phân đoạn hỗ trợ chuẩn bị dữ liệu, còn thứ hạng tìm kiếm được quyết định bởi các đặc trưng màu sắc, kết cấu và hình dạng.
+
+## 3.3. Tiền xử lý ảnh
+
+### 3.3.1. Mục đích tiền xử lý
+
+Ảnh thu thập có thể khác nhau về kích thước, nền, vị trí và tỷ lệ đối tượng. Nếu trích xuất trực tiếp trên toàn ảnh, màu cây cối hoặc mặt nước có thể chiếm phần lớn histogram; đường nét của cành cây cũng có thể bị ghi nhận như kết cấu của chim. Bên cạnh đó, một vùng màu có thể nằm ở những vị trí khác nhau chỉ do cách đặt đối tượng trong khung hình, làm giảm ý nghĩa của các đặc trưng có thành phần không gian.
+
+Tiền xử lý nhằm giảm những khác biệt không thuộc nội dung cần tìm kiếm. Ảnh được giải mã thành mảng số nguyên không dấu 8 bit; ảnh màu được xử lý theo thứ tự kênh BGR và giữ riêng kênh alpha nếu có. Thông tin định hướng EXIF được áp dụng một lần để thống nhất với hướng hiển thị của ảnh. Hệ thống không suy đoán vị trí đầu hoặc đuôi từ hình thể; hướng được giữ theo ảnh đã giải mã, trừ khi người sử dụng chủ động yêu cầu lật ngang.
+
+![Hình 3.2. Các bước tiền xử lý ảnh trước khi trích xuất đặc trưng.](figures/03_02_tien_xu_ly.png)
+
+### 3.3.2. Xác định và phân đoạn vùng chim
+
+Đầu vào của mô hình phân đoạn là ảnh màu đã được giải mã, còn giữ kích thước nguồn. Đầu ra gồm các đối tượng được phát hiện, mỗi đối tượng có một khung bao, nhãn đối tượng tổng quát, độ tin cậy và mặt nạ phân đoạn. Khung bao xác định vùng hình chữ nhật chứa đối tượng; mặt nạ xác định cụ thể những pixel được xem là thuộc đối tượng đó. Nhãn “bird” ở bước này chỉ phân biệt chim với các loại đối tượng khác, không xác định loài chim.
+
+Quá trình lựa chọn sử dụng hai ngưỡng độ tin cậy. Ngưỡng 0,001 ở bước suy luận giúp thu nhận các đối tượng ứng viên; sau đó chỉ các đối tượng mang nhãn chim và có độ tin cậy từ 0,05 trở lên mới được xét. Mặt nạ được đưa về kích thước ảnh nguồn nếu cần thiết, rồi nhị phân hóa tại ngưỡng 0,5: pixel vượt ngưỡng nhận giá trị 1, các pixel còn lại nhận giá trị 0.
+
+Nếu có nhiều vùng chim, hệ thống chọn vùng có tích giữa độ tin cậy và căn bậc hai của tỷ lệ diện tích lớn nhất:
+
+@@E_SELECT@@
+
+Trong đó c_j là độ tin cậy của đối tượng j; A_j là số pixel của mặt nạ nhị phân ứng viên; H và W là chiều cao, chiều rộng ảnh nguồn. Các đại lượng này đều được lấy từ ảnh và kết quả phân đoạn. Giá trị 10⁻⁸ là hằng ổn định số học. Đầu ra của phép lựa chọn là một mặt nạ nhị phân H × W, được chuyển sang công đoạn làm sạch.
+
+Việc kết hợp độ tin cậy với diện tích giúp ưu tiên một vùng chim vừa rõ ràng vừa có quy mô đáng kể trong ảnh, thay vì chỉ chọn một vùng rất nhỏ có độ tin cậy cao. Tuy nhiên, tiêu chí này không thay thế việc kiểm tra ảnh có đúng một con chim như yêu cầu thu thập. Nếu không có ứng viên phù hợp, quá trình xử lý dừng thay vì xem toàn bộ nền là đối tượng chim.
+
+### 3.3.3. Làm sạch và kiểm tra mặt nạ
+
+Mặt nạ nhị phân được làm sạch bằng phần tử cấu trúc hình ellipse kích thước 3 × 3. Phép Opening thực hiện co rồi giãn, nhằm loại những đốm nhỏ và phần nhô mảnh không bền vững. Phép Closing thực hiện giãn rồi co, giúp lấp những lỗ nhỏ hoặc khe hẹp. Hai phép toán được áp dụng lần lượt, mỗi phép một lần. Kích thước nhỏ được sử dụng để hạn chế biến dạng đường bao; phần mỏ, chân hoặc đầu lông rất mảnh vẫn có thể bị ảnh hưởng.
+
+Sau làm sạch, hệ thống tính diện tích A, tỷ lệ đối tượng ρ=A/(HW), khung bao và số thành phần liên thông đáng kể. Một thành phần chỉ được đếm khi diện tích đạt ít nhất max(4, floor(0,001A)) pixel. Mặt nạ được chấp nhận khi ρ≥0,01 và cạnh nhỏ hơn của khung bao đạt ít nhất 8 pixel. Điều kiện này giúp loại vùng quá nhỏ hoặc quá hẹp để trích xuất đặc trưng ổn định.
+
+Chỉ số q mô tả mức độ sử dụng được của mặt nạ theo các quy tắc thiết kế:
+
+@@E_QUALITY@@
+
+@@E_QUALITY_PARTS@@
+
+Trong các biểu thức trên, b là độ dài cạnh nhỏ hơn của khung bao; n là số thành phần liên thông đáng kể. q_E bằng 0,65 nếu tỷ lệ pixel đối tượng lớn nhất trên một trong bốn cạnh ảnh vượt 0,35, và bằng 1 trong trường hợp còn lại. q_A phản ánh quy mô vùng chim; q_B phản ánh kích thước khung bao; q_C giảm khi vùng chim bị phân mảnh; q_E giảm khi mặt nạ chiếm nhiều phần biên ảnh. q được tính trên mặt nạ sạch ở kích thước nguồn, trước khi chuẩn hóa ảnh về 224 × 224.
+
+Các thành phần q_A, q_B, q_C, q_E có giá trị trong khoảng từ 0 đến 1; tổng có trọng số tạo q trong cùng khoảng. Mặt nạ không hợp lệ được gán q=0 và không tiếp tục trích xuất. Ở giai đoạn tìm kiếm, q được dùng để điều chỉnh ảnh hưởng của nhóm hình dạng. Đây là chỉ số theo quy tắc, không phải độ chính xác phân đoạn so với một mặt nạ chuẩn; q gần 1 vẫn có thể xuất hiện khi một phần chi tiết giải phẫu bị mất.
+
+### 3.3.4. Chuẩn hóa kích thước và bố cục ảnh
+
+Khung bao được xác định từ các pixel có mặt nạ bằng 1 sau làm sạch. Mỗi chiều được mở rộng thêm 10% ở hai phía, làm tròn lên số pixel nguyên và giới hạn trong ảnh nguồn. Ảnh màu và mặt nạ được cắt theo cùng khung này, bảo đảm chúng luôn khớp vị trí.
+
+Với phần ảnh cắt có chiều rộng w và chiều cao h, hệ số thu phóng và kích thước mới được tính như sau:
+
+@@E_RESIZE@@
+
+T=224 là kích thước canvas đích. Kích thước w′, h′ được làm tròn và giới hạn từ 1 đến T pixel. Ảnh màu sử dụng nội suy theo diện tích khi thu nhỏ và nội suy bậc ba khi phóng lớn; mặt nạ sử dụng láng giềng gần nhất để duy trì giá trị nhị phân. Phần ảnh đã đổi kích thước được đặt giữa canvas vuông, với độ lệch mỗi chiều bằng phần nguyên của (T−kích thước mới)/2. Những pixel ngoài mặt nạ nhận màu 0; kênh alpha được tạo từ mặt nạ để lưu ảnh trong suốt.
+
+Cách thu phóng đồng đều hai chiều bảo toàn tỷ lệ hình thể tốt hơn kéo giãn riêng chiều ngang và dọc. Phần đệm giúp các ảnh có cùng kích thước mà không buộc thân chim thon hoặc đuôi dài biến dạng thành khung vuông. Kết quả minh họa thực tế được thể hiện ở Hình 3.3.
+
+![Hình 3.3. Ảnh gốc, mặt nạ được chọn, mặt nạ sạch và ảnh chuẩn hóa của ví dụ truy vấn.](figures/03_03_anh_tien_xu_ly.png)
+
+Kích thước 224 × 224 thuộc bước chuẩn hóa chung. Một số bộ đặc trưng tiếp tục đưa dữ liệu về kích thước khảo sát riêng: Gabor dùng 128 × 128, Silhouette chuẩn hóa mặt nạ về 128 × 128 và HOG dùng 160 × 160. Các kích thước này có chức năng khác nhau, không phải những phiên bản mâu thuẫn của ảnh đầu vào.
+
+## 3.4. Triển khai trích xuất các bộ đặc trưng
+
+Đầu vào chung của các bộ đặc trưng là ảnh màu 224 × 224 × 3 có giá trị từ 0 đến 255 và mặt nạ nhị phân 224 × 224. Ảnh và mặt nạ có cùng hệ tọa độ. Mỗi bộ tạo một vector số thực có số thành phần cố định; các đại lượng trung gian có thể là ảnh, ma trận xác suất hoặc histogram. Các mục dưới đây sử dụng cùng ảnh chim đỏ ở Hình 3.3 để làm rõ đường đi từ dữ liệu ảnh đến giá trị số.
+
+### 3.4.1. Global HSV Histogram
+
+**a. Mục đích triển khai**
+
+Global HSV Histogram biểu diễn thành phần màu trên toàn bộ vùng chim. Hai ảnh có tỷ lệ các nhóm màu gần nhau sẽ có histogram gần nhau ngay cả khi các vùng màu không nằm đúng cùng vị trí. Bộ này hỗ trợ phân biệt các chim đỏ, vàng, xanh hoặc sẫm màu, đồng thời cung cấp thông tin về độ bão hòa và độ sáng.
+
+**b. Dữ liệu đầu vào và tham số**
+
+Ảnh BGR sau tiền xử lý được chuyển sang HSV bằng OpenCV. Với dạng số nguyên 8 bit, H thuộc [0,179], còn S và V thuộc [0,255]. H là sắc độ, S là độ bão hòa, V là độ sáng. Chỉ những pixel thuộc mặt nạ chim được sử dụng. Không gian được chia thành 18 × 4 × 4 khoảng giá trị, tương ứng 288 ô histogram; khoảng tính toán lần lượt là [0,180), [0,256), [0,256).
+
+**c. Quy trình trích xuất**
+
+Mỗi pixel p được gán trọng số phụ thuộc độ bão hòa:
+
+@@E_SATURATION@@
+
+S(p) lấy từ kênh S sau chuyển đổi HSV. Phép chia 255 đưa độ bão hòa về [0,1]; a=0,10 xác định mức đóng góp nhỏ nhất. Do đó w(p) nằm trong [0,10;1,00]. Pixel có độ bão hòa cao đóng góp nhiều hơn; các pixel gần xám vẫn được giữ với trọng số nhỏ, thay vì bị loại hoàn toàn.
+
+Giá trị w(p) được cộng vào ô có chứa bộ ba H,S,V của pixel:
+
+@@E_HISTOGRAM@@
+
+Ở đây Ω là tập pixel có mặt nạ bằng 1; B(h,s,v) là ô histogram mang ba chỉ số h,s,v. Ký hiệu 1[·] bằng 1 nếu điều kiện đúng và bằng 0 nếu sai. C là mảng 18 × 4 × 4 chứa tổng trọng số, chưa phải phân bố xác suất.
+
+Do Hue có tính tuần hoàn, hai đầu khoảng H biểu diễn những sắc đỏ gần nhau. Histogram được làm trơn theo trục Hue:
+
+@@E_HUE@@
+
+H_b=18, b=0,50 và hai hệ số lân cận đều bằng 0,25. Chỉ số h±1 được lấy modulo H_b để nối hai đầu vòng màu; các trục S,V không được làm trơn. Sau bước này, mảng được trải thành 288 phần tử và chuẩn hóa L1:
+
+@@E_L1@@
+
+Vế phải lấy từ histogram đã làm trơn; f_i là thành phần cuối dùng so sánh màu. Khi tổng dương, các giá trị không âm và tổng bằng 1 trong sai số số học. Nếu không có đủ pixel hợp lệ, vector được gán bằng 0. Chuẩn hóa này giảm sự phụ thuộc vào số pixel chim trong ảnh.
+
+**d. Kết quả trích xuất**
+
+@@HSV_EXAMPLE@@
+
+![Hình 3.4. Sự thay đổi của histogram màu trước và sau làm trơn, chuẩn hóa.](figures/03_04_mau_sac.png)
+
+**e. Lý do lựa chọn và những đánh đổi**
+
+HSV tách sắc độ khỏi độ sáng trực tiếp hơn RGB, thuận lợi khi mô tả màu lông; tuy nhiên không loại hoàn toàn ảnh hưởng chiếu sáng. Chia 18 mức H và 4 mức cho S,V giữ được tương đối nhiều thông tin sắc màu mà vẫn hạn chế độ dài vector. Bins ít hơn làm mất khác biệt màu gần nhau; bins nhiều hơn làm histogram thưa và nhạy nhiễu. Trọng số Saturation giảm vai trò của Hue thiếu ổn định ở vùng gần xám, nhưng cũng làm giảm tương đối thông tin màu yếu. Làm trơn Hue giảm nhạy tại ranh bin, đổi lại làm mờ một phần khác biệt giữa các sắc độ kề nhau. Đây là những cân bằng thiết kế; các thông số chưa được chứng minh tối ưu cho mọi tập ảnh.
+
+**f. Dữ liệu đầu ra và liên hệ với Chương 2**
+
+Đầu ra là vector 288 số thực, tương ứng Global HSV ở mục 2.1.1. Thứ tự thành phần là i=16h+4s+v với h=0..17, s,v=0..3. Vector mô tả phân bố màu toàn cục, không giữ vị trí của từng mảng màu; giới hạn này được bổ sung bằng Spatial HSV.
+
+### 3.4.2. Spatial HSV Histogram
+
+**a. Mục đích triển khai**
+
+Hai chim có cùng tỷ lệ màu nhưng khác vị trí màu ở vùng đầu, thân hoặc đuôi có thể có Global HSV gần nhau. Spatial HSV bổ sung phân bố màu theo vị trí tương đối trong khung bao. Với bố cục chụp ngang tương đối nhất quán, thông tin này giúp phân biệt các kiểu bố trí màu khác nhau.
+
+**b. Dữ liệu đầu vào và tham số**
+
+Bộ đặc trưng sử dụng ảnh HSV và mặt nạ ở kích thước 224 × 224. Khung bao được tính từ mặt nạ cuối, rồi chia chiều ngang thành ba vùng trái, giữa, phải. Các biên được lấy bằng bốn mốc cách đều và chuyển về chỉ số nguyên, bảo đảm toàn bộ chiều rộng được phân vào vùng. Mỗi vùng dùng 12 × 3 × 2 bin, tạo histogram 72D; vùng có ít hơn 8 pixel đối tượng được thay bằng 72 giá trị 0.
+
+**c. Quy trình trích xuất**
+
+Mặt nạ vùng r là phần giao giữa mặt nạ chim và dải ngang thứ r. Các pixel trong đó được gán trọng số Saturation, cộng vào histogram, làm trơn Hue và chuẩn hóa L1 như Global HSV, nhưng H_b=12. Mỗi vùng được chuẩn hóa riêng trước khi ghép theo thứ tự trái → giữa → phải. Vì vậy tổng mỗi histogram bằng 1 hoặc 0; toàn Spatial có tổng tối đa 3, chứ không phải một histogram tổng bằng 1.
+
+Các vùng là phân chia hình học, không phải kết quả nhận diện bộ phận giải phẫu. Khi chim đổi hướng hoặc đuôi vểnh, một dải có thể chứa nhiều phần cơ thể khác với ảnh còn lại. Trong phép so sánh ở Chương 4, ba khoảng cách histogram được tính riêng rồi lấy trung bình.
+
+**d. Kết quả trích xuất**
+
+@@SPATIAL_EXAMPLE@@
+
+**e. Lý do lựa chọn và những đánh đổi**
+
+Ba vùng giữ được vị trí màu theo trục ngang với độ dài vector còn vừa phải. Chia hai vùng thô hơn nhưng ổn định hơn trước dịch chuyển; chia nhiều vùng hoặc lưới hai chiều chi tiết hơn nhưng dễ nhạy tư thế và thiếu pixel. Bins của Spatial thô hơn Global vì mỗi vùng có ít dữ liệu hơn, giúp giảm độ thưa. Chưa có kết quả khẳng định ba vùng hoặc 12 × 3 × 2 bin là tối ưu tuyệt đối; lựa chọn này phù hợp với giả thiết chim chụp ngang có bố cục tương đối thống nhất.
+
+**f. Dữ liệu đầu ra và liên hệ với Chương 2**
+
+Đầu ra có 216 số thực, tương ứng Spatial HSV ở mục 2.1.2. Chỉ số trong vector Spatial là i=72r+6h+2s+v với r=0..2, h=0..11, s=0..2, v=0..1. Vector này được ghép sau Global, tạo nhóm màu sắc 504D. Global và Spatial giao nhau về thông tin màu nhưng khác cách lưu vị trí; chúng không thể được xem là hoàn toàn tương đương chỉ vì cùng sử dụng HSV.
+
+### 3.4.3. GLCM
+
+**a. Mục đích triển khai**
+
+GLCM mô tả tần suất xuất hiện các cặp mức xám lân cận trong vùng chim. Các thống kê từ ma trận này phản ánh độ tương phản, mức đồng đều và tính phức tạp của kết cấu. Đây là thông tin bổ sung cho màu sắc, đặc biệt khi các vùng lông có mức sáng tối xen kẽ nhưng màu tổng thể gần nhau.
+
+**b. Dữ liệu đầu vào và tham số**
+
+Ảnh BGR được chuyển sang ảnh xám 8 bit; mặt nạ giữ nguyên. Để giảm kích thước ma trận và độ thưa, mức xám được lượng tử hóa từ 256 về 32 mức:
+
+@@E_QUANTIZE@@
+
+I_gray là cường độ xám tại pixel p; Q thuộc {0,..,31}. Bốn độ lệch (dy,dx) được sử dụng là (0,1), (−1,1), (−1,0), (−1,−1). Độ dài ngang và dọc bằng 1 pixel, còn chéo bằng √2 pixel; chúng cùng là lân cận gần nhưng không cùng khoảng cách Euclidean.
+
+**c. Quy trình trích xuất**
+
+Với mỗi độ lệch, chỉ những cặp có cả hai pixel thuộc vùng chim mới được đếm. Một cặp mức xám (i,j) tăng cả C(i,j) và C(j,i), tạo ma trận đối xứng; với i=j, ô đường chéo cũng được tăng hai lần. Sau đó chia cho tổng số đếm:
+
+@@E_GLCM_PROB@@
+
+C_δ là ma trận đã đối xứng; P_δ có kích thước 32 × 32, không âm và tổng bằng 1 khi tồn tại cặp hợp lệ. Từ P của mỗi hướng, hệ thống tính năm thống kê:
+
+@@E_GLCM_STATS1@@
+
+@@E_GLCM_STATS2@@
+
+Trong đó i,j là chỉ số mức xám; μ_i,μ_j và σ_i,σ_j là trung bình, độ lệch chuẩn của hai phân bố biên của P. Contrast tăng khi cặp mức xám chênh nhau nhiều; Homogeneity tăng khi xác suất tập trung gần đường chéo. Energy là căn tổng bình phương xác suất, khác ASM ở phép lấy căn. Correlation mô tả sự phụ thuộc tuyến tính giữa hai mức xám. Entropy phản ánh độ phân tán của phân bố, sử dụng log cơ số 2 và hằng 10⁻¹² trong triển khai số học.
+
+Nếu không có cặp hợp lệ, năm thống kê của hướng bằng 0. Nếu tích σ_iσ_j không vượt 10⁻¹², Correlation được quy ước bằng 1. Với mỗi thống kê t, bốn giá trị theo hướng được tổng hợp thành trung bình và độ lệch chuẩn tổng thể:
+
+@@E_ANGLE_STATS@@
+
+Đầu ra gồm 10 giá trị theo thứ tự: Contrast trung bình/độ lệch chuẩn, Energy trung bình/độ lệch chuẩn, Homogeneity trung bình/độ lệch chuẩn, Correlation trung bình/độ lệch chuẩn và Entropy trung bình/độ lệch chuẩn. Các giá trị tiếp tục được chuẩn hóa bằng StandardScaler.
+
+**d. Kết quả trích xuất**
+
+Ví dụ nguyên lý với ma trận mức xám nhỏ [[0,1],[1,1]], mặt nạ toàn 1 và độ lệch (0,1): hai cặp là (0,1) và (1,1). Sau đối xứng, C=[[0,1],[1,2]], tổng bằng 4. Bốn xác suất là P_00=0; P_01=P_10=0,25; P_11=0,50. Khi đó Contrast=0,5; Energy≈0,6124; Homogeneity=0,75; Correlation=−1/3; Entropy≈1,5. Đây là ví dụ giải thích cách đếm, tách biệt với ma trận 32 × 32 từ ảnh thật dưới đây.
+
+![Hình 3.5. Bốn ma trận đồng xuất hiện mức xám của ảnh truy vấn.](figures/03_05_glcm.png)
+
+**Bảng 3.2. Mười thành phần GLCM của ảnh truy vấn trước và sau chuẩn hóa.**
+
+@@GLCM_VALUES@@
+
+@@GLCM_PAIR@@
+
+**e. Lý do lựa chọn và những đánh đổi**
+
+32 mức làm ma trận giảm từ 65536 xuống 1024 ô, thuận lợi khi vùng chim nhỏ; đổi lại, các chênh lệch dưới một khoảng lượng tử có thể bị gộp. Năm thống kê diễn đạt các khía cạnh khác nhau của kết cấu mà không lưu toàn ma trận. Lấy trung bình qua bốn hướng giảm nhạy với hướng chụp, còn độ lệch chuẩn giữ một phần thông tin bất đẳng hướng. So với giữ riêng 20 thống kê, vector 10D ngắn hơn nhưng không còn biết hướng nào tạo giá trị lớn nhất.
+
+**f. Dữ liệu đầu ra và liên hệ với Chương 2**
+
+GLCM tạo 10 số thực, tương ứng mục 2.2.1. Chúng là thống kê cặp mức xám, không phải ảnh vân lông hoặc độ dài một bộ phận cụ thể. Thông tin hướng và tần số kết cấu được bổ sung bằng Gabor ở mục tiếp theo.
+
+### 3.4.4. Gabor
+
+**a. Mục đích triển khai**
+
+Gabor khảo sát sự biến thiên cường độ theo nhiều thang và hướng. Vùng lông có các đường sọc hoặc lớp lông định hướng có thể tạo đáp ứng khác vùng ít hoa văn. Bộ đặc trưng giữ mức đáp ứng trung bình và sự phân tán, qua đó bổ sung thông tin kết cấu không được thể hiện đầy đủ bởi histogram màu.
+
+**b. Dữ liệu đầu vào và tham số**
+
+Ảnh xám được đưa về float32 trong [0,1]. Pixel ngoài mặt nạ được điền bằng trung bình cường độ của vùng chim để giảm bước nhảy nhân tạo ở đường biên. Ảnh được đổi về 128 × 128 bằng nội suy diện tích, mặt nạ bằng láng giềng gần nhất. Bộ lọc dùng ba bước sóng λ=4,8,16 pixel và sáu góc θ=0°,30°,60°,90°,120°,150°; σ=0,56λ, γ=0,5 và ψ=0.
+
+**c. Quy trình trích xuất**
+
+Kernel Gabor thực kết hợp bao Gaussian và dao động cosine:
+
+@@E_GABOR_KERNEL@@
+
+@@E_GABOR_COORD@@
+
+x,y là tọa độ so với tâm kernel; x′,y′ là tọa độ sau xoay. Gaussian giới hạn vùng khảo sát và điều chỉnh độ trải theo hai trục; cosine tạo sự nhạy với biến thiên có chu kỳ λ. σ tăng theo λ nhằm mở rộng vùng hỗ trợ cho cấu trúc thô hơn. γ điều khiển tỷ lệ hình dạng của bao Gaussian, ψ là pha. θ biểu diễn hướng biến thiên theo trục x′; hướng kéo dài của các vân đồng pha thường vuông góc với trục này.
+
+Cạnh kernel K được lấy bằng ceil(6σ) rồi tăng 1 nếu chẵn, cho K=15,27,55. Trước khi lọc, kernel được trừ trung bình và chuẩn hóa:
+
+@@E_GABOR_NORM@@
+
+ḡ là trung bình các phần tử kernel; ĝ là kernel sau biến đổi. Trừ trung bình giảm thành phần đáp ứng với nền hằng; chia norm giúp mức đáp ứng giữa các kernel có thang tương đối nhất quán. 10⁻⁸ đặt ngoài căn để tránh chia 0.
+
+OpenCV áp dụng phép tương quan hai chiều với xử lý biên phản xạ, sau đó lấy trị tuyệt đối:
+
+@@E_GABOR_RESPONSE@@
+
+I128 là ảnh đã chuẩn bị; u,v chạy trên tọa độ kernel. Với ψ=0, kernel đang sử dụng đối xứng qua gốc, nên phép lọc tương ứng với convolution trong điều kiện này. Trị tuyệt đối tránh triệt tiêu đáp ứng âm/dương khi lấy trung bình; đây là abs của đáp ứng thực, không phải độ lớn của Gabor phức.
+
+Để giảm ảnh hưởng đường bao, mặt nạ thống kê được co bằng ellipse bán kính max(1,round(λ/2)), tương ứng 2,4,8 pixel. Nếu vùng sau co rỗng, hệ thống dùng lại mặt nạ 128 ban đầu. Trên tập pixel hợp lệ Ω*, hai thống kê được tính:
+
+@@E_GABOR_STATS@@
+
+N=|Ω*|; Mean biểu diễn mức đáp ứng trung bình, Std phản ánh mức không đồng đều. Mỗi cặp λ,θ tạo hai giá trị, tổng cộng 18 × 2=36 thành phần. Chúng được chuẩn hóa theo tập ảnh trước khi so sánh.
+
+**d. Kết quả trích xuất**
+
+![Hình 3.6. Một số kernel Gabor và ảnh đáp ứng thực tế theo thang, hướng.](figures/03_06_gabor.png)
+
+**Bảng 3.3. Mean và Std Gabor của ảnh truy vấn trước StandardScaler.**
+
+@@GABOR_VALUES@@
+
+**e. Lý do lựa chọn và những đánh đổi**
+
+Ba bước sóng tăng gấp đôi tạo các mức khảo sát từ chi tiết đến thô trên ảnh 128 × 128; sáu hướng phân bố đều trong nửa vòng giúp khảo sát nhiều cấu trúc có hướng. Nhiều mức hơn có thể tăng độ bao phủ nhưng làm tăng chi phí và tính trùng lặp. Bao Gaussian phụ thuộc bước sóng giữ quan hệ giữa chu kỳ và vùng hỗ trợ; bao cố định có thể quá nhỏ cho chu kỳ lớn hoặc quá rộng cho chi tiết nhỏ. Mean/Std giúp vector ngắn nhưng mất vị trí đáp ứng. Co mặt nạ chỉ giảm ảnh hưởng biên, không loại hoàn toàn vì bán kính co nhỏ hơn bán kính một số kernel. Các lợi ích này là cơ sở lý thuyết cho thiết kế, không phải kết quả chứng minh bộ thông số đang dùng tối ưu.
+
+**f. Dữ liệu đầu ra và liên hệ với Chương 2**
+
+Gabor tạo 36 số thực theo thứ tự λ tăng, trong mỗi λ là θ tăng, mỗi bộ lọc lưu Mean rồi Std. Bộ này tương ứng mục 2.2.2. Vector sau chuẩn hóa góp vào nhóm kết cấu cùng GLCM; nó không nhận diện trực tiếp từng sợi lông hoặc một loại hoa văn đã gán tên.
+
+### 3.4.5. BBox Silhouette Grid
+
+**a. Mục đích triển khai**
+
+Silhouette Grid mô tả vùng cơ thể chiếm chỗ ở đâu trong một lưới không gian. Các khác biệt như thân gọn, thân kéo dài hoặc đuôi vươn sang phải làm thay đổi tỷ lệ chiếm diện tích của các ô, bổ sung thông tin hình thể cho màu và kết cấu.
+
+**b. Dữ liệu đầu vào và tham số**
+
+Đầu vào chỉ là mặt nạ nhị phân, không sử dụng màu. Mặt nạ được cắt sát khung bao, đặt giữa một canvas vuông cạnh max(h,w), sau đó đưa về 128 × 128. Phép đổi kích thước được thực hiện trên mặt nạ uint8 và chuyển lại về nhị phân tại ngưỡng 0,5, nên có bước làm tròn của kiểu số nguyên. Lưới khảo sát gồm 8 × 8 ô, mỗi ô 16 × 16 pixel.
+
+**c. Quy trình trích xuất**
+
+Tỷ lệ chiếm diện tích của ô hàng r, cột c được xác định bằng:
+
+@@E_SILHOUETTE@@
+
+M128 là mặt nạ sau chuẩn hóa khung bao. Mẫu số 256 là tổng số pixel của một ô, không phải diện tích toàn chim. Giá trị bằng 0 khi ô không có chim và bằng 1 khi ô hoàn toàn thuộc chim. Duyệt lần lượt các cột trong từng hàng tạo vector 64D; chỉ số i=8r+c. Tổng 64 giá trị không bị ép bằng 1.
+
+**d. Kết quả trích xuất**
+
+![Hình 3.7. Mặt nạ khung bao với lưới 8 × 8 và tỷ lệ chiếm diện tích.](figures/03_07_silhouette.png)
+
+@@SIL_EXAMPLE@@
+
+Ma trận đầy đủ 8 × 8 cùng số liệu chính xác được giữ ở phụ lục số liệu. Những ô có tỷ lệ lớn tập trung ở vùng thân; các ô về phía đuôi phản ánh phần kéo dài của hình thể. Các vị trí này là tọa độ hình học tương đối, không phải phân đoạn bộ phận giải phẫu.
+
+**e. Lý do lựa chọn và những đánh đổi**
+
+Đệm vuông trước khi đổi kích thước giúp bảo toàn tỷ lệ thân/đuôi tốt hơn kéo giãn khung bao thành hình vuông. Lưới 8 × 8 giữ được phân bố không gian ở mức tương đối gọn; lưới thô hơn ít nhạy nhiễu nhưng mất vị trí, lưới dày hơn giữ chi tiết nhưng dễ thay đổi khi đuôi vểnh hoặc biên phân đoạn lệch. Silhouette vẫn nhạy với tư thế và hướng, vì vậy thông tin hình thể toàn cục được bổ sung bằng Hu Moments.
+
+**f. Dữ liệu đầu ra và liên hệ với Chương 2**
+
+Đầu ra là 64 số thực trong [0,1], tương ứng mục 2.3.1. Các giá trị được giữ nguyên thang tỷ lệ chiếm diện tích và so sánh bằng Euclidean, không áp StandardScaler riêng.
+
+### 3.4.6. Hu Moments
+
+**a. Mục đích triển khai**
+
+Hu Moments tóm tắt hình học tổng thể bằng bảy tổ hợp mômen. Khác với lưới Silhouette có vị trí, các mômen tập trung vào phân bố khối lượng nhị phân và những quan hệ hình học có tính bất biến lý tưởng đối với dịch chuyển, tỷ lệ và xoay. Chúng hỗ trợ mô tả hình thể mà không phụ thuộc hoàn toàn từng ô lưới.
+
+**b. Dữ liệu đầu vào và tham số**
+
+Đầu vào là mặt nạ nhị phân 224 × 224, mỗi pixel đối tượng có trọng số 1. Các mômen được tính bằng OpenCV. Sau bảy Hu gốc, hệ thống dùng signed-log với ngưỡng 10⁻³⁰ rồi StandardScaler đã xác định từ tập ảnh lưu trữ.
+
+**c. Quy trình trích xuất**
+
+Từ mặt nạ M(x,y), mômen thô và trọng tâm được tính:
+
+@@E_MOMENTS@@
+
+x là chỉ số cột, y là chỉ số hàng; p,q là bậc nguyên không âm. m00 là diện tích mặt nạ. Mômen thô phụ thuộc vị trí tọa độ, nên tọa độ được quy về trọng tâm để tạo mômen trung tâm, rồi chuẩn hóa theo diện tích:
+
+@@E_CENTRAL@@
+
+μ_pq mô tả phân bố quanh trọng tâm; η_pq giảm phụ thuộc kích thước đối tượng. Từ các η, OpenCV tính bảy tổ hợp φ_i đã nêu ở Chương 2; chẳng hạn φ1=η20+η02 và φ2=(η20−η02)²+4η11². Bảy công thức đầy đủ được giữ trong bảng đối chiếu kỹ thuật. Chúng là tổ hợp hình học, không thể diễn giải riêng từng φ thành chiều dài mỏ hay chiều rộng cánh.
+
+Do các φ có thể chênh nhau nhiều bậc độ lớn, hệ thống biến đổi:
+
+@@E_HU_LOG@@
+
+ℓ_i là giá trị signed-log; các moment bằng 0 hoặc rất nhỏ nhận 0 theo ngưỡng. Phép biến đổi có xét dấu của φ thay vì chỉ lấy log trị tuyệt đối; trong đó φ7 có thể đổi dấu khi phản chiếu. Sau đó ℓ được đưa về z bằng StandardScaler ở mục 3.5. Như vậy φ gốc, ℓ sau signed-log và z dùng so sánh là ba tầng giá trị khác nhau.
+
+**d. Kết quả trích xuất**
+
+@@HU_CENTROID@@
+
+**Bảng 3.4. Các tầng giá trị của bảy Hu Moments trên ảnh truy vấn.**
+
+@@HU_VALUES@@
+
+Các mômen thô, trung tâm và chuẩn hóa cần thiết để tái lập đầy đủ được trình bày trong phụ lục. Bảng trên cho thấy signed-log nén dải độ lớn, còn StandardScaler tiếp tục thay đổi gốc và thang từng chiều theo tập ảnh.
+
+**e. Lý do lựa chọn và những đánh đổi**
+
+Trừ trọng tâm giảm phụ thuộc dịch chuyển; chuẩn hóa mômen giảm ảnh hưởng scale; các tổ hợp Hu có tính bất biến xoay trong mô hình liên tục. Với ảnh raster, đổi kích thước và sai mặt nạ vẫn gây biến thiên. Signed-log giúp các giá trị rất nhỏ không bị lấn át trong tính toán và giữ dấu tốt hơn chỉ lấy log trị tuyệt đối. Đổi lại, Hu không giữ bố trí chi tiết trong từng ô và không bảo đảm bất biến phản chiếu; tư thế thay đổi hình học thật cũng làm moment thay đổi.
+
+**f. Dữ liệu đầu ra và liên hệ với Chương 2**
+
+Bộ đặc trưng tạo 7 giá trị signed-log, sau đó 7 giá trị z, tương ứng mục 2.3.2. Vector được ghép vào nhóm hình dạng giữa Silhouette và HOG. Việc bổ sung 7D này không đồng nghĩa đã chứng minh mức cải thiện trên mọi ảnh; vai trò của nó là cung cấp một mô tả hình học khác cách biểu diễn lưới và gradient.
+
+### 3.4.7. HOG
+
+**a. Mục đích triển khai**
+
+HOG mô tả sự phân bố hướng thay đổi cường độ ở các vùng cục bộ. Những đường bao ở đầu, mỏ, cánh, thân, đuôi và các lớp lông tạo gradient khác nhau. Thông tin này bổ sung cấu trúc đường nét mà histogram màu và mômen tổng thể không giữ trực tiếp.
+
+**b. Dữ liệu đầu vào và tham số**
+
+Ảnh màu được chuyển sang ảnh xám, chia 255 để đưa cường độ về [0,1], gán nền ngoài mask bằng 0 rồi đổi về 160 × 160. Bộ HOG sử dụng ô (cell) 16 × 16 pixel, khối (block) 2 × 2 ô, 9 khoảng hướng không dấu và chuẩn hóa L2-Hys. Các thông số được dùng giống nhau cho ảnh lưu trữ và truy vấn.
+
+**c. Quy trình trích xuất**
+
+Sau đổi kích thước, cường độ được lấy căn bậc hai và gradient được xác định bằng sai phân trung tâm:
+
+@@E_HOG_INPUT@@
+
+@@E_HOG_GRADIENT@@
+
+J là ảnh float32 sau căn bậc hai; Gx và Gy là hai ma trận gradient. Gx ở hai cột biên và Gy ở hai hàng biên được gán 0; sai phân trong cách triển khai đang sử dụng không chia 2. Độ lớn và hướng không dấu được tính:
+
+@@E_HOG_MAGANGLE@@
+
+Hướng thuộc [0°,180°). Trục y ảnh tăng xuống dưới; gradient thường vuông góc đường biên, không phải hướng kéo dài đường biên. Mỗi ô có histogram 9 khoảng rộng 20°:
+
+@@E_HOG_CELL@@
+
+Với mỗi pixel, độ lớn gradient được cộng trực tiếp vào khoảng hướng tương ứng; không nội suy góc sang hai khoảng. Tổng trong một ô chia 256 là diện tích ô. Đầu ra ở bước này là mảng 10 × 10 × 9, chưa phải vector HOG cuối.
+
+Bốn histogram ô được ghép thành vector v gồm 36 thành phần của một khối. Chuẩn hóa L2-Hys gồm ba bước:
+
+@@E_HOG_NORM@@
+
+ε=10⁻⁵; u là vector sau L2 lần đầu; c là kết quả giới hạn ở 0,2; z là vector sau chuẩn hóa lần hai. Việc giới hạn giảm sự thống trị của gradient mạnh. Sau bước cuối, một số thành phần có thể lớn hơn 0,2 vì vector đã được chuẩn hóa lại.
+
+Khối trượt một ô theo mỗi chiều, tạo 9 × 9=81 khối. Một ô bên trong ảnh có thể tham gia bốn khối, và được chuẩn hóa theo lân cận khác nhau nên nhận các giá trị cuối khác nhau. Ghép các khối theo hàng, cột, ô trong khối và khoảng hướng tạo 2916 thành phần:
+
+@@E_HOG_INDEX@@
+
+b_r,b_c là vị trí khối từ 0 đến 8; c_r,c_c là vị trí ô trong khối từ 0 đến 1; k là khoảng hướng từ 0 đến 8. Ô tuyệt đối là (b_r+c_r,b_c+c_c). Công thức này cho phép truy ngược một thành phần về vùng khảo sát và hướng gradient của nó.
+
+**d. Kết quả trích xuất**
+
+![Hình 3.8. Ảnh cường độ sau căn bậc hai, độ lớn gradient và biểu diễn HOG.](figures/03_08_hog.png)
+
+@@HOG_PIXEL@@
+
+**Bảng 3.5. Histogram của một ô trước chuẩn hóa khối.**
+
+@@HOG_CELL_VALUES@@
+
+![Hình 3.9. Các giai đoạn chuẩn hóa L2-Hys của một khối thực tế.](figures/03_09_hog_block.png)
+
+Toàn bộ 36 giá trị trước và sau từng bước L2-Hys của khối minh họa được đưa vào phụ lục. Dữ liệu cho thấy việc cắt tại 0,2 là bước trung gian, không phải giới hạn cứng của vector cuối.
+
+**e. Lý do lựa chọn và những đánh đổi**
+
+Ảnh xám giúp tập trung vào đường nét, còn màu được biểu diễn riêng bằng HSV. Căn bậc hai giảm mức chi phối của vùng cường độ mạnh. Hướng không dấu giảm nhạy khi đổi chiều sáng–tối nhưng mất dấu tương phản. Ô 16 × 16 và 9 khoảng hướng giữ chi tiết vừa phải trên ảnh 160; ô nhỏ hơn hoặc nhiều khoảng hơn làm vector dài và nhạy dịch chuyển. Khối 2 × 2 chồng lấn giúp chuẩn hóa tương phản theo lân cận, đổi lại lặp một phần thông tin và tăng số chiều. L2-Hys hạn chế thành phần trội hơn L2 đơn thuần, nhưng các lựa chọn này vẫn cần khảo sát trên dữ liệu đánh giá độc lập khi tối ưu tiếp.
+
+**f. Dữ liệu đầu ra và liên hệ với Chương 2**
+
+HOG tạo 2916 số thực không âm, tương ứng mục 2.3.3. Chuẩn hóa thực hiện độc lập trên từng khối, không phải L2 cho toàn vector. Bộ này giữ thông tin vị trí của gradient, nên nhạy với tư thế, hướng đầu/đuôi và đường bao sai hơn một mô tả bất biến toàn cục.
+
+**Bảng 3.6. Liên hệ giữa đặc trưng ở Chương 2 và triển khai ở Chương 3.**
+
+@@CROSSWALK@@
+
+## 3.5. Chuẩn hóa và tổ chức dữ liệu đặc trưng
+
+Các bộ đặc trưng không có cùng thang giá trị. HSV là phân bố tần suất đã chuẩn hóa L1; Silhouette là tỷ lệ chiếm diện tích; HOG đã chuẩn hóa từng khối; GLCM, Gabor và Hu chứa các đại lượng có độ phân tán khác nhau. Nếu so sánh trực tiếp các đại lượng số chưa cân bằng, những chiều có biên độ lớn có thể chi phối Euclidean mà không phản ánh mức quan trọng mong muốn.
+
+Hệ thống sử dụng StandardScaler riêng cho GLCM10, Gabor36 và Hu7 sau signed-log. Với N ảnh lưu trữ, thống kê của chiều j được xác định:
+
+@@E_SCALER@@
+
+x_nj là giá trị trước chuẩn hóa ở ảnh n, chiều j; μ_j và v_j là trung bình và phương sai tổng thể của chiều đó. Thông thường s_j=√v_j; các chiều có phương sai bằng 0 hoặc gần hằng theo quy tắc thư viện dùng s_j=1 để tránh chia 0. z_j là giá trị dùng so sánh và có thể âm hoặc lớn hơn 1. Các tham số này được xác định trên 1402 ảnh của tập lưu trữ hiện tại, không phải một tập kiểm tra độc lập.
+
+Khi có ảnh truy vấn, hệ thống lấy x_j từ bộ trích xuất của ảnh đó rồi áp dụng chính μ_j,s_j đã lưu. Ảnh truy vấn không được dùng để xác định lại trung bình và phương sai. Nếu mỗi ảnh tự chuẩn hóa theo một bộ tham số riêng, các vector sẽ không còn cùng hệ quy chiếu với dữ liệu trong cơ sở dữ liệu.
+
+@@SCALER_EXAMPLE@@
+
+**Bảng 3.7. Phân biệt mục đích các phép chuẩn hóa.**
+
+@@NORMALIZATION_TABLE@@
+
+Bảy bộ đặc trưng đang tham gia xếp hạng có tổng cộng 3537 giá trị. Cấu trúc lưu trữ thực tế còn giữ 28 vị trí của LBP để tương thích với dữ liệu đã có, nhưng trọng số LBP bằng 0. Vì vậy tổng số vị trí lưu là 3565; đây không phải tám bộ đang cùng quyết định thứ hạng. Ảnh truy vấn không tính toán LBP khi trọng số bằng 0, mà giữ 28 vị trí tương ứng bằng 0.
+
+## 3.6. Xây dựng hệ cơ sở dữ liệu quản trị đặc trưng
+
+### 3.6.1. Mục đích và lựa chọn hệ quản trị cơ sở dữ liệu
+
+Cơ sở dữ liệu liên kết mỗi ảnh với thông tin quản lý và các vector đặc trưng. Nhờ đó, hệ thống có thể truy nguồn ảnh kết quả, đọc đúng biểu diễn nội dung và kiểm tra tính tương thích trước khi so sánh. Dữ liệu ảnh được lưu dưới dạng tệp PNG bên ngoài cơ sở dữ liệu; cơ sở dữ liệu quản lý đường dẫn, thông tin ảnh và các mảng số thực.
+
+PostgreSQL được sử dụng vì hỗ trợ dữ liệu quan hệ, kiểu mảng, khóa ngoại, ràng buộc duy nhất và giao dịch. So với CSV hoặc JSON riêng lẻ, các cơ chế này thuận lợi hơn khi bổ sung dữ liệu có quan hệ. Tệp NumPy vẫn phù hợp lưu bản chụp thí nghiệm, nhưng không thay thế đầy đủ vai trò quản trị metadata và giao dịch. Lựa chọn PostgreSQL không có nghĩa hệ thống đã có chỉ mục vector hoặc mọi phép tính khoảng cách được thực hiện trong cơ sở dữ liệu.
+
+### 3.6.2. Thiết kế lược đồ cơ sở dữ liệu
+
+Lược đồ gồm bảng `images` quản lý ảnh và bảng `image_features` quản lý đặc trưng. Một bản ghi đặc trưng liên kết đúng một ảnh; mỗi ảnh có tối đa một bản ghi đặc trưng theo ràng buộc duy nhất ở image_id. Trong tập dữ liệu hiện tại, mọi ảnh đều có đầy đủ đặc trưng.
+
+![Hình 3.10. Lược đồ quan hệ giữa bảng ảnh và bảng đặc trưng.](figures/03_10_erd.png)
+
+**Bảng 3.8. Các trường trong bảng images.**
+
+@@IMAGE_SCHEMA@@
+
+**Bảng 3.9. Các trường trong bảng image_features.**
+
+@@FEATURE_SCHEMA@@
+
+Hai bảng có khóa chính id. image_id là khóa ngoại tham chiếu images.id, không rỗng và duy nhất; khi một hàng ảnh bị xóa ở tầng dữ liệu, các đặc trưng liên quan được xóa theo ràng buộc ON DELETE CASCADE. file_path duy nhất giúp tránh hai hàng cho cùng đường dẫn nguồn. species là trường có thể rỗng, dùng lưu thông tin thư mục nguồn chứ không phải nhãn do hệ thống dự đoán. Các trường khác không nhận NULL; created_at có giá trị mặc định là thời điểm ghi.
+
+Chỉ mục B-tree trên ID, đường dẫn, thông tin nhóm và phiên bản hỗ trợ quản lý/lọc dữ liệu. Chúng không phải chỉ mục tìm láng giềng gần trong không gian vector. Mảng REAL[] lưu số thực 32 bit; không có kiểu pgvector trong lược đồ hiện tại.
+
+### 3.6.3. Tổ chức lưu trữ các bộ đặc trưng
+
+Các giá trị được tổ chức thành ba mảng tương ứng ba nhóm thuộc tính, thay vì tạo hàng nghìn cột riêng. Cách này giữ cấu trúc bảng gọn, thuận tiện khi đọc toàn vector và thể hiện rõ ranh giới các nhóm phục vụ phép kết hợp khoảng cách.
+
+![Hình 3.11. Tổ chức các bộ đặc trưng trong ba nhóm lưu trữ.](figures/03_11_to_chuc_vector.png)
+
+**Bảng 3.10. Ánh xạ bộ đặc trưng vào các vị trí của mảng lưu trữ.**
+
+@@VECTOR_LAYOUT@@
+
+Chỉ số trong bảng được quy ước từ 0 để thống nhất với vector trích xuất; khi truy cập mảng trực tiếp bằng SQL cần xét quy ước chỉ số của PostgreSQL. Màu sắc gồm 504 giá trị; kết cấu có 74 vị trí nhưng chỉ 46 giá trị GLCM/Gabor tham gia tính điểm; hình dạng có 2987 giá trị. Các vector GLCM, Gabor và Hu được lưu ở trạng thái đã chuẩn hóa, còn HSV, Silhouette và HOG giữ kết quả sau các phép biến đổi riêng đã mô tả.
+
+### 3.6.4. Quy trình lưu trữ và quản trị dữ liệu
+
+Từ mỗi ảnh hợp lệ, bộ trích xuất tạo ba vector có kích thước cố định. Hệ thống kiểm tra số phần tử và tính hữu hạn, áp dụng tham số chuẩn hóa thích hợp, gắn phiên bản đặc trưng rồi ghi bản ghi ảnh và bản ghi đặc trưng liên kết. Giao dịch cơ sở dữ liệu bảo đảm các thao tác ghi được xác nhận theo một đơn vị quản lý.
+
+Khi tạo tập lưu trữ ban đầu, các thống kê chuẩn hóa và khoảng cách được xác định từ các ảnh hợp lệ. Khi bổ sung ảnh vào tập đã có, hệ thống giữ các tham số này và chỉ chuẩn hóa ảnh mới theo cùng quy tắc, tránh làm thay đổi ý nghĩa vector cũ. Dữ liệu trùng nguồn được kiểm tra trước khi thêm; các ảnh không xử lý thành công được ghi nhận riêng, không tạo vector thay thế tùy ý.
+
+Những chức năng đã triển khai gồm bổ sung dữ liệu, đọc metadata/vector, kiểm tra chiều và phiên bản, khôi phục từ bản chụp dữ liệu khi cơ sở dữ liệu đích rỗng. Chương trình chưa cung cấp một giao diện quản trị đầy đủ cho mọi thao tác cập nhật, xóa hoặc di trú đặc trưng tại chỗ. Ngoài ra, các tệp ảnh và hàng dữ liệu không nằm trong cùng giao dịch, nên cần duy trì nhất quán khi sao lưu hoặc chuyển hệ thống.
+
+### 3.6.5. Kết quả xây dựng cơ sở dữ liệu
+
+@@DATABASE_RESULTS@@
+
+Với 3565 số thực 32 bit trên một ảnh, dung lượng phần giá trị vector theo lý thuyết là:
+
+@@E_STORAGE@@
+
+Phép tính chưa bao gồm phần quản lý mảng, metadata, chỉ mục và tệp ảnh ngoài cơ sở dữ liệu. Số đo thực tế cho bảng images là 598016 byte, bảng image_features là 13000704 byte; dung lượng toàn cơ sở dữ liệu tại lần đo là 22025919 byte. Các mảng có thể được nén khi lưu nên dung lượng bảng không nhất thiết lớn hơn tổng giá trị chưa nén. Hai loại số đo cần được phân biệt khi đánh giá lưu trữ.
+
+@@DB_RECORD_EXAMPLE@@
+
+Để kiểm chứng chất lượng dữ liệu, ba ảnh PNG đã chuẩn hóa được trích xuất lại và áp dụng cùng tham số thống kê, sau đó đối chiếu từng thành phần với vector đọc từ cơ sở dữ liệu. Cả ba trường hợp cho sai số tuyệt đối lớn nhất bằng 0 ở biểu diễn float32. Kết quả xác nhận sự nhất quán của quá trình trích xuất–chuẩn hóa–lưu trữ trên những mẫu đã kiểm tra, không thay thế đánh giá tính phù hợp thị giác của toàn hệ thống.
+
+## 3.7. Kết luận chương
+
+Chương 3 đã chuyển các mô tả ở Chương 2 thành một quy trình cụ thể: xác định vùng chim, chuẩn hóa ảnh, trích bảy bộ đặc trưng, cân bằng các đại lượng số và quản trị chúng trong cơ sở dữ liệu. 1402 ảnh đã có biểu diễn màu sắc, kết cấu và hình dạng phù hợp để đưa vào phép so sánh. Cấu trúc lưu trữ liên kết được vector với ảnh nguồn và ảnh đã xử lý, đồng thời duy trì các tham số chuẩn hóa dùng chung.
+
+Các bộ đặc trưng biểu diễn những khía cạnh ngoại hình có giao nhau nhưng không hoàn toàn đồng nhất. Giá trị của chúng được thể hiện bằng dữ liệu trung gian và phép so sánh cụ thể ở chương tiếp theo. Chất lượng phân đoạn, sự khác nhau về tư thế và việc lựa chọn tham số vẫn là các yếu tố ảnh hưởng trực tiếp đến biểu diễn cuối cùng.

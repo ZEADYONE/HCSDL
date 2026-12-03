@@ -1,0 +1,2840 @@
+[
+  {
+    "id": "B0002",
+    "type": "paragraph",
+    "section": "",
+    "text": "HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG",
+    "style": ""
+  },
+  {
+    "id": "B0003",
+    "type": "paragraph",
+    "section": "",
+    "text": "KHOA CÔNG NGHỆ THÔNG TIN 1",
+    "style": ""
+  },
+  {
+    "id": "B0007",
+    "type": "paragraph",
+    "section": "",
+    "text": "BÁO CÁO BÀI TẬP LỚN",
+    "style": ""
+  },
+  {
+    "id": "B0008",
+    "type": "paragraph",
+    "section": "",
+    "text": "HỌC PHẦN: HỆ CƠ SỞ DỮ LIỆU ĐA PHƯƠNG TIỆN",
+    "style": ""
+  },
+  {
+    "id": "B0009",
+    "type": "paragraph",
+    "section": "",
+    "text": "MÃ HỌC PHẦN: INT1418",
+    "style": ""
+  },
+  {
+    "id": "B0012",
+    "type": "paragraph",
+    "section": "",
+    "text": "ĐỀ TÀI: Xây dựng hệ CSDL lưu trữ và tìm kiếm ảnh chim",
+    "style": ""
+  },
+  {
+    "id": "B0015",
+    "type": "paragraph",
+    "section": "",
+    "text": "Các sinh viên thực hiện:",
+    "style": ""
+  },
+  {
+    "id": "B0016",
+    "type": "paragraph",
+    "section": "",
+    "text": "B23DCCN105 Đỗ Trí Cương",
+    "style": ""
+  },
+  {
+    "id": "B0017",
+    "type": "paragraph",
+    "section": "",
+    "text": "B23DCCN175 Ngô Minh Đức",
+    "style": ""
+  },
+  {
+    "id": "B0018",
+    "type": "paragraph",
+    "section": "",
+    "text": "B23DCCN035 Nguyễn Nhật Anh",
+    "style": ""
+  },
+  {
+    "id": "B0020",
+    "type": "paragraph",
+    "section": "",
+    "text": "Tên nhóm: 18",
+    "style": ""
+  },
+  {
+    "id": "B0021",
+    "type": "paragraph",
+    "section": "",
+    "text": "Tên lớp: INT1418-20261-02",
+    "style": ""
+  },
+  {
+    "id": "B0024",
+    "type": "paragraph",
+    "section": "",
+    "text": "Giảng viên hướng dẫn: TS. Nguyễn Đình Hoá",
+    "style": ""
+  },
+  {
+    "id": "B0025",
+    "type": "paragraph",
+    "section": "",
+    "text": "HÀ NỘI 2026",
+    "style": ""
+  },
+  {
+    "id": "B0027",
+    "type": "paragraph",
+    "section": "",
+    "text": "MỤC LỤC",
+    "style": "CTDT-H0"
+  },
+  {
+    "id": "B0028",
+    "type": "paragraph",
+    "section": "",
+    "text": "MỤC LỤC 2",
+    "style": "TOC1"
+  },
+  {
+    "id": "B0029",
+    "type": "paragraph",
+    "section": "",
+    "text": "DANH MỤC CÁC TỪ VIẾT TẮT 3",
+    "style": "TOC1"
+  },
+  {
+    "id": "B0030",
+    "type": "paragraph",
+    "section": "",
+    "text": "Yêu Cầu 4",
+    "style": "TOC1"
+  },
+  {
+    "id": "B0031",
+    "type": "paragraph",
+    "section": "CHƯƠNG 1. Bộ Dữ liệu ảnh thu thập và Đặc điểm giống và khác  nhau giữa các con trong bộ dữ liệu đã thu thập 5",
+    "text": "CHƯƠNG 1. Bộ Dữ liệu ảnh thu thập và Đặc điểm giống và khác  nhau giữa các con trong bộ dữ liệu đã thu thập 5",
+    "style": "TOC1"
+  },
+  {
+    "id": "B0032",
+    "type": "paragraph",
+    "section": "1.1 Tổng quan về bộ dữ liệu ảnh 5",
+    "text": "1.1 Tổng quan về bộ dữ liệu ảnh 5",
+    "style": "TOC2"
+  },
+  {
+    "id": "B0033",
+    "type": "paragraph",
+    "section": "1.2 Các đặc điểm giống nhau của các con chim trong bộ dữ liệu 5",
+    "text": "1.2 Các đặc điểm giống nhau của các con chim trong bộ dữ liệu 5",
+    "style": "TOC2"
+  },
+  {
+    "id": "B0034",
+    "type": "paragraph",
+    "section": "1.2.1 Sự tương đồng về cấu trúc cơ thể 5",
+    "text": "1.2.1 Sự tương đồng về cấu trúc cơ thể 5",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0035",
+    "type": "paragraph",
+    "section": "1.2.2 Sự tương đồng về tư thế và cách bố trí đối tượng trong ảnh 6",
+    "text": "1.2.2 Sự tương đồng về tư thế và cách bố trí đối tượng trong ảnh 6",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0036",
+    "type": "paragraph",
+    "section": "1.2.3 Sự tương đồng về khả năng quan sát và biểu diễn màu sắc 6",
+    "text": "1.2.3 Sự tương đồng về khả năng quan sát và biểu diễn màu sắc 6",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0037",
+    "type": "paragraph",
+    "section": "1.3 Những đặc điểm khác biệt giữa các con chim trong bộ dữ liệu 6",
+    "text": "1.3 Những đặc điểm khác biệt giữa các con chim trong bộ dữ liệu 6",
+    "style": "TOC2"
+  },
+  {
+    "id": "B0038",
+    "type": "paragraph",
+    "section": "1.3.1 Sự khác biệt về màu sắc lông 6",
+    "text": "1.3.1 Sự khác biệt về màu sắc lông 6",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0039",
+    "type": "paragraph",
+    "section": "1.3.2 Sự khác nhau về hoa văn và kết cấu bộ lông 7",
+    "text": "1.3.2 Sự khác nhau về hoa văn và kết cấu bộ lông 7",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0040",
+    "type": "paragraph",
+    "section": "1.3.3 Khác nhau về hình dạng và tỉ lệ tổng thể của cơ thể 8",
+    "text": "1.3.3 Khác nhau về hình dạng và tỉ lệ tổng thể của cơ thể 8",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0041",
+    "type": "paragraph",
+    "section": "1.3.4 Khác nhau về hình dạng và kích thước tương đối của các bộ phận 9",
+    "text": "1.3.4 Khác nhau về hình dạng và kích thước tương đối của các bộ phận 9",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0042",
+    "type": "paragraph",
+    "section": "1.3.5 Khác nhau về tỉ lệ giữa các bộ phận cơ thể 9",
+    "text": "1.3.5 Khác nhau về tỉ lệ giữa các bộ phận cơ thể 9",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0043",
+    "type": "paragraph",
+    "section": "CHƯƠNG 2. Xây dựng các bộ đặc trưng nhận diện chim 10",
+    "text": "CHƯƠNG 2. Xây dựng các bộ đặc trưng nhận diện chim 10",
+    "style": "TOC1"
+  },
+  {
+    "id": "B0044",
+    "type": "paragraph",
+    "section": "2.1 Các bộ đặc trưng dựa trên màu sắc 10",
+    "text": "2.1 Các bộ đặc trưng dựa trên màu sắc 10",
+    "style": "TOC2"
+  },
+  {
+    "id": "B0045",
+    "type": "paragraph",
+    "section": "2.1.1 Bộ đặc trưng Global HSV Histogram 10",
+    "text": "2.1.1 Bộ đặc trưng Global HSV Histogram 10",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0046",
+    "type": "paragraph",
+    "section": "2.1.2 Bộ đặc trưng Spatial HSV Histogram 13",
+    "text": "2.1.2 Bộ đặc trưng Spatial HSV Histogram 13",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0047",
+    "type": "paragraph",
+    "section": "2.2 Các bộ đặc trưng kết cấu 15",
+    "text": "2.2 Các bộ đặc trưng kết cấu 15",
+    "style": "TOC2"
+  },
+  {
+    "id": "B0048",
+    "type": "paragraph",
+    "section": "2.2.1 Bộ đặc trưng Gray-Level Co-occurrence Matrix ( GLCM ) 15",
+    "text": "2.2.1 Bộ đặc trưng Gray-Level Co-occurrence Matrix ( GLCM ) 15",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0049",
+    "type": "paragraph",
+    "section": "2.2.2 Bộ đặc trưng Gabor 19",
+    "text": "2.2.2 Bộ đặc trưng Gabor 19",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0050",
+    "type": "paragraph",
+    "section": "2.3 Các bộ đặc trưng hình dạng 21",
+    "text": "2.3 Các bộ đặc trưng hình dạng 21",
+    "style": "TOC2"
+  },
+  {
+    "id": "B0051",
+    "type": "paragraph",
+    "section": "2.3.1 Bộ đặc trưng BBox Silhouette Grid 21",
+    "text": "2.3.1 Bộ đặc trưng BBox Silhouette Grid 21",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0052",
+    "type": "paragraph",
+    "section": "2.3.2 Bộ đặc trưng Hu Moments 23",
+    "text": "2.3.2 Bộ đặc trưng Hu Moments 23",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0053",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "style": "TOC3"
+  },
+  {
+    "id": "B0057",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Yêu Cầu",
+    "style": "CTDT-H0"
+  },
+  {
+    "id": "B0058",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Xây dựng hệ CSDL lưu trữ và tìm kiếm ảnh chim.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0059",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "1. Hãy xây dựng/sưu tầm một bộ dữ liệu ảnh gồm ít nhất 1000 files ảnh về các loài chim khác nhau, các ảnh được lưu trữ với cùng kích thước, mỗi ảnh gồm 1 con chim đang đậu nằm giữa ảnh, chụp ngang, đầu hoặc đuôi hướng theo một chiều nhất định. Vật trong ảnh có tỉ lệ khung hình tương đồng nhau giữa các ảnh (Sinh viên tùy chọn định dạng ảnh). Hãy mô tả đặc điểm giống và khác nhau của các con chim trong các ảnh thu thập được.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0060",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "2. Hãy xây dựng một hoặc vài bộ thuộc tính để nhận diện các con chim khác nhau từ bộ dữ liệu đã thu thập. Các bộ thuộc tính phải bao gồm các đặc trưng giúp tìm sự tương đồng giữa các con chim trong các ảnh và tìm sự khác biệt giữa các con chim trong các ảnh. Hãy trình bày cụ thể về từng loại đặc trưng này cùng giá trị thông tin của các đặc trưng được sử dụng.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0061",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "3. Triển khai các thuật toán/công cụ trích rút các đặc trưng đã được xác định trong bước 2. Hãy xây dựng hệ CSDL để quản trị các đặc trưng của ảnh đã có.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0062",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "4. Triển khai hệ thống tìm kiếm ảnh tương đồng với đầu vào là một ảnh mới về một con chim nào đó (thuộc cùng loài hoặc khác loài với các ảnh đã có trong bộ dữ liệu), đầu ra là 5 ảnh giống nhất, xếp thứ tự giảm dần về độ tương đồng nội dung với ảnh đầu vào.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0063",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "a.Trình bày sơ đồ khối của hệ thống, chức năng của từng khối/module của hệ thống cùng các dữ liệu vào/ra cho từng khối. Mô tả quy trình thực hiện yêu cầu của đề bài.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0064",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "b. Hãy minh họa các kết quả trung gian (các giá trị đặc trưng, tính toán độ tương đồng) của quá trình truy vấn ảnh.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0065",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "c. Đánh giá các kết quả đã đạt được.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0066",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "5. Demo hệ thống.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0067",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bộ Dữ liệu ảnh thu thập và Đặc điểm giống và khác  nhau giữa các con trong bộ dữ liệu đã thu thập",
+    "style": "CTDT-H1"
+  },
+  {
+    "id": "B0068",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Tổng quan về bộ dữ liệu ảnh",
+    "style": "CTDT-H2"
+  },
+  {
+    "id": "B0069",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bộ dữ liệu ảnh gồm những thông tin cơ bản sau :",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0070",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Nguồn ảnh được lấy từ bộ dataset CUB-200-2011 ( 200 loài ; 11.788 ảnh ) , NABirds ( 555 loài ; 48.000 ảnh )",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0071",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Có khoảng 200 loài với tổng số ảnh là 1400 ảnh và có khả năng sẽ tăng lên trong tương lai",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0072",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Kích thước ảnh 384x384",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0073",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Các ảnh được chuẩn hóa theo như yêu cầu đề bài với đầu nằm bên trái, đuôi nằm bên phải",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0074",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Các đặc điểm giống nhau của các con chim trong bộ dữ liệu",
+    "style": "CTDT-H2"
+  },
+  {
+    "id": "B0075",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Sự tương đồng về cấu trúc cơ thể",
+    "style": "CTDT-H3"
+  },
+  {
+    "id": "B0076",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Một trong những đặc điểm chung cơ bản nhất của các đối tượng trong bộ dữ liệu là chúng đều có cấu trúc cơ thể đặc trưng của chim",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0077",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Về mặt hình thể, cơ thể chim thường bao gồm các bộ phận chính như đầu, mỏ, cổ, thân, cánh, chân và đuôi. Đây là những bộ phận tạo nên hình dáng tổng thể và giúp ta nhận biết đối tượng trong ảnh là chim",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0078",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Phần đầu thường nằm ở phía trước cơ thể, có hình dạng tương đối tròn hoặc thuôn, là nơi tập trung các bộ phận như mắt và mỏ. Đầu nối với thân thông qua phần cổ, tuy nhiên mức độ phân biệt giữa đầu, cổ và thân có thể khác nhau tùy theo hình thể của từng con chim",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0079",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Phần mỏ nhô ra từ phía trước đầu, tạo thành một đường nét đặc trưng trong hình dạng tổng thể. Mặc dù hình dạng và kích thước mỏ có sự khác biệt giữa các con chim, đây vẫn là một bộ phận chung có thể quan sát trên phần lớn ảnh chụp ngang",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0080",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Phần cổ kết nối đầu với thân. Ở một số con chim, cổ ngắn khiến đầu và thân có cảm giác gần liền nhau; ở những con khác, cổ dài và nổi bật hơn. Dù hình dạng khác nhau, cổ vẫn góp phần xác định vị trí tương đối giữa đầu và thân.",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0081",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Phần thân thường là khu vực chiếm diện tích lớn nhất của cơ thể, có hình dạng tương đối bầu dục, thuôn dài hoặc tròn. Đây là phần đóng vai trò chính trong việc tạo nên hình thể tổng thể của chim",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0082",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Phần cánh nằm ở hai bên thân. Trong tư thế đậu, cánh thường gấp lại và nằm sát cơ thể, khiến đường bao cánh có xu hướng hòa vào hình dạng thân. Tuy nhiên, các đường ranh giới và hoa văn trên cánh vẫn có thể được quan sát trong nhiều ảnh",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0083",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Phần chân trong ảnh chụp ngang, chân thường xuất hiện dưới dạng các đường nét nhỏ kéo dài từ thân xuống. Tuy nhiên, một hoặc cả hai chân có thể bị che khuất bởi thân, cành cây hoặc góc chụp",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0084",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Phần đuôi thường kéo dài về phía sau thân, góp phần tạo nên hình dạng và chiều dài tổng thể của chim. Tùy từng con, đuôi có thể ngắn, dài, hẹp, rộng hoặc có các lông đuôi kéo dài nổi bật",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0085",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Sự tương đồng về tư thế và cách bố trí đối tượng trong ảnh",
+    "style": "CTDT-H3"
+  },
+  {
+    "id": "B0086",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Một điểm tương đồng quan trọng khác của bộ dữ liệu là các ảnh được lựa chọn theo những tiêu chí tương đối thống nhất về tư thế, hướng quan sát và bố cục",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0087",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Các ảnh chủ yếu thể hiện chim ở tư thế đậu hoặc đứng yên, thay vì đang bay. Khi đậu, phần thân chim thường ổn định, hai cánh gấp sát thân và phần đuôi kéo dài về phía sau",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0088",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Về góc quan sát, bộ dữ liệu ưu tiên góc chụp ngang hoặc gần ngang. Đây là góc chụp cho phép quan sát rõ đường viền từ đầu đến đuôi, đồng thời thể hiện tương đối đầy đủ chiều dài thân, hình dạng mỏ, vị trí cánh và phần chân",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0089",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Về bố cục, chim thường được đặt gần trung tâm khung hình và chiếm một phần diện tích đáng kể của ảnh. Việc chuẩn hóa kích thước ảnh và vị trí đối tượng giúp hạn chế ảnh hưởng của sự khác biệt về khung hình.",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0090",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Sự tương đồng về khả năng quan sát và biểu diễn màu sắc",
+    "style": "CTDT-H3"
+  },
+  {
+    "id": "B0091",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Mặc dù bộ lông của các con chim có màu sắc khác nhau, tất cả các ảnh màu đều chứa thông tin về sắc màu và mức độ sáng tối có thể quan sát bằng mắt thường",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0092",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bộ lông chim có thể xuất hiện với những màu quen thuộc như đỏ, vàng, xanh, nâu, đen, trắng hoặc xám. Ngoài ra, các màu còn có thể thay đổi về mức độ sáng, tối, đậm hoặc nhạt.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0093",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Điểm chung ở đây không phải là các con chim có cùng màu sắc, mà là màu sắc đều là một loại thông tin thị giác có thể khai thác từ các ảnh.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0094",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Những đặc điểm khác biệt giữa các con chim trong bộ dữ liệu",
+    "style": "CTDT-H2"
+  },
+  {
+    "id": "B0095",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Sự khác biệt về màu sắc lông",
+    "style": "CTDT-H3"
+  },
+  {
+    "id": "B0096",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Khác biệt về màu lông chủ đạo : Hai con chim có thể được phân biệt bước đầu thông qua màu sắc chiếm phần lớn diện tích cơ thể. Chẳng hạn, một con chim có màu vàng chủ đạo sẽ có sự khác biệt về màu tổng thể so với một con chim chủ yếu màu xanh hoặc nâu",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0097",
+    "type": "table",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "rows": [
+      [
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "B0099",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Khác biệt về mức độ xuất hiện của các màu : Hai con chim có thể cùng sở hữu các nhóm màu đỏ và nâu, nhưng ở con thứ nhất, màu đỏ chiếm phần lớn diện tích, trong khi ở con thứ hai, màu nâu chiếm ưu thế. Như vậy, sự khác biệt không chỉ nằm ở việc có hay không có một màu mà còn nằm ở mức độ xuất hiện của màu đó. Nghe có vẻ giống với phần màu lông chủ đạo ở trên nhưng ở một mức độ nhẹ nhàng hơn chứ không phải là một màu chiếm ưu thế gần như toàn bộ chim",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0100",
+    "type": "table",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "rows": [
+      [
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "B0102",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Khác biệt về vị trí phân bố các mảng màu : Một con chim có thể có vùng phía trước cơ thể màu đỏ và phần thân màu nâu, trong khi con khác có các mảng màu tương tự nhưng phân bố ở những vị trí khác. Điều này cho thấy hai con chim có thể giống nhau về thành phần màu nhưng khác nhau về cách bố trí màu",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0103",
+    "type": "table",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "rows": [
+      [
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "B0105",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Sự khác nhau về hoa văn và kết cấu bộ lông",
+    "style": "CTDT-H3"
+  },
+  {
+    "id": "B0106",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bên cạnh màu sắc, hoa văn trên bề mặt lông cũng là yếu tố tạo nên sự khác biệt giữa các con chim",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0107",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Một số con có những vùng lông tương đối trơn, với màu sắc ít thay đổi. Một số khác lại có nhiều sọc, vằn, đốm",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0108",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Các hoa văn có thể xuất hiện trên đầu, cổ, ngực, bụng, lưng, cánh hoặc đuôi",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0109",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Sự khác biệt về hoa văn có thể được xem xét ở những khía cạnh sau:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0110",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Kiểu hoa văn : Vùng lông có thể trơn, có đốm nhỏ, các vằn hoặc những đường sọc kéo dài",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0111",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Hướng hoa văn : Những đường vân và sọc có thể chạy ngang, dọc hoặc chéo theo vùng lông",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0112",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Mức độ dày thưa : Một số vùng lông có nhiều đường vân xuất hiện liên tiếp, trong khi những vùng khác có ít đường vân hơn hoặc khoảng cách giữa các vân lớn hơn",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0113",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ví dụ, hai con chim đều có bộ lông màu nâu và hình dáng tương tự nhau, nhưng một con có vùng ngực trơn còn con kia xuất hiện nhiều vằn đậm",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0114",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Khi đó, màu sắc và hình thể có thể cho thấy sự tương đồng, còn hoa văn lông giúp nhận biết sự khác biệt",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0115",
+    "type": "table",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "rows": [
+      [
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "B0117",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Khác nhau về hình dạng và tỉ lệ tổng thể của cơ thể",
+    "style": "CTDT-H30"
+  },
+  {
+    "id": "B0118",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Dù được chuẩn hóa để có kích thước hiển thị tương đối đồng đều, các con chim vẫn khác nhau về hình dáng và tỉ lệ chiều dài, chiều rộng của cơ thể",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0119",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Một số con có thân tương đối ngắn, tròn và gọn , những con khác có thân thon, kéo dài",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0120",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Sự khác biệt này thể hiện ở:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0121",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Độ thon dài của cơ thể : Có con chim có chiều dài cơ thể nổi bật so với chiều cao, trong khi con khác có hình dáng tương đối tròn và gọn",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0122",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Độ rộng của phần thân : Một số con có phần thân rộng và đầy, trong khi những con khác có thân hẹp hơn",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0123",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Sự phân bố diện tích cơ thể : Ở một số con, phần lớn hình thể tập trung tại vùng thân. Ở những con khác, hình thể có thể kéo dài đáng kể về phía đầu hoặc đuôi",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0124",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ví dụ, hai con chim đều được đặt giữa ảnh và có chiều dài hiển thị tương đối gần nhau, nhưng một con có thân rộng và tròn, còn con kia có thân hẹp và thon.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0125",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Sự khác biệt này vẫn có thể quan sát được dù kích thước đối tượng đã chuẩn hóa.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0126",
+    "type": "table",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "rows": [
+      [
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "B0128",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Khác nhau về hình dạng và kích thước tương đối của các bộ phận",
+    "style": "CTDT-H30"
+  },
+  {
+    "id": "B0129",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Mỏ chim : Có thể khác nhau về chiều dài, chiều rộng, độ dày, độ cong và hình dạng phần đầu mỏ. Có những con chim sở hữu mỏ ngắn, dày và chắc; một số khác có mỏ dài, nhỏ và nhọn. Một số con có mỏ cong xuống, trong khi những con khác có mỏ tương đối thẳng hoặc bè rộng",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0130",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Đuôi chim : Các con chim có thể có đuôi ngắn, dài, hẹp, rộng, nhọn, xòe hoặc chẻ đôi. Một số con có phần đuôi chỉ kéo dài một đoạn ngắn phía sau thân, trong khi những con khác có đuôi dài hơn đáng kể so với chiều dài thân. Ở một số con chim, phần đuôi hẹp và thuôn về phía cuối, ở những con khác, đuôi có thể rộng hoặc có các lông dài",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0131",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Chân chim : Chân chim có thể khác nhau về chiều dài tương đối, độ dày và màu sắc. Một số con chim có chân ngắn, trong khi những con khác có chân dài và mảnh. Chân cũng có thể tương đối chắc, to hoặc nhỏ tùy vào cấu tạo cơ thể. Màu sắc chân có thể là đen, xám, vàng, cam, đỏ hoặc nâu",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0132",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Đầu chim: Các con chim có thể khác nhau về hình dạng và kích thước tương đối của phần đầu. Một số con có đầu tròn, tương đối lớn so với thân; những con khác có đầu nhỏ hoặc thuôn dài hơn. Đường viền từ đỉnh đầu đến vùng mỏ cũng có thể khác nhau, góp phần tạo nên những hình dáng đặc trưng của từng con chim",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0133",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Cổ chim: Cổ chim có thể khác nhau về chiều dài, độ dày và hình dạng. Một số con có cổ ngắn và dày, khiến phần đầu gần như nối liền với thân; trong khi những con khác có cổ dài, thon và dễ phân biệt. Sự khác biệt về cổ làm thay đổi hình dáng tổng thể cũng như đường viền nối giữa đầu và than",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0134",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Cánh chim: Trong tư thế đậu, cánh chim thường gấp lại và nằm sát thân. Tuy nhiên, các con chim vẫn có thể khác nhau về hình dạng, độ rộng và mức kéo dài của cánh trên thân. Một số con có phần cánh tương đối rộng, phủ phần lớn thân; những con khác có cánh hẹp, thuôn và kéo dài về phía đuôi. Những khác biệt này có thể được quan sát thông qua đường viền và ranh giới cánh trên ảnh",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0135",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Khác nhau về tỉ lệ giữa các bộ phận cơ thể",
+    "style": "CTDT-H3"
+  },
+  {
+    "id": "B0136",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Mặc dù các con chim đều có các bộ phận như đầu, cổ, thân, cánh, chân và đuôi, tỉ lệ giữa những bộ phận này có thể khác nhau đáng kể",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0137",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Tỉ lệ giữa đầu và thân: Có những con chim có đầu tương đối lớn so với thân, trong khi một số khác có đầu nhỏ hơn",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0138",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Tỉ lệ giữa cổ và thân: Một số con có cổ ngắn khiến đầu nằm gần thân, trong khi những con khác có cổ dài và dễ nhận biết",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0139",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Tỉ lệ giữa cánh và thân: Khi cánh gấp sát cơ thể, phần cánh có thể kéo dài gần hết chiều dài thân hoặc chỉ chiếm một khu vực tương đối nhỏ",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0140",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Tỉ lệ giữa đuôi và thân: Có con có đuôi ngắn hơn nhiều so với thân, trong khi những con khác có đuôi kéo dài đáng kể",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0141",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Tỉ lệ giữa chân và thân: Chiều dài chân so với thân có thể khác nhau, góp phần tạo nên sự khác biệt về hình thể",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0142",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Tỉ lệ giữa mỏ và đầu: Mỏ có thể dài, ngắn, rộng hoặc hẹp tương đối so với kích thước vùng đầu",
+    "style": "CTDT-Bullet2"
+  },
+  {
+    "id": "B0143",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ví dụ, hai con chim có kích thước hiển thị gần giống nhau nhưng một con có đầu nhỏ, cổ ngắn và đuôi dài; con còn lại có đầu lớn hơn, cổ dài và đuôi ngắn",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0144",
+    "type": "table",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "rows": [
+      [
+        "",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "B0146",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Xây dựng các bộ đặc trưng nhận diện chim",
+    "style": "CTDT-H1"
+  },
+  {
+    "id": "B0147",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Các bộ đặc trưng dựa trên màu sắc",
+    "style": "CTDT-H2"
+  },
+  {
+    "id": "B0148",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bộ đặc trưng Global HSV Histogram",
+    "style": "CTDT-H3"
+  },
+  {
+    "id": "B0149",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "a. Mục đích và lí do lựa chọn",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0150",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Global HSV Histogram được sử dụng để mô tả phân bố màu sắc trên toàn bộ vùng cơ thể chim.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0151",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Không gian màu HSV gồm ba thành phần:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0152",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "H (Hue): Biểu diễn sắc màu.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0153",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "S (Saturation): Biểu diễn độ bão hòa.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0154",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "V (Value): Biểu diễn độ sáng.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0155",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Việc sử dụng đồng thời ba thành phần giúp phân biệt những màu có sắc thái khác nhau. Chẳng hạn, hai vùng lông cùng thuộc một sắc màu cơ bản nhưng khác nhau về độ sáng hoặc độ bão hòa vẫn có thể được biểu diễn bởi những nhóm giá trị khác nhau.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0156",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Global HSV được lựa chọn vì có khả năng mô tả thành phần màu tổng thể, từ đó hỗ trợ tìm những ảnh chim có màu lông tương đồng.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0157",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "b. Cấu trúc của bộ đặc trưng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0158",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Không gian HSV được lượng tử thành 18 khoảng H, 4 khoảng S và 4 khoảng V. Mỗi tổ hợp tương ứng một thành phần, tạo thành bộ đặc trưng 288 giá trị . Các thành phần được đánh chỉ số từ 0 theo thứ tự H → S → V, với V thay đổi nhanh nhất.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0159",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ001: D_{GlobalHSV}=18×4×4=288⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0160",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ002: i=16h+4s+v (0≤h<18, 0≤s<4, 0≤v<4)⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0161",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "c. Công thức toán học",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0162",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Gọi M(p) là mask nhị phân của vùng chim, B(h,s,v) là bin HSV và 𝟙[·] là hàm chỉ thị. Khác với histogram đếm pixel đồng trọng số, chương trình tăng/giảm mức đóng góp của pixel dựa trên Saturation, làm trơn vòng theo Hue và chuẩn hóa L1.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0163",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ003: w(p)=a+(1-a)(S(p))/(255)    0≤ a≤1⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0164",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ004: C_{h,s,v}=∑_{p∈Ω}^{​}(M)(p) w(p) 1[HSV(p)∈B(h,s,v)]⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0165",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ005: accent(C)_{h,s,v}=bC_{h,s,v}+(1-b)/(2)C_{(h-1) mod 18,s,v}+(1-b)/(2)C_{(h+1) mod 18,s,v}    0≤ b≤1⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0166",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ006: f_{h,s,v}=(accent(C)_{h,s,v})/(∑_{a,b,c}^{​}(accent(C)_{a,b,c}))⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0168",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Nếu vùng chim và tổng trọng số hợp lệ, mỗi thành phần không âm và tổng 288 thành phần bằng 1. Việc làm trơn theo Hue xét đến tính tuần hoàn của sắc màu, kể cả hai khoảng đầu và cuối miền Hue.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0169",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bảng giải thích đại lượng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0170",
+    "type": "table",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "rows": [
+      [
+        "Đại lượng",
+        "Bản chất toán học",
+        "Ý nghĩa"
+      ],
+      [
+        "H(p)",
+        "Giá trị Hue",
+        "Sắc màu của pixel"
+      ],
+      [
+        "S(p)",
+        "Giá trị Saturation",
+        "Độ bão hòa của pixel"
+      ],
+      [
+        "V(p)",
+        "Giá trị Value",
+        "Độ sáng của pixel"
+      ],
+      [
+        "w(p)",
+        "Hệ số trọng số",
+        "Điều chỉnh đóng góp của pixel theo độ bão hòa"
+      ],
+      [
+        "C(h,s,v)",
+        "Tổng có trọng số",
+        "Tổng đóng góp của các pixel thuộc một tổ hợp HSV"
+      ],
+      [
+        "C̃(h,s,v)",
+        "Tổng sau làm trơn",
+        "Giá trị kết hợp từ bin Hue hiện tại và các bin lân cận"
+      ],
+      [
+        "f(h,s,v)",
+        "Tỷ trọng đã chuẩn hóa",
+        "Mức đóng góp tương đối của tổ hợp HSV vào histogram"
+      ],
+      [
+        "b",
+        "Tham số vô hướng, có giá trị trong khoảng 0 ≤ b ≤ 1, là hệ số trung tâm của bộ lọc làm trơn vòng Hue",
+        "Điều khiển mức giữ lại đóng góp tại bin Hue hiện tại so với hai bin lân cận"
+      ]
+    ]
+  },
+  {
+    "id": "B0172",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "d. Giá trị thông tin của từng đặc trưng thành phần",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0173",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Mỗi feature phản ánh tỷ trọng có trọng số của đúng một tổ hợp H–S–V trong toàn bộ vùng chim, sau làm trơn và chuẩn hóa. Ví dụ, f₀ tương ứng khoảng H₁–S₁–V₁; f₁ tương ứng H₁–S₁–V₂; f₁₆ tương ứng H₂–S₁–V₁ và f₂₈₇ là H₁₈–S₄–V₄.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0174",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Giá trị 0,20 có nghĩa bin đóng góp 20% tổng histogram sau xử lý, không phải chính xác 20% pixel chim. Giá trị dương cũng có thể nhận đóng góp từ các bin Hue lân cận. Thành phần có giá trị lớn phản ánh tổ hợp màu đóng góp mạnh; một khoảng H đi kèm các S, V khác nhau phân biệt những sắc thái đậm/nhạt và sáng/tối.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0175",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "e. Khả năng tìm sự tương đồng và khác biệt",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0176",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Giả sử ảnh A và ảnh B đều có bộ lông chủ yếu màu nâu, kết hợp một phần màu đỏ với mức độ xuất hiện gần giống nhau",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0177",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Khi đó, những giá trị tương ứng với các tổ hợp màu nâu và đỏ trong hai bộ đặc trưng có thể gần nhau",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0178",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Điều này cho thấy hai ảnh có sự tương đồng về thành phần màu tổng thể",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0179",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ngược lại, nếu ảnh C có phần lớn lông màu xanh và vàng, nhiều giá trị thuộc các tổ hợp màu của ảnh C có thể khác đáng kể so với ảnh A",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0180",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Nhờ đó, hệ thống có thể nhận biết sự khác nhau về màu sắc giữa các ảnh",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0181",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Tuy nhiên, nếu hai con chim có cùng các nhóm màu với tỉ lệ tương tự nhưng vị trí phân bố màu khác nhau, bộ đặc trưng phân bố màu toàn cục có thể chưa phản ánh rõ sự khác biệt đó",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0182",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bộ đặc trưng Spatial HSV Histogram",
+    "style": "CTDT-H3"
+  },
+  {
+    "id": "B0183",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "a. Mục đích và lí do lựa chọn",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0184",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Spatial HSV Histogram mở rộng Global HSV bằng cách xem xét màu sắc tại những khu vực khác nhau của ảnh",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0185",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Hai con chim có thể có cùng các nhóm màu với tỉ lệ tương tự nhau nhưng màu sắc lại xuất hiện tại những vị trí khác nhau",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0186",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ví dụ, một con chim có màu đỏ tập trung ở vùng trước của ảnh, trong khi một con khác có màu đỏ tập trung ở vùng giữa",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0187",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Thông tin về vị trí phân bố màu giúp phân biệt những trường hợp mà Global HSV khó thể hiện đầy đủ",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0188",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Do các ảnh đã được chuẩn hóa về bố cục và hướng quan sát, việc so sánh những khu vực tương ứng có cơ sở hơn so với ảnh được chụp từ nhiều hướng không thống nhất",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0189",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "b. Cấu trúc bộ đặc trưng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0190",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Chiều ngang bounding box chim được chia thành ba vùng trái, giữa và phải. Mỗi vùng được lượng tử thành 12H × 3S × 2V = 72 feature, tổng cộng 216 feature. Đây là các vùng hình học của bbox, không phải nhãn giải phẫu đầu, thân, đuôi.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0191",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ007: D_{SpatialHSV}=3×12×3×2=216⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0192",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ008: i=72r+6h+2s+v (0≤r<3, 0≤h<12, 0≤s<3, 0≤v<2)⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0193",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "c. Công thức toán học",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0194",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Gọi Ωᵣ là vùng bbox thứ r, Mᵣ(p) = M(p)·𝟙[p∈Ωᵣ] là mask tại vùng. Mỗi vùng dùng lại trọng số Saturation và làm trơn Hue như Global HSV, nhưng với 12 khoảng Hue; sau đó chuẩn hóa riêng từng vùng.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0195",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ009: M_{r}(p)=M(p) 1[p∈Ω_{r}]⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0196",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ010: C_{r,h,s,v}=∑_{p∈Ω}^{​}(M_{r})(p) w(p) 1[HSV(p)∈B(h,s,v)]⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0197",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ011: accent(C)_{r,h,s,v}=bC_{r,h,s,v}+(1-b)/(2)C_{r,(h-1) mod 12,s,v}+(1-b)/(2)C_{r,(h+1) mod 12,s,v}   0≤ b≤1⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0198",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ012: f_{r,h,s,v}=(accent(C)_{r,h,s,v})/(∑_{a,b,c}^{​}(accent(C)_{r,a,b,c}))⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0199",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Vùng quá ít pixel chim được xử lý bằng vector zero theo quy tắc triển. Mỗi vùng hợp lệ có tổng histogram bằng 1; không được kết luận cả 216 thành phần Spatial HSV, hoặc toàn bộ nhóm màu 504 chiều, có tổng bằng 1.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0200",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bảng giải thích đại lượng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0201",
+    "type": "table",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "rows": [
+      [
+        "Đại lượng",
+        "Bản chất toán học",
+        "Ý nghĩa"
+      ],
+      [
+        "r",
+        "Chỉ số vùng",
+        "Xác định vùng trái, giữa hoặc phải của bbox"
+      ],
+      [
+        "Ωᵣ",
+        "Tập hợp pixel",
+        "Những pixel nằm trong vùng thứ r"
+      ],
+      [
+        "Mᵣ(p)",
+        "Mask giới hạn theo vùng",
+        "Cho biết pixel có thuộc chim và vùng r hay không"
+      ],
+      [
+        "C(r,h,s,v)",
+        "Tổng trọng số theo vùng",
+        "Mức đóng góp của tổ hợp HSV tại vùng r"
+      ],
+      [
+        "f(r,h,s,v)",
+        "Tỷ trọng màu chuẩn hóa theo vùng",
+        "Mức đóng góp tương đối của tổ hợp màu tại vùng đang xét"
+      ],
+      [
+        "b",
+        "Tham số vô hướng, có giá trị từ 0 đến 1 (0 ≤ b ≤ 1), xác định hệ số trung tâm của bộ lọc làm trơn Hue: [(1 − b)/2; b; (1 − b)/2]",
+        "Điều khiển mức giữ lại giá trị histogram tại bin Hue hiện tại so với hai bin lân cận. b càng lớn thì trọng số của bin trung tâm càng cao; khi b = 1, histogram không bị làm trơn"
+      ]
+    ]
+  },
+  {
+    "id": "B0203",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "d. Giá trị thông tin của từng đặc trưng thành phần",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0204",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Mỗi thành phần biểu diễn hai yếu tố: tổ hợp HSV và vùng tương đối của bbox. Chẳng hạn f₀ và f₇₂ khảo sát cùng tổ hợp màu ở vùng trái và giữa. Giá trị 0,60 là 60% tổng trọng số histogram của vùng sau xử lý, không phải 60% pixel chim vùng đó. Các vùng khác nhau giúp phát hiện sự thay đổi vị trí phân bố màu.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0205",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "e. Khả năng tìm sự tương đồng và khác biệt",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0206",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Giả sử hai ảnh chim có tỉ lệ màu đỏ và nâu gần giống nhau",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0207",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ở ảnh A, màu đỏ xuất hiện nhiều tại vùng trái, còn màu nâu xuất hiện nhiều tại vùng giữa",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0208",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ở ảnh B, màu nâu lại xuất hiện nhiều tại vùng trái và màu đỏ tập trung ở vùng giữa.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0209",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Khi xét màu tổng thể, hai ảnh có thể tương đối gần nhau. Tuy nhiên, các giá trị phân bố màu theo vị trí sẽ khác nhau tại những vùng tương ứng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0210",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ngược lại, hai ảnh có cùng nhóm màu xuất hiện nhiều ở cùng khu vực sẽ có thêm sự tương đồng về cách bố trí màu",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0211",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Các bộ đặc trưng kết cấu",
+    "style": "CTDT-H2"
+  },
+  {
+    "id": "B0212",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bộ đặc trưng Gray-Level Co-occurrence Matrix ( GLCM )",
+    "style": "CTDT-H30"
+  },
+  {
+    "id": "B0213",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "a. Mục đích và lí do lựa chọn",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0214",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "GLCM được sử dụng để mô tả quan hệ thống kê giữa các mức xám của những pixel có vị trí tương đối xác định",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0215",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "GLCM xem xét tần suất xuất hiện của các cặp mức xám trong một khoảng cách và hướng khảo sát",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0216",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Những quan hệ này cho phép biểu diễn các tính chất kết cấu như mức tương phản, độ đồng đều, mức tập trung và sự đa dạng của hoa văn",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0217",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "b. Cấu trúc bộ đặc trưng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0218",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Năm thống kê Contrast, Energy, Homogeneity, Correlation, Entropy được tính tại bốn hướng và lấy Mean, Std theo hướng, tạo ra 10 feature. Thứ tự thành phần: Contrast Mean/Std; Energy Mean/Std; Homogeneity Mean/Std; Correlation Mean/Std; Entropy Mean/Std.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0219",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ013: D_{GLCM}=5×2=10⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0220",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "c. Công thức toán học",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0221",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ảnh xám được lượng tử hóa về 32 mức. Ma trận đồng xuất hiện chỉ đếm cặp pixel khi cả hai điểm thuộc mask chim, theo bốn offset định hướng; ma trận được đối xứng hóa trước khi chuẩn hóa. Gọi Cδ(i,j) là số cặp ở hướng δ; ma trận xác suất được định nghĩa:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0222",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ014: P_{δ}(i,j)=(C_{δ}(i,j))/(∑_{a,b}^{​}(C_{δ})(a,b))⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0223",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Các thống kê cơ sở tính trên từng ma trận xác suất P:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0224",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ015: Contrast=∑_{i,j}^{​}((i-j)^{2})P(i,j)⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0225",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ016: Homogeneity=∑_{i,j}^{​}((P(i,j))/(1+(i-j)^{2}))⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0226",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ017: Energy=sqrt(∑_{i,j}^{​}(P)(i,j)^{2})⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0227",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ018: Correlation=(∑_{i,j}^{​}((i-μ_{x}))(j-μ_{y})P(i,j))/(σ_{x}σ_{y})⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0228",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ019: Entropy=-∑_{i,j:P(i,j)>0}^{​}(P)(i,j)log_{2}P(i,j)⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0229",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Energy ở đây là căn bậc hai của ASM. Với Correlation, μₓ, μᵧ và σₓ, σᵧ là trung bình và độ lệch chuẩn của hai phân bố biên. Khi phương sai quá nhỏ hoặc không có cặp hợp lệ, chương trình áp dụng quy ước ngoại lệ riêng nêu ở Yêu cầu 3; với Entropy dùng xử lý số học ổn định.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0230",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Giá trị Mean và Std của mỗi thống kê T qua bốn hướng được xác định:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0231",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ020: bar(T)=(1)/(4)∑_{k=1}^{4}(T_{k})⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0232",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ021: Std(T)=sqrt((1)/(4)∑_{k=1}^{4}((T_{k}-bar(T))^{2}))⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0234",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bảng giải thích đại lượng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0235",
+    "type": "table",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "rows": [
+      [
+        "Đại lượng",
+        "Bản chất toán học",
+        "Ý nghĩa"
+      ],
+      [
+        "i, j",
+        "Hai mức xám đã lượng tử hóa",
+        "Giá trị mức xám của hai pixel trong cặp"
+      ],
+      [
+        "Cδ(i,j)",
+        "Số lần xuất hiện",
+        "Số cặp pixel mang mức xám i, j tại offset δ"
+      ],
+      [
+        "Pδ(i,j)",
+        "Xác suất thực nghiệm",
+        "Tỷ lệ của cặp mức xám trong tổng số cặp hợp lệ"
+      ],
+      [
+        "μₓ, μᵧ",
+        "Giá trị kỳ vọng",
+        "Trung bình mức xám của hai phân bố biên"
+      ],
+      [
+        "σₓ, σᵧ",
+        "Độ lệch chuẩn",
+        "Mức phân tán của hai phân bố mức xám"
+      ]
+    ]
+  },
+  {
+    "id": "B0237",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "d. Giá trị thông tin của từng đặc trưng thành phần",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0238",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Contrast Mean biểu diễn mức chênh lệch xám trung bình; Contrast Std biểu diễn mức khác nhau của tương phản theo hướng. Vùng lông có nhiều ranh giới tối/sáng rõ thường tạo khác biệt ở nhóm này.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0239",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Energy Mean phản ánh mức tập trung phân bố cặp xám; Energy Std phản ánh sự thay đổi mức tập trung theo hướng. Mức Energy cao nói về xác suất tập trung, không trực tiếp đếm số vân lông.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0240",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Homogeneity Mean biểu diễn xu hướng các cặp pixel có mức xám gần nhau; Homogeneity Std chỉ mức đồng đều thay đổi theo các hướng. Vùng lông tương đối trơn có thể khác vùng lông nhiều sọc tương phản.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0241",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Correlation Mean mô tả quan hệ tuyến tính của cặp mức xám; Correlation Std phản ánh mức thay đổi quan hệ đó theo hướng. Correlation không có quy tắc đơn giản rằng giá trị cao đồng nghĩa nhiều hoa văn.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0242",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Entropy Mean mô tả mức đa dạng của phân bố cặp xám; Entropy Std mô tả sự khác biệt về độ đa dạng theo hướng. Giá trị Entropy cao thường gắn với phân bố cặp xám phong phú hơn, không trực tiếp đo một kiểu hoa văn cụ thể.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0243",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "e. Khả năng tìm sự tương đồng và khác biệt",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0244",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Giả sử ảnh A có vùng lông ngực tương đối trơn, còn ảnh B có nhiều đường vằn tối.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0245",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ảnh B có thể xuất hiện nhiều cặp điểm chênh lệch sáng tối mạnh hơn, làm thay đổi những đại lượng như Contrast và Homogeneity",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0246",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Nếu các đường vằn tập trung theo một hướng rõ rệt, các giá trị độ lệch chuẩn qua hướng cũng có thể khác",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0247",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Nhờ đó, bộ đặc trưng có khả năng phân biệt những vùng lông có mức đồng đều, tương phản và sự đa dạng kết cấu khác nhau",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0248",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ngược lại, hai ảnh có các thống kê quan hệ mức xám gần nhau có thể được xem là tương đồng theo những tính chất kết cấu tương ứng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0249",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bộ đặc trưng Gabor",
+    "style": "CTDT-H30"
+  },
+  {
+    "id": "B0250",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "a. Mục đích và lí do lựa chọn",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0251",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Gabor được sử dụng để mô tả sự hiện diện và mức độ nổi bật của các cấu trúc vân theo hướng và quy mô khác nhau",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0252",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Trên lông chim có thể xuất hiện những đường sọc ngang, dọc hoặc chéo. Các đường vân cũng có thể nhỏ, mảnh hoặc tạo thành những dải rộng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0253",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Gabor phù hợp để khai thác những thông tin này vì bộ lọc có thể được điều chỉnh theo hướng và tần số không gian",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0254",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "b. Cấu trúc bộ đặc trưng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0255",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bộ lọc được tổ chức theo ba bước sóng (λ = 4, 8, 16), sáu góc (0°, 30°, 60°, 90°, 120°, 150°), mỗi tổ hợp lấy Mean và Std, tổng 36 chiều.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0256",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ022: D_{Gabor}=3×6×2=36⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0257",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "c. Công thức toán học",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0258",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Một kernel Gabor thực được mô tả bằng sóng cosin điều biến bởi bao Gaussian hai chiều:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0259",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ023: g(x,y)=exp[-(x'​^{2}+γ^{2}y'​^{2})/(2σ^{2})]cos((2πx')/(λ)+ψ)⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0260",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ024: x'=xcosθ+ysinθ,  y'=-xsinθ+ycosθ⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0261",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "θ là hướng bộ lọc; λ là bước sóng tính trên ảnh Gabor 128 × 128 pixel; σ xác định độ rộng Gaussian; γ là tỉ lệ hình; ψ là pha. Tham số xác định bộ lọc được cố định như sau:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0262",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ025: σ=0.56λ,  γ=0.5,  ψ=0⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0263",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Kernel dùng trong chương trình được trừ trung bình và chuẩn hóa trước khi tích chập. Phương pháp thống kê trị tuyệt đối của đáp ứng Gabor THỰC, không phải độ lớn Gabor phức.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0264",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ026: accent(g)=(g-bar(g))/(sqrt(∑(g-bar(g))^{2})+10^{-8})⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0265",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ027: Q_{θ,λ}(p)=|(I*accent(g)_{θ,λ})(p)|⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0266",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ028: μ_{θ,λ}=(1)/(N)∑_{p∈Ω^{*}}^{​}(Q_{θ,λ})(p)⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0267",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ029: σ_{θ,λ}=sqrt((1)/(N)∑_{p∈Ω^{*}}^{​}([Q_{θ,λ}(p)-μ_{θ,λ}]^{2}))⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0268",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ω* là tập pixel hợp lệ dùng để thống kê đáp ứng; N = |Ω*| là số pixel hợp lệ. Vì mask được co phụ thuộc bước sóng λ nên tập Ω* có thể thay đổi theo λ. Phần trích xuất Gabor được tính trên ảnh 128 × 128 pixel;",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0269",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ030: N=|Ω^{*}|⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0276",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bảng giải thích đại lượng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0278",
+    "type": "table",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "rows": [
+      [
+        "Đại lượng",
+        "Bản chất toán học",
+        "Ý nghĩa"
+      ],
+      [
+        "θ",
+        "Tham số góc",
+        "Hướng của bộ lọc"
+      ],
+      [
+        "λ",
+        "Bước sóng không gian",
+        "Chu kỳ dao động của thành phần cosin, tính theo pixel trên ảnh xử lý"
+      ],
+      [
+        "σ",
+        "Độ rộng Gaussian",
+        "Điều khiển độ trải không gian của kernel"
+      ],
+      [
+        "γ",
+        "Tỷ lệ hình dạng",
+        "Điều khiển mức kéo dài của kernel theo các phương"
+      ],
+      [
+        "ψ",
+        "Góc pha",
+        "Quy định pha của sóng cosin"
+      ],
+      [
+        "g(x,y)",
+        "Giá trị kernel",
+        "Hệ số bộ lọc tại vị trí (x,y)"
+      ],
+      [
+        "R(p)",
+        "Đáp ứng tích chập",
+        "Phản ứng có dấu của ảnh với bộ lọc"
+      ],
+      [
+        "Q(p) = |R(p)|",
+        "Độ lớn đáp ứng thực",
+        "Cường độ phản ứng không xét dấu"
+      ],
+      [
+        "Ω*",
+        "Tập pixel hợp lệ",
+        "Những vị trí được sử dụng để thống kê đáp ứng"
+      ],
+      [
+        "N = |Ω*|",
+        "Số lượng pixel hợp lệ",
+        "Mẫu số để tính Mean và Std"
+      ]
+    ]
+  },
+  {
+    "id": "B0280",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "d. Giá trị thông tin của từng đặc trưng thành phần",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0281",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Mean là độ lớn đáp ứng trung bình theo một hướng và bước sóng; Mean cao thể hiện phản ứng mạnh hơn của ảnh với bộ lọc đó. Std cho biết mức độ không đồng đều của đáp ứng trên các vị trí. Các giá trị không trực tiếp là số sọc hoặc kích thước vật lý của lông. Hướng của bộ lọc cũng không luôn đồng nghĩa hướng chạy của nét sọc nhìn thấy.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0282",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "e. Khả năng tìm sự tương đồng và khác biệt",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0283",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Giả sử chim A có nhiều vân nhỏ trên cánh, trong khi chim B có những dải vân rộng hơn",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0284",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Dù hướng các vân tương đối giống nhau, mức phản ứng tại các tỉ lệ khảo sát có thể khác nhau",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0285",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Tương tự, hai con chim có cùng màu lông và mức tương phản gần giống nhau nhưng các vân trên cánh chạy theo hướng khác nhau có thể tạo ra các nhóm phản ứng khác nhau.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0286",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Nhờ đó, bộ đặc trưng bổ sung thông tin về hướng và quy mô hoa văn cho quá trình tìm kiếm ảnh",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0288",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Các bộ đặc trưng hình dạng",
+    "style": "CTDT-H2"
+  },
+  {
+    "id": "B0289",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bộ đặc trưng BBox Silhouette Grid",
+    "style": "CTDT-H3"
+  },
+  {
+    "id": "B0290",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "a. Mục đích và lí do lựa chọn",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0291",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "BBox Silhouette Grid được sử dụng để mô tả sự phân bố diện tích cơ thể chim trong khung bao",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0292",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Một con chim có thân rộng và đuôi ngắn có thể chiếm diện tích khác nhau ở những khu vực nhất định so với một con chim có thân hẹp và đuôi kéo dài",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0293",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bộ đặc trưng này giữ lại thông tin hình dạng theo vị trí, thay vì chỉ đo các tính chất tổng thể",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0294",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "b. Cấu trúc bộ đặc trưng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0295",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Mask được crop theo bbox vùng chim, đệm thành canvas vuông để giữ tỷ lệ hình, chuẩn hóa về 128 × 128 và chia lưới 8 × 8; mỗi ô 16 × 16 pixel và tạo một feature. Chỉ số ô theo hàng từ trên xuống và cột từ trái sang.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0296",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ031: D_{Silhouette}=8×8=64,  i=8r+c⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0297",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "c. Công thức toán học",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0298",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Gọi M*(p) là mask nhị phân sau chuẩn hóa hình học, Cᵢ là tập pixel trong ô i. Feature được tính bằng tỷ lệ pixel thuộc vùng chim trong ô.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0299",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ032: f_{i}=(∑_{p∈C_{i}}^{​}(M^{*})(p))/(|C_{i}|)=(∑_{p∈C_{i}}^{​}(M^{*})(p))/(256)⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0300",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Mỗi feature nằm trong [0,1]. Tổng 64 feature không cần bằng 1 vì đây là tỷ lệ chiếm diện tích độc lập theo từng ô, không phải histogram tần suất chuẩn hóa toàn cục.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0301",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bảng giải thích đại lượng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0302",
+    "type": "table",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "rows": [
+      [
+        "Đại lượng",
+        "Ý nghĩa"
+      ],
+      [
+        "M*(p)",
+        "Mask nhị phân sau chuẩn hóa hình học"
+      ],
+      [
+        "Cᵢ",
+        "Tập pixel trong ô thứ i"
+      ],
+      [
+        "|Cᵢ|",
+        "Số pixel trong ô, bằng 256 với lưới hiện tại"
+      ],
+      [
+        "Σ M*(p)",
+        "Số pixel thuộc chim trong ô"
+      ],
+      [
+        "fᵢ",
+        "Tỷ lệ diện tích ô được vùng chim chiếm"
+      ]
+    ]
+  },
+  {
+    "id": "B0304",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "d. Giá trị thông tin của từng đặc trưng thành phần",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0305",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "fᵢ = 0 cho biết ô trống; fᵢ = 0,75 cho biết chim chiếm 75% diện tích ô i; fᵢ = 1 là toàn ô thuộc mask chim. Các ô gần trung tâm thường mô tả diện tích thân; các ô ngoài rìa phản ánh phần hình thể kéo dài, nhưng không có nhãn chính xác cho đầu, cánh hay đuôi.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0306",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "e. Khả năng tìm sự tương đồng và khác biệt",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0307",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Giả sử hai con chim đã được chuẩn hóa về hướng và vị trí",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0308",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Chim A có thân rộng, bụng tròn và đuôi ngắn",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0309",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Chim B có thân thon hơn và đuôi kéo dài",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0310",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Khi chia khung bao thành các ô tương ứng, sự phân bố diện tích cơ thể có thể khác nhau rõ rệt",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0311",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Những ô thuộc vùng thân của chim A có thể có tỉ lệ diện tích cao hơn, trong khi chim B có thể tạo ra các ô chứa vùng hình thể kéo dài về phía sau",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0312",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Do đó, hai bộ đặc trưng có thể khác nhau dù khung bao tổng thể tương đối giống nhau.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0313",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ngược lại, hai hình chim có cách phân bố diện tích theo các ô gần nhau có thể được xem là tương đồng về sự chiếm chỗ của hình thể",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0314",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bộ đặc trưng Hu Moments",
+    "style": "CTDT-H3"
+  },
+  {
+    "id": "B0315",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "a. Mục đích và lí do lựa chọn",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0316",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Hu Moments được sử dụng để mô tả các tính chất hình học tổng thể của vùng cơ thể chim",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0317",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Khác với Silhouette Grid biểu diễn hình thể theo các ô, Hu Moments tổng hợp các quan hệ phân bố diện tích của hình thông qua những mômen hình học",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0318",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Những mômen này được xây dựng để có tính bất biến đối với phép tịnh tiến, thay đổi tỉ lệ và phép quay trong điều kiện lý tưởng.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0319",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Vì vậy, chúng có thể hỗ trợ so sánh hình dạng tổng thể mà ít phụ thuộc hơn vào một số biến đổi hình học",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0320",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "b. Cấu trúc bộ đặc trưng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0321",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bộ gồm bảy giá trị Hu φ₁…φ₇. Chương trình biến đổi các mômen sang dạng signed-log trước khi xử lý chuẩn hóa dùng cho so sánh.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0322",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ033: D_{Hu}=7,  Φ=[ϕ_{1},ϕ_{2},…,ϕ_{7}]⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0323",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ký hiệu Φ là vector mômen Hu thô; L là vector đầu ra của bộ trích xuất sau phép signed-log; Z là vector Hu đã chuẩn hóa từng chiều dùng trong so sánh. Cả ba biểu diễn đều có bảy thành phần, nhưng không cùng thang giá trị.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0324",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ034: L=[l_{1},l_{2},…,l_{7}],  Z=[z_{1},z_{2},…,z_{7}]⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0325",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "c. Công thức toán học",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0326",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Mômen thô, trọng tâm, mômen trung tâm và mômen trung tâm chuẩn hóa lần lượt được xác định:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0327",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ035: m_{pq}=∑_{x,y}^{​}(x^{p})y^{q}M(x,y)⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0328",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ036: bar(x)=(m_{10})/(m_{00}),  bar(y)=(m_{01})/(m_{00})⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0329",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ037: μ_{pq}=∑_{x,y}^{​}((x-bar(x))^{p})(y-bar(y))^{q}M(x,y)⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0330",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ038: η_{pq}=(μ_{pq})/(μ_{00}^{1+(p+q)/2})⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0331",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Đặt A, B, C, D là các tổ hợp bậc ba:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0332",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ039: A=η_{30}+η_{12},  B=η_{21}+η_{03}⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0333",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ040: C=η_{30}-3η_{12},  D=3η_{21}-η_{03}⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0334",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bảy mômen Hu gốc được định nghĩa:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0335",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ041: ϕ_{1}=η_{20}+η_{02}⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0336",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ042: ϕ_{2}=(η_{20}-η_{02})^{2}+4η_{11}^{2}⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0337",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ043: ϕ_{3}=C^{2}+D^{2}⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0338",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ044: ϕ_{4}=A^{2}+B^{2}⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0339",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ045: ϕ_{5}=CA(A^{2}-3B^{2})+DB(3A^{2}-B^{2})⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0340",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ046: ϕ_{6}=(η_{20}-η_{02})(A^{2}-B^{2})+4η_{11}AB⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0341",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ047: ϕ_{7}=DA(A^{2}-3B^{2})-CB(3A^{2}-B^{2})⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0342",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Cần chú ý công thức φ₆ có tích của ba thừa số η₁₁·A·B, không phải η với chỉ số “11AB”. Để giảm dải động của các mômen có độ lớn rất khác nhau, chương trình biến đổi signed-log:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0343",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ048: l_{i}={[-sign(ϕ_{i})log_{10}|ϕ_{i}|,,|ϕ_{i}|>10^{-30}; 0,,|ϕ_{i}|≤10^{-30}]⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0344",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Kết quả extractor là L gồm bảy giá trị ℓᵢ; trước phép so sánh, L được chuyển thành Z bằng StandardScaler fit trên tập hiệu chuẩn/huấn luyện. Các tham số fit cần áp dụng thống nhất cho gallery và query. Ý nghĩa hình học cần hiểu từ các mômen φᵢ gốc, không diễn giải trực tiếp ℓᵢ hay zᵢ như tỷ lệ diện tích.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0345",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bảng giải thích đại lượng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0346",
+    "type": "table",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "rows": [
+      [
+        "Đại lượng",
+        "Bản chất toán học",
+        "Ý nghĩa"
+      ],
+      [
+        "m(p,q)",
+        "Mômen thô bậc (p,q)",
+        "Tổng có trọng số theo tọa độ pixel"
+      ],
+      [
+        "x̄, ȳ",
+        "Tọa độ trọng tâm",
+        "Vị trí trung tâm khối lượng hình học của mask"
+      ],
+      [
+        "μ(p,q)",
+        "Mômen trung tâm",
+        "Mô tả phân bố diện tích tương đối so với trọng tâm"
+      ],
+      [
+        "η(p,q)",
+        "Mômen trung tâm chuẩn hóa",
+        "Mômen đã loại bỏ ảnh hưởng tỉ lệ theo công thức chuẩn hóa"
+      ],
+      [
+        "φ₁, …, φ₇",
+        "Bảy bất biến Hu",
+        "Các tổ hợp mômen mô tả quan hệ hình học tổng thể"
+      ],
+      [
+        "ℓᵢ",
+        "Giá trị signed-log",
+        "Mômen Hu sau biến đổi logarithm có xét dấu"
+      ],
+      [
+        "zᵢ",
+        "Giá trị StandardScaler",
+        "Giá trị đã chuẩn hóa theo thống kê của tập fit"
+      ]
+    ]
+  },
+  {
+    "id": "B0348",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "d. Giá trị thông tin của từng đặc trưng thành phần",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0349",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "φ₁ có quan hệ với độ phân tán diện tích quanh trọng tâm; φ₂ liên quan sự phân bố không đẳng hướng; φ₃, φ₄ kết hợp mômen bậc ba; φ₅, φ₆ thể hiện các quan hệ hình học phi tuyến phức tạp; φ₇ thay đổi dấu dưới phép phản chiếu gương đối với mômen gốc. Một giá trị Hu lớn hơn không nhất thiết là thân dài hơn hay đuôi rộng hơn.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0350",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "e. Khả năng tìm sự tương đồng và khác biệt",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0351",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Giả sử hai con chim có hình dáng tổng thể tương đối giống nhau nhưng được đặt lệch vị trí hoặc có khác biệt nhỏ về kích thước hiển thị",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0352",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Các mômen Hu được xây dựng để có tính bất biến đối với phép tịnh tiến, thay đổi tỉ lệ và phép quay trong điều kiện lý tưởng. Vì vậy, chúng có thể giúp so sánh hình thể mà ít phụ thuộc hơn vào một số phép biến đổi hình học",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0353",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ngược lại, hai con chim có vùng thân, đường bao và cách phân bố diện tích khác nhau có thể tạo ra các bộ giá trị Hu khác nhau",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0354",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Tuy nhiên, kết quả còn phụ thuộc vào chất lượng vùng hình chim được xác định. Những sai lệch trong đường biên hoặc vùng mask có thể ảnh hưởng đến các giá trị mômen",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0355",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bộ đặc trưng Histogram of Oriented Gradients ( HOG )",
+    "style": "CTDT-H3"
+  },
+  {
+    "id": "B0356",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "a. Đặc điểm thị giác được mô tả",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0357",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "HOG được sử dụng để mô tả sự phân bố hướng của các biến đổi cường độ sáng trên ảnh",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0358",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Những biến đổi này thường xuất hiện tại đường viền cơ thể và các đường nét bên trong vùng chim",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0359",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ví dụ, ranh giới giữa đầu và nền, đường viền lưng, bụng, đuôi hoặc những đường nét trên cánh có thể tạo ra các gradient theo nhiều hướng khác nhau",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0360",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Do HOG giữ lại thông tin hướng gradient theo từng khu vực, bộ đặc trưng này có khả năng biểu diễn những khác biệt về cấu trúc đường nét của ảnh",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0361",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "b. Cấu trúc đặc trưng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0362",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ảnh dùng tính HOG được đưa về 160 × 160 pixel. Cell 16 × 16 pixel tạo 10 × 10 cell; block 2 × 2 cell trượt 1 cell tạo 9 × 9 block; mỗi cell có 9 bin hướng trong miền [0°,180°). Bộ đặc trưng dùng chuẩn hóa L2-Hys.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0363",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ049: D_{HOG}=9×9×2×2×9=2916⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0364",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ050: i=([(9b_{r}+b_{c})×2+c_{r}]×2+c_{c})×9+k⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0365",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Trong đó bᵣ, b꜀ ∈ {0,…,8}, cᵣ, c꜀ ∈ {0,1}, k ∈ {0,…,8}. Như vậy từng feature được ánh xạ tới một block, một cell trong block và một bin hướng; số chiều không tự nó là một mức quan trọng hay trọng số.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0366",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "c. Công thức toán học",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0367",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Trước khi tính gradient, chương trình chuyển ảnh sang mức xám, chia cho 255, đặt nền ngoài mask về 0, resize thành 160 × 160 pixel và lấy căn bậc hai cường độ. Gọi J là ảnh cường độ sau đúng thứ tự biến đổi đó:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0368",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ051: J=sqrt(Resize_{160×160}(M⋅(I_{gray})/(255)))⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0369",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Trong đó M là mask chim, I_gray là ảnh mức xám; nền ngoài mask được đặt bằng 0 trước resize, phép căn bậc hai được áp dụng sau resize và trước khi tính gradient. Các gradient theo hai phương và độ lớn tương ứng:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0370",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ052: G_{x}(x,y)=J(x+1,y)-J(x-1,y)⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0371",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ053: G_{y}(x,y)=J(x,y+1)-J(x,y-1)⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0372",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ054: m(x,y)=sqrt(G_{x}(x,y)^{2}+G_{y}(x,y)^{2})⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0373",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ055: θ(p)=[(180)/(π)atan2(G_{y}(p),G_{x}(p))] mod 180⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0374",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Hướng θ(p) được biểu diễn theo đơn vị độ trên miền [0°, 180°). Theo implementation scikit-image đã đối chiếu, mỗi pixel đóng góp toàn bộ độ lớn gradient vào một bin hướng chứa góc của pixel; không nội suy đóng góp giữa các bin. Histogram cell được chia cho diện tích cell 16 × 16 = 256 pixel:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0375",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ056: H_{c,k}=(1)/(256)∑_{p∈c}^{​}(m)(p) 1[20k≤θ(p)<20(k+1)]⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0376",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ở đây k nhận các giá trị từ 0 đến 8; 𝟙[·] là hàm chỉ thị. Công thức thể hiện phép chia bin cứng theo hướng và chuẩn hóa diện tích cell trước bước L2-Hys theo block.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0377",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Các histogram của bốn cell trong một block được ghép thành vector v; L2-Hys thực hiện chuẩn hóa L2, giới hạn giá trị và chuẩn hóa lại:",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0378",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ057: u=(v)/(sqrt(∥v∥_{2}^{2}+ε^{2}))⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0379",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ058: t_{j}=min(u_{j},0.2)⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0380",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "⟦EQ059: b=(t)/(sqrt(∥t∥_{2}^{2}+ε^{2}))⟧",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0381",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ngưỡng 0,2 được áp dụng trước bước chuẩn hóa cuối nên giá trị HOG cuối cùng không nhất thiết ≤ 0,2.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0382",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Bảng giải thích đại lượng",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0383",
+    "type": "table",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "rows": [
+      [
+        "Đại lượng",
+        "Bản chất toán học",
+        "Ý nghĩa"
+      ],
+      [
+        "J(x,y)",
+        "Cường độ ảnh sau tiền xử lý",
+        "Giá trị dùng để tính gradient"
+      ],
+      [
+        "Gₓ, Gᵧ",
+        "Đạo hàm rời rạc theo hai trục",
+        "Mức thay đổi cường độ theo ngang và dọc"
+      ],
+      [
+        "m(p)",
+        "Độ lớn gradient",
+        "Cường độ biến đổi sáng tối tại pixel"
+      ],
+      [
+        "θ(p)",
+        "Hướng gradient",
+        "Góc của vector gradient, quy về miền 0°–180°"
+      ],
+      [
+        "c",
+        "Cell",
+        "Khu vực 16 × 16 pixel"
+      ],
+      [
+        "k",
+        "Chỉ số bin hướng",
+        "Một trong chín khoảng hướng, mỗi khoảng 20°"
+      ],
+      [
+        "H(c,k)",
+        "Histogram gradient tại cell",
+        "Tổng độ lớn gradient thuộc bin k, chia diện tích cell"
+      ],
+      [
+        "v",
+        "Vector block trước chuẩn hóa",
+        "Ghép histogram của bốn cell"
+      ],
+      [
+        "b",
+        "Vector block sau L2-Hys",
+        "Các giá trị HOG được sử dụng trong descriptor cuối"
+      ]
+    ]
+  },
+  {
+    "id": "B0385",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "d. Giá trị thông tin của từng đặc trưng thành phần",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0386",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Mỗi thành phần thể hiện mức đóng góp gradient thuộc một nhóm hướng tại vị trí block/cell xác định. Hướng gradient thường là pháp tuyến của đường biên cục bộ, không phải hướng kéo dài của đường biên. Feature fᵢ = 0,30 không biểu diễn góc 30° hay 30% diện tích. Các block chồng lấn có thể cùng chứa một cell nhưng chuẩn hóa khác nhau.",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0387",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "e. Khả năng tìm sự tương đồng và khác biệt",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0388",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Giả sử hai con chim có màu lông tương đối giống nhau nhưng hình dạng phần lưng, bụng hoặc đuôi khác nhau",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0389",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Sự khác biệt về hình thể có thể tạo ra những đường viền với hướng và vị trí khác nhau",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0390",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Khi đó, các giá trị hướng gradient tại những khu vực tương ứng có thể khác nhau",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0391",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Ngược lại, hai ảnh có các đường nét xuất hiện tại những vị trí và hướng tương tự nhau có thể tạo ra những phân bố hướng gradient gần nhau",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0392",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Tuy nhiên, cần lưu ý rằng các hướng gradient còn xuất hiện tại những ranh giới sáng tối bên trong cơ thể, chẳng hạn hoa văn trên cánh hoặc các mảng lông khác màu",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0393",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Vì vậy, bộ đặc trưng này không chỉ mô tả đường viền ngoài của con chim mà còn chứa một phần thông tin về kết cấu và các đường nét bên trong",
+    "style": "CTDT-Text"
+  },
+  {
+    "id": "B0394",
+    "type": "paragraph",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "text": "Tổng hợp các bộ đặc trưng",
+    "style": "CTDT-H2"
+  },
+  {
+    "id": "B0395",
+    "type": "table",
+    "section": "2.3.3 Bộ đặc trưng Histogram of Oriented Gradients ( HOG ) 26",
+    "rows": [
+      [
+        "Bộ đặc trưng",
+        "Số chiều"
+      ],
+      [
+        "Global HSV",
+        "288"
+      ],
+      [
+        "Spatial HSV",
+        "216"
+      ],
+      [
+        "GLCM",
+        "10"
+      ],
+      [
+        "Gabor",
+        "36"
+      ],
+      [
+        "BBox Silhouette",
+        "64"
+      ],
+      [
+        "Hu Moments",
+        "7"
+      ],
+      [
+        "HOG",
+        "2916"
+      ],
+      [
+        "7 bộ đặc trưng",
+        "3537"
+      ]
+    ]
+  }
+]

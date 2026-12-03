@@ -1,0 +1,16 @@
+{
+  "root": "D:\\PROJECT\\DATA_SET",
+  "files": 1407,
+  "top_level_folders": 32,
+  "missing_from_db": [
+    "D:\\PROJECT\\DATA_SET\\AFRICAN OYSTER CATCHER\\train_01038.jpg",
+    "D:\\PROJECT\\DATA_SET\\ANDEAN LAPWING\\train_04351.jpg",
+    "D:\\PROJECT\\DATA_SET\\SNOWY PLOVER\\train_72794.jpg",
+    "D:\\PROJECT\\DATA_SET\\VIOLET BACKED STARLING\\train_79651.jpg",
+    "D:\\PROJECT\\DATA_SET\\WATTLED LAPWING\\train_81009.jpg"
+  ],
+  "processed_shapes": {
+    "(224, 224, 4)": 1402
+  },
+  "metadata_groups_are_not_verified_taxonomy": true
+}

@@ -1,0 +1,461 @@
+{
+  "query": "Q1",
+  "candidate_id": 478,
+  "descriptors": {
+    "global_hsv": {
+      "dimensions": 288,
+      "sum_squares": 0.00881645331202252,
+      "distance": 0.10990416637480019,
+      "selected": [
+        {
+          "descriptor": "global_hsv",
+          "index": 22,
+          "meaning": "h,s,v=(np.int64(1), np.int64(1), np.int64(2))",
+          "query": 0.02897232584655285,
+          "candidate": 0.003253266215324402,
+          "delta": 0.025719059631228447,
+          "square": 0.0006614700283146847,
+          "chi_term": 0.010263116733308646
+        },
+        {
+          "descriptor": "global_hsv",
+          "index": 266,
+          "meaning": "h,s,v=(np.int64(16), np.int64(2), np.int64(2))",
+          "query": 0.0037666463758796453,
+          "candidate": 0.025356639176607132,
+          "delta": -0.021589992800727487,
+          "square": 0.0004661277891354647,
+          "chi_term": 0.008002664855496189
+        },
+        {
+          "descriptor": "global_hsv",
+          "index": 9,
+          "meaning": "h,s,v=(np.int64(0), np.int64(2), np.int64(1))",
+          "query": 0.0322267971932888,
+          "candidate": 0.07233447581529617,
+          "delta": -0.04010767862200737,
+          "square": 0.001608625884446227,
+          "chi_term": 0.007692264241923003
+        },
+        {
+          "descriptor": "global_hsv",
+          "index": 6,
+          "meaning": "h,s,v=(np.int64(0), np.int64(1), np.int64(2))",
+          "query": 0.05286801606416702,
+          "candidate": 0.020034372806549072,
+          "delta": 0.03283364325761795,
+          "square": 0.0010780481295685207,
+          "chi_term": 0.007393777795138909
+        }
+      ],
+      "region_distances": null
+    },
+    "spatial_hsv": {
+      "dimensions": 216,
+      "sum_squares": 0.14525888679416885,
+      "distance": 0.2151816197418519,
+      "selected": [
+        {
+          "descriptor": "spatial_hsv",
+          "index": 63,
+          "meaning": "region,h,s,v=(np.int64(0), np.int64(10), np.int64(1), np.int64(1))",
+          "query": 0.002111452864482999,
+          "candidate": 0.03452378511428833,
+          "delta": -0.03241233224980533,
+          "square": 0.0010505592818717707,
+          "chi_term": 0.014338098194051702
+        },
+        {
+          "descriptor": "spatial_hsv",
+          "index": 69,
+          "meaning": "region,h,s,v=(np.int64(0), np.int64(11), np.int64(1), np.int64(1))",
+          "query": 0.04870888218283653,
+          "candidate": 0.08862166106700897,
+          "delta": -0.03991277888417244,
+          "square": 0.0015930299182568414,
+          "chi_term": 0.0057999840363212015
+        },
+        {
+          "descriptor": "spatial_hsv",
+          "index": 75,
+          "meaning": "region,h,s,v=(np.int64(1), np.int64(0), np.int64(1), np.int64(1))",
+          "query": 0.24456822872161865,
+          "candidate": 0.07826662808656693,
+          "delta": 0.16630160063505173,
+          "square": 0.027656222373780237,
+          "chi_term": 0.042833389551930695
+        },
+        {
+          "descriptor": "spatial_hsv",
+          "index": 81,
+          "meaning": "region,h,s,v=(np.int64(1), np.int64(1), np.int64(1), np.int64(1))",
+          "query": 0.12387058138847351,
+          "candidate": 0.023535294458270073,
+          "delta": 0.10033528693020344,
+          "square": 0.010067169803366253,
+          "chi_term": 0.034147790034514736
+        },
+        {
+          "descriptor": "spatial_hsv",
+          "index": 148,
+          "meaning": "region,h,s,v=(np.int64(2), np.int64(0), np.int64(2), np.int64(0))",
+          "query": 0.12449459731578827,
+          "candidate": 0.003335769521072507,
+          "delta": 0.12115882779471576,
+          "square": 0.014679461552589588,
+          "chi_term": 0.05741774002667226
+        },
+        {
+          "descriptor": "spatial_hsv",
+          "index": 213,
+          "meaning": "region,h,s,v=(np.int64(2), np.int64(11), np.int64(1), np.int64(1))",
+          "query": 0.06824198365211487,
+          "candidate": 0.22035180032253265,
+          "delta": -0.15210981667041779,
+          "square": 0.02313739632750811,
+          "chi_term": 0.040086442612920936
+        }
+      ],
+      "region_distances": [
+        0.04105889698190328,
+        0.22215437641435148,
+        0.382331585829301
+      ]
+    },
+    "glcm": {
+      "dimensions": 10,
+      "sum_squares": 3.8837897486831023,
+      "distance": 1.970733302271797,
+      "selected": [
+        {
+          "descriptor": "glcm",
+          "index": 0,
+          "meaning": "Contrast Mean",
+          "query": -0.7459965944290161,
+          "candidate": -0.9351116418838501,
+          "delta": 0.18911504745483398,
+          "square": 0.03576450117384411,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "glcm",
+          "index": 1,
+          "meaning": "Contrast Std",
+          "query": -0.5831728577613831,
+          "candidate": -1.0378108024597168,
+          "delta": 0.45463794469833374,
+          "square": 0.20669566075952517,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "glcm",
+          "index": 2,
+          "meaning": "Energy Mean",
+          "query": 0.04120564088225365,
+          "candidate": 0.4704481065273285,
+          "delta": -0.42924246564507484,
+          "square": 0.18424909431306324,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "glcm",
+          "index": 3,
+          "meaning": "Energy Std",
+          "query": 1.209958553314209,
+          "candidate": 2.576328992843628,
+          "delta": -1.366370439529419,
+          "square": 1.8669681780198175,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "glcm",
+          "index": 4,
+          "meaning": "Homogeneity Mean",
+          "query": 0.2026573270559311,
+          "candidate": 0.3878040909767151,
+          "delta": -0.185146763920784,
+          "square": 0.03427932419033852,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "glcm",
+          "index": 5,
+          "meaning": "Homogeneity Std",
+          "query": 1.029948115348816,
+          "candidate": 1.91248619556427,
+          "delta": -0.8825380802154541,
+          "square": 0.7788734630303793,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "glcm",
+          "index": 6,
+          "meaning": "Correlation Mean",
+          "query": -0.2975579798221588,
+          "candidate": -0.5557478070259094,
+          "delta": 0.2581898272037506,
+          "square": 0.0666619868715026,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "glcm",
+          "index": 7,
+          "meaning": "Correlation Std",
+          "query": 0.7817777991294861,
+          "candidate": 0.31431692838668823,
+          "delta": 0.46746087074279785,
+          "square": 0.21851966567561476,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "glcm",
+          "index": 8,
+          "meaning": "Entropy Mean",
+          "query": -0.8308019638061523,
+          "candidate": -1.5046329498291016,
+          "delta": 0.6738309860229492,
+          "square": 0.45404819772466,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "glcm",
+          "index": 9,
+          "meaning": "Entropy Std",
+          "query": 0.8465449810028076,
+          "candidate": 1.0407862663269043,
+          "delta": -0.19424128532409668,
+          "square": 0.037729676924357136,
+          "chi_term": ""
+        }
+      ],
+      "region_distances": null
+    },
+    "gabor": {
+      "dimensions": 36,
+      "sum_squares": 5.005948466427946,
+      "distance": 2.237397699656444,
+      "selected": [
+        {
+          "descriptor": "gabor",
+          "index": 30,
+          "meaning": "lambda=16;theta=90;Mean",
+          "query": -1.08589768409729,
+          "candidate": -0.08176849782466888,
+          "delta": -1.0041291862726212,
+          "square": 1.0082754227245163,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "gabor",
+          "index": 31,
+          "meaning": "lambda=16;theta=90;Std",
+          "query": -1.1831244230270386,
+          "candidate": -0.26981624960899353,
+          "delta": -0.913308173418045,
+          "square": 0.8341318196322058,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "gabor",
+          "index": 9,
+          "meaning": "lambda=4;theta=120;Std",
+          "query": -0.6908961534500122,
+          "candidate": -1.3539319038391113,
+          "delta": 0.6630357503890991,
+          "square": 0.43961640629403576,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "gabor",
+          "index": 8,
+          "meaning": "lambda=4;theta=120;Mean",
+          "query": -0.6052318811416626,
+          "candidate": -1.2568575143814087,
+          "delta": 0.6516256332397461,
+          "square": 0.4246159658951001,
+          "chi_term": ""
+        }
+      ],
+      "region_distances": null
+    },
+    "silhouette": {
+      "dimensions": 64,
+      "sum_squares": 2.106048583984375,
+      "distance": 1.451223133768331,
+      "selected": [
+        {
+          "descriptor": "silhouette",
+          "index": 45,
+          "meaning": "row=5;col=5",
+          "query": 0.6015625,
+          "candidate": 0.0,
+          "delta": 0.6015625,
+          "square": 0.36187744140625,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "silhouette",
+          "index": 44,
+          "meaning": "row=5;col=4",
+          "query": 0.61328125,
+          "candidate": 0.0234375,
+          "delta": 0.58984375,
+          "square": 0.3479156494140625,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "silhouette",
+          "index": 9,
+          "meaning": "row=1;col=1",
+          "query": 0.7421875,
+          "candidate": 0.16015625,
+          "delta": 0.58203125,
+          "square": 0.3387603759765625,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "silhouette",
+          "index": 37,
+          "meaning": "row=4;col=5",
+          "query": 0.90234375,
+          "candidate": 0.39453125,
+          "delta": 0.5078125,
+          "square": 0.25787353515625,
+          "chi_term": ""
+        }
+      ],
+      "region_distances": null
+    },
+    "hu": {
+      "dimensions": 7,
+      "sum_squares": 1.503625610536231,
+      "distance": 1.2262241273667025,
+      "selected": [
+        {
+          "descriptor": "hu",
+          "index": 0,
+          "meaning": "z_Hu1",
+          "query": -1.1358869075775146,
+          "candidate": -1.0923082828521729,
+          "delta": -0.0435786247253418,
+          "square": 0.0018990965329521714,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "hu",
+          "index": 1,
+          "meaning": "z_Hu2",
+          "query": -1.1729910373687744,
+          "candidate": -0.8863350749015808,
+          "delta": -0.2866559624671936,
+          "square": 0.08217164081799311,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "hu",
+          "index": 2,
+          "meaning": "z_Hu3",
+          "query": -0.5357277393341064,
+          "candidate": -1.5463402271270752,
+          "delta": 1.0106124877929688,
+          "square": 1.0213376004830934,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "hu",
+          "index": 3,
+          "meaning": "z_Hu4",
+          "query": -1.2210112810134888,
+          "candidate": -1.8110514879226685,
+          "delta": 0.5900402069091797,
+          "square": 0.3481474457694276,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "hu",
+          "index": 4,
+          "meaning": "z_Hu5",
+          "query": 0.40869417786598206,
+          "candidate": 0.2611399292945862,
+          "delta": 0.14755424857139587,
+          "square": 0.02177225627146928,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "hu",
+          "index": 5,
+          "meaning": "z_Hu6",
+          "query": 0.44034621119499207,
+          "candidate": 0.37638258934020996,
+          "delta": 0.0639636218547821,
+          "square": 0.004091344920781559,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "hu",
+          "index": 6,
+          "meaning": "z_Hu7",
+          "query": 0.8039401769638062,
+          "candidate": 0.6483566761016846,
+          "delta": 0.15558350086212158,
+          "square": 0.024206225740513787,
+          "chi_term": ""
+        }
+      ],
+      "region_distances": null
+    },
+    "hog": {
+      "dimensions": 2916,
+      "sum_squares": 38.33762353885864,
+      "distance": 6.191738329327124,
+      "selected": [
+        {
+          "descriptor": "hog",
+          "index": 1602,
+          "meaning": "block_r,block_c,cell_r,cell_c,k=(np.int64(4), np.int64(8), np.int64(1), np.int64(0), np.int64(0))",
+          "query": 1.0,
+          "candidate": 0.008956938050687313,
+          "delta": 0.9910430619493127,
+          "square": 0.9821663506378693,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "hog",
+          "index": 27,
+          "meaning": "block_r,block_c,cell_r,cell_c,k=(np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(0))",
+          "query": 0.7071067690849304,
+          "candidate": 0.0,
+          "delta": 0.7071067690849304,
+          "square": 0.4999999828857291,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "hog",
+          "index": 28,
+          "meaning": "block_r,block_c,cell_r,cell_c,k=(np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1))",
+          "query": 0.7071067690849304,
+          "candidate": 0.0,
+          "delta": 0.7071067690849304,
+          "square": 0.4999999828857291,
+          "chi_term": ""
+        },
+        {
+          "descriptor": "hog",
+          "index": 2859,
+          "meaning": "block_r,block_c,cell_r,cell_c,k=(np.int64(8), np.int64(7), np.int64(0), np.int64(1), np.int64(6))",
+          "query": 0.6882757544517517,
+          "candidate": 0.0,
+          "delta": 0.6882757544517517,
+          "square": 0.473723514166128,
+          "chi_term": ""
+        }
+      ],
+      "region_distances": null
+    }
+  },
+  "advantage_over_rank2_pp": {
+    "color": 2.552877768052192,
+    "texture": -0.37280029685207927,
+    "shape": 0.9880217835619959
+  }
+}

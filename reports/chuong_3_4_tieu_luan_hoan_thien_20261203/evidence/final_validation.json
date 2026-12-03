@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "project": "BIRD_CBIR_CLEAN",
+  "pages": 66,
+  "native_equations": 23,
+  "code_excerpts": 49,
+  "code_lines": 288,
+  "source_excerpts_exact": true,
+  "all_excerpts_syntactically_checked_in_function_context": true,
+  "native_docx_code_exact": true,
+  "all_code_text_present_in_pdf": true,
+  "data_tables": 27,
+  "figures": 18,
+  "seven_feature_sections_a_to_e": true,
+  "chapter3_4_has_no_repeated_display_equations": true,
+  "original_erd_schema_tables_unchanged": true,
+  "chapter4_examples_values_tables_analysis_unchanged": true,
+  "chapter4_only_evidence_text_edit": "HOG cross-reference corrected",
+  "word_read_only_render": true,
+  "all_equation_labels_present": true,
+  "no_detected_overflow": true,
+  "no_missing_unicode_glyphs": true,
+  "native_font": "Times New Roman 13pt",
+  "equation_font": "Cambria Math 13pt",
+  "body_justified": true,
+  "protected_files_unchanged": true,
+  "protected_files": 81,
+  "database_unchanged": true,
+  "database_counts": {
+    "images": 1402,
+    "image_features": 1402
+  },
+  "db_read_only": true,
+  "no_new_retrieval_experiments": true,
+  "no_parameter_fit_or_database_write": true,
+  "chapters_1_2_and_previous_reports_unchanged": true,
+  "visual_review": {
+    "overview": "All 66 pages in contact sheets",
+    "detail_pages": [
+      7,
+      12,
+      16,
+      24,
+      26,
+      30,
+      39,
+      44,
+      49,
+      54,
+      57
+    ],
+    "focus": "Code wrapping, moments field mapping, hog arguments, function tables and full numeric equations"
+  },
+  "deliverable_sha256": {
+    "BAO_CAO_CHUONG_3_4_TIEU_LUAN_HOAN_THIEN.docx": "b5035f7fb548877380e957052bad70d615da8a391aa25d5ee5345988c956ae8d",
+    "BAO_CAO_CHUONG_3_4_TIEU_LUAN_HOAN_THIEN.pdf": "a7f3b3305bb76c2ab823a204f04c979b83dc7e8abf41ff26240310e7f3557322",
+    "BAO_CAO_CHUONG_3_4_TIEU_LUAN_HOAN_THIEN.md": "a0aebbe0d29fab8c1e0de484e8b0096c84c9dc01c6ab1d4237d65d12787df1c3",
+    "DANH_SACH_CHINH_SUA_VA_DIEM_CHUA_XAC_MINH.md": "4c9986676e2dd21be83c25febf490cdf24ff5e67a8dbf822f85a0683571ad90b"
+  }
+}

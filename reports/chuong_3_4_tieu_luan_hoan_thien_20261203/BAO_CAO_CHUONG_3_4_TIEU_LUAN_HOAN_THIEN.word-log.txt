@@ -1,0 +1,12 @@
+﻿2026-12-03T19:23:27.7211313+07:00 Creating a separate Word COM instance
+2026-12-03T19:23:28.7654996+07:00 Opening revised report read-only in owned PID 28624
+2026-12-03T19:23:30.5749708+07:00 Exporting PDF
+2026-12-03T19:23:45.4589495+07:00 PDF complete
+2026-12-03T19:28:28.9829472+07:00 Creating a separate Word COM instance
+2026-12-03T19:28:31.1697465+07:00 Opening revised report read-only in owned PID 24772
+2026-12-03T19:28:32.8343642+07:00 Exporting PDF
+2026-12-03T19:28:44.7275474+07:00 PDF complete
+2026-12-03T19:30:13.1652528+07:00 Creating a separate Word COM instance
+2026-12-03T19:30:13.9477604+07:00 Opening revised report read-only in owned PID 23772
+2026-12-03T19:30:15.4593471+07:00 Exporting PDF
+2026-12-03T19:30:27.2922981+07:00 PDF complete

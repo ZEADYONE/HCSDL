@@ -1,0 +1,21 @@
+[
+  {
+    "test": "empty",
+    "passed": true,
+    "message": "The uploaded image is empty"
+  },
+  {
+    "test": "corrupt",
+    "passed": true,
+    "message": "The uploaded file is not a supported image"
+  },
+  {
+    "test": "gallery_smaller_than_k",
+    "passed": true,
+    "returned": 2
+  },
+  {
+    "test": "repeat_top5_5_runs_same_input_order",
+    "passed": true
+  }
+]

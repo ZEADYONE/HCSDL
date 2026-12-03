@@ -1,0 +1,14 @@
+{
+  "original_word": {
+    "paragraphs": 579,
+    "equations": 59,
+    "tables": 14,
+    "section_properties": "<ns0:sectPr xmlns:ns0=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:ns1=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" ns0:rsidR=\"004657F9\" ns0:rsidRPr=\"004B05DB\" ns0:rsidSect=\"00C202B1\"><ns0:footerReference ns0:type=\"default\" ns1:id=\"rId9\" /><ns0:pgSz ns0:w=\"11906\" ns0:h=\"16838\" ns0:code=\"9\" /><ns0:pgMar ns0:top=\"1134\" ns0:right=\"1021\" ns0:bottom=\"1134\" ns0:left=\"1418\" ns0:header=\"709\" ns0:footer=\"454\" ns0:gutter=\"0\" /><ns0:pgBorders ns0:display=\"firstPage\"><ns0:top ns0:val=\"thinThickSmallGap\" ns0:sz=\"24\" ns0:space=\"1\" ns0:color=\"auto\" /><ns0:left ns0:val=\"thinThickSmallGap\" ns0:sz=\"24\" ns0:space=\"4\" ns0:color=\"auto\" /><ns0:bottom ns0:val=\"thickThinSmallGap\" ns0:sz=\"24\" ns0:space=\"1\" ns0:color=\"auto\" /><ns0:right ns0:val=\"thickThinSmallGap\" ns0:sz=\"24\" ns0:space=\"1\" ns0:color=\"auto\" /></ns0:pgBorders><ns0:cols ns0:space=\"708\" /><ns0:docGrid ns0:linePitch=\"360\" /></ns0:sectPr>"
+  },
+  "previous_report_word": {
+    "paragraphs": 1422,
+    "equations": 26,
+    "tables": 21,
+    "section_properties": "<ns0:sectPr xmlns:ns0=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:ns1=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" ns0:rsidR=\"00FC693F\" ns0:rsidRPr=\"0006063C\" ns0:rsidSect=\"00034616\"><ns0:footerReference ns0:type=\"default\" ns1:id=\"rId9\" /><ns0:pgSz ns0:w=\"11906\" ns0:h=\"16838\" /><ns0:pgMar ns0:top=\"1134\" ns0:right=\"1020\" ns0:bottom=\"1134\" ns0:left=\"1247\" ns0:header=\"720\" ns0:footer=\"720\" ns0:gutter=\"0\" /><ns0:cols ns0:space=\"720\" /><ns0:docGrid ns0:linePitch=\"360\" /></ns0:sectPr>"
+  }
+}

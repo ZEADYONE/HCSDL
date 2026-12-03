@@ -1,0 +1,205 @@
+# CHƯƠNG 4. TRIỂN KHAI HỆ THỐNG TÌM KIẾM ẢNH CHIM TƯƠNG ĐỒNG
+
+## 4.1. Phát biểu bài toán và nguyên tắc truy xuất
+
+Đầu vào là ảnh về một con chim, có thể cùng hoặc khác nhóm metadata đang lưu. Đầu ra mặc định là 5 ảnh gallery xếp giảm dần theo điểm tương đồng nội dung của hệ thống. Query được đưa về cùng biểu diễn và cùng hệ thống chuẩn hóa với gallery; không yêu cầu biết trước tên loài. Ảnh khác loài có thể đứng cao nếu gần nhau về màu sắc, kết cấu và hình thể. Ngược lại, cùng loài nhưng khác giới tính, tuổi, ánh sáng hoặc tư thế có thể có điểm thấp. Nhãn loài không tham gia lọc hoặc xếp hạng.
+
+Điểm 75% là giá trị của hàm similarity thiết kế, không phải xác suất 75% đúng loài hoặc phần trăm pixel giống nhau. Không có classifier được huấn luyện trong đường truy vấn hiện tại. YOLO vẫn là thành phần học sâu đã huấn luyện trước, nhưng chỉ dùng xác định vùng chim; các vector truy xuất là đặc trưng thủ công.
+
+Một ảnh trong gallery truy vấn chính nó có thể đứng đầu với S gần 1. Production chưa có cơ chế tự loại self-match bằng hash. Vì vậy, minh họa dưới đây dùng ảnh ngoài đường dẫn gallery và kiểm tra trùng byte, không lấy self-match làm bằng chứng độ chính xác.
+
+## 4.2. Kiến trúc, module và luồng thực thi
+
+### 4.2.1. Kiến trúc tổng thể
+
+![Hình 4.1. Kiến trúc hệ thống theo chuỗi gọi hàm thực tế.](figures/architecture.png)
+
+Trình duyệt gửi multipart gồm image, top_k và flip_horizontal. FastAPI kiểm tra request rồi gọi `search_similar_images`; dịch vụ giải mã ảnh, tải artifact qua `BirdCBIRPipeline.from_saved_artifacts`, tiền xử lý, trích xuất và chuẩn hóa query, đọc vector gallery, xếp hạng rồi tạo `SearchResponse`. Giao diện hiển thị kết quả mà không tính lại thứ hạng. Đường CLI search cũng gọi dịch vụ này nên có thể minh họa không cần trình duyệt.
+
+@@MODULES@@
+
+### 4.2.2. Hai quy trình tách biệt
+
+Gallery được chuẩn bị theo Hình 3.1: decode → preprocess → extract → fit/load artifact → transform → ghi DB. Khi tạo gallery ban đầu, p95 được fit sau khi transform vector. Khi append, scaler và p95 được giữ nguyên. Không gọi quy trình index từ một request tìm kiếm.
+
+![Hình 4.2. Luồng truy vấn ảnh mới, các module và dữ liệu vào/ra.](figures/query_flow.png)
+
+Ở luồng online, ORM trả các bản ghi ảnh kèm quan hệ feature. Service chuyển ba list REAL[] thành float32 `FeatureBundle`, kiểm tra chiều và tính hữu hạn rồi gọi `pipeline.rank`. Kết quả chứa `candidate_index` để tra lại metadata của ảnh tương ứng. Các URL `/api/images/{id}` liên kết file ảnh hiển thị; chúng không phải đầu vào tính khoảng cách.
+
+`_save_query_artifacts` lưu ảnh gốc, ảnh đã xử lý và mask trong thư mục UUID, nhưng không INSERT query vào gallery. Trong vòng khảo sát, chỉ đường dẫn xuất preview trong đối tượng Settings ở bộ nhớ được chuyển sang `reports/.../evidence/http_queries`. Thuật toán, trọng số, scaler, p95 và version giữ nguyên; `.env` không bị sửa.
+
+## 4.3. Tính khoảng cách từ các vector
+
+### 4.3.1. Khoảng cách histogram
+
+@@C4-01@@
+
+Trong công thức, a và b là hai histogram tương ứng của query và candidate. Chúng có cùng số chiều, không âm, được chuyển sang float64 trước phép tính; epsilon 10⁻¹⁰ là hằng `EPSILON` trong module similarity, không phải giá trị fit từ dữ liệu. Đầu ra là một số không âm dùng khi gộp nhóm Color. Global dùng 288 bin; Spatial tính riêng ba histogram 72D rồi lấy trung bình khoảng cách. Không coi toàn Spatial 216D là một histogram tổng bằng 1.
+
+[Lý thuyết] Chi-square đo chênh lệch tương đối theo khối lượng bin, phù hợp với histogram không âm sau L1. Epsilon tránh 0/0 ở bin cả hai bằng 0, không phải bước thêm pseudo-count vào histogram. Euclidean hoặc cosine trên histogram là phương án thay thế có thể khảo sát, nhưng không phải phép đo hiện tại và chưa có bằng chứng chúng tốt hơn trong profile này.
+
+### 4.3.2. Khoảng cách Euclidean
+
+@@C4-02@@
+
+a và b lần lượt là vector query và gallery của cùng descriptor. GLCM, Gabor và Hu sử dụng giá trị sau StandardScaler; Silhouette sử dụng occupancy; HOG sử dụng các block L2-Hys đã flatten. Hàm `euclidean_distance` chuyển hai mảng sang float64 rồi gọi `np.linalg.norm`. Không áp dụng chi-square cho các z có thể âm.
+
+[Lý thuyết] Euclidean nhạy thang từng chiều, nên các đại lượng số GLCM/Gabor/Hu được cân bằng theo thống kê gallery trước. Silhouette vốn có dải chung [0,1], HOG đã có chuẩn hóa cục bộ. Code không tính Euclidean trên một vector ghép 3565D duy nhất, cũng không dùng góc cosine của vector tổng. HOG nhiều chiều không tự động là descriptor quan trọng nhất, nhưng độ lớn norm của nó vẫn ảnh hưởng khoảng cách nhóm cùng với trọng số và các descriptor khác.
+
+### 4.3.3. Gộp khoảng cách descriptor thành ba nhóm
+
+@@C4-03@@
+
+@@C4-04@@
+
+Các d ở vế phải lấy từ hai phép đo vừa trình bày. Các hệ số lấy từ Settings, được nạp từ `.env`: Global/Spatial = 0.90/0.10; LBP/GLCM/Gabor = 0/0.20/0.80; Silhouette/Hu/HOG = 0.72/0.10/0.18. LBP bằng 0 nên code không tính khoảng cách LBP. Đầu ra là ba scalar `GroupDistances(color, texture, shape)`, chưa phải điểm phần trăm.
+
+Settings kiểm tra tổng trọng số trong mỗi nhóm và giữa các nhóm bằng 1. Đây là cấu hình đang vận hành, không phải cấu hình tối ưu đã chứng minh. Color = 0.4 không có nghĩa mỗi thành phần Global nhận hệ số cuối cùng đơn giản 0.4×0.9, vì còn p95, clipping và trọng số hiệu dụng phụ thuộc q. Thay trọng số thay hàm khoảng cách và phân bố khoảng cách nhóm; phải kiểm tra tính tương thích của p95, không chỉ sửa con số trong báo cáo.
+
+## 4.4. Chuẩn hóa khoảng cách và hợp nhất điểm
+
+### 4.4.1. p95 không phải StandardScaler
+
+Sau khi fit scaler và transform gallery, `fit_distance_scaling` chọn tối đa 20000 cặp ảnh khác nhau, không lặp và không có thứ tự, với seed 42. Nếu số cặp khả dĩ nhỏ hơn thì dùng số cặp đó. `np.percentile` lấy p5 và p95 của dC, dT, dS; JSON lưu cả hai mốc, nhưng hàm normalize hiện tại **không trừ p5**. Không dùng nhãn relevance hoặc query minh họa này để fit các mốc.
+
+@@C4-05@@
+
+Trong đó d_g là khoảng cách nhóm của một candidate, p95_g lấy từ artifact đang hoạt động, epsilon 10⁻¹⁰ là hằng code. Đầu ra trong [0,1] được dùng để hợp nhất nhóm.
+
+@@P95@@
+
+[Lý thuyết] Chia theo phân vị giảm sự thống trị của nhóm có norm thô lớn và ít nhạy outlier cực đoan hơn chia max. Đổi lại, khoảng cách từ p95 trở lên bị bão hòa ở 1, nên mất phân biệt ở vùng đuôi lớn. Chỉ phần chưa clip mới bảo toàn thứ tự nội nhóm; không được khẳng định bảo toàn mọi thứ hạng. Nếu trừ p5 rồi clip, nhiều cặp gần nhất có thể cùng về 0; implementation hiện tại tránh thao tác đó.
+
+StandardScaler cân từng chiều của descriptor, còn p95 cân khoảng cách cấp nhóm sau khi gộp. Chúng giải quyết hai vấn đề khác nhau. Các phương án robust scaling hoặc metric khác có thể được so sánh sau này; không có benchmark trong lượt này để tuyên bố tốt hơn.
+
+### 4.4.2. Trọng số hiệu dụng theo chất lượng mask query
+
+@@C4-06@@
+
+q lấy từ `processed.quality.quality_score` của query, không phải mask quality từng candidate. Các hệ số 0.4/0.3/0.3 lấy từ `.env`; `effective_weights` nhân hệ số Shape với q đã clip rồi chia lại tổng. q thấp làm Shape giảm và Color/Texture tăng tương đối. Fallback tổng trọng số ≤10⁻¹⁰ thì chia đều 1/3; với cấu hình đang dùng, tổng ít nhất 0.7 nên không gặp nhánh này.
+
+[Lý thuyết] Đường bao sai có thể làm Shape kém tin cậy; giảm ảnh hưởng của nhóm này là một heuristic hợp lý để khảo sát. Tuy nhiên q không đo IoU hoặc tính đúng giải phẫu. Sai mask còn ảnh hưởng Color/Texture, nên không thể khẳng định cơ chế này luôn sửa được lỗi phân đoạn hoặc trọng số hiện tại là tối ưu.
+
+@@C4-07@@
+
+`similarities` nhận ba khoảng cách chuẩn hóa và dict trọng số hiệu dụng, trả điểm tổng S cùng ba điểm S_g trong [0,1]. UI hiển thị 100S và 100S_g. D càng nhỏ thì S càng lớn. Khi tổng W bằng 1, S cũng tương ứng tổng có trọng số của ba điểm nhóm, trừ sai số/clipping số học; không cộng các thanh phần trăm không trọng số để giải thích thứ hạng.
+
+## 4.5. Tìm kiếm Top-5, API và giao diện
+
+`BirdCBIRPipeline.rank` lặp qua tất cả 1402 candidate, tính khoảng cách và điểm, lưu `RankedFeature(candidate_index, similarity, color_similarity, texture_similarity, shape_similarity)`. Python `sort(key=similarity, reverse=True)` sắp giảm rồi lấy `min(top_k,N)`. Với cùng vector đầu vào, đây là **tìm kiếm vét cạn chính xác theo hàm điểm đã định**, không phải tìm láng giềng gần đúng.
+
+Độ phức tạp xấp xỉ O(Nd) cho khoảng cách và O(N log N) cho sort; bộ nhớ O(Nd+N) do tải gallery và scores. Chi phí thực của chi-square và L2 không hoàn toàn như nhau, nên đây là mô tả tăng trưởng, không phải số phép tính CPU chính xác. Không sử dụng tìm kiếm nhị phân/tam phân, k-means, KD-tree, FAISS hoặc classifier trong pipeline production.
+
+[Lý thuyết] Vét cạn dễ giải thích và kiểm chứng khi N = 1402, đồng thời giữ mixed metrics, clipping và W(q). Khi gallery lớn, tải SQL và loop Python là giới hạn. Vector hóa, cache gallery/artifact hoặc ANN tạo ứng viên rồi rerank là hướng nâng cấp **chưa triển khai**. Nếu dùng ANN, phải đo candidate recall theo hàm điểm cuối; dựng một index L2 trên vector concat không tự động tương đương thuật toán hiện tại. Không có số đo ANN/throughput để đưa vào thành tích.
+
+API `/api/search` nhận image, top_k thuộc {5,10,20}, flip_horizontal kiểu bool. `SearchResponse` gồm ba preview URL, mask_quality, results và debug nếu bật. Frontend `/` là form; `/search` render `results.html`, hiển thị ảnh, tên file/metadata, thứ hạng và điểm tổng/nhóm. `/api/images/{id}` đọc PNG theo đường dẫn DB và trả 404 nếu record hoặc file thiếu.
+
+`/api/health` kiểm kết nối DB và sự tồn tại artifact, không chứng minh model phân đoạn đúng. `/api/stats` đếm giá trị metadata, không xác minh taxonomy. Một số lỗi thiếu gallery/artifact/SQL được API bắt và trả 503; web có quy tắc bắt lỗi riêng, không khẳng định mọi route trả cùng mã trong mọi trường hợp. Khi điểm hòa, Python stable theo thứ tự đầu vào nhưng SQL search không ORDER BY; chưa bảo đảm tie-break ổn định theo ID giữa các lần tải.
+
+## 4.6. Minh họa đầy đủ một truy vấn chạy thực tế
+
+### 4.6.1. Nguồn truy vấn và điều kiện chạy
+
+@@QUERY_SOURCE@@
+
+Ảnh query từng có trong tài liệu và trao đổi thiết kế; đây **không phải test độc lập chưa nhìn thấy**. Không dùng một query để chọn lại trọng số. Feature version là `v10-224-exif`, canvas 224, HOG nội bộ 160; 7 descriptor trọng số dương, 3537D. Không flip thủ công. Gallery và vector không thay đổi.
+
+Lệnh pipeline và API thật cùng trả Top-5 ID [478,487,493,483,1049]. Kết nối DB của script ở chế độ read-only; preview được ghi trong thư mục báo cáo. Bộ dữ liệu trung gian chụp lại giúp kiểm chứng mà không chạy YOLO lần nữa.
+
+### 4.6.2. YOLO, crop và chất lượng mask
+
+@@YOLO_TABLE@@
+
+@@PREPROCESS_VALUES@@
+
+Diện tích dùng tính q là diện tích mask sạch ở kích thước nguồn, không lấy tỷ lệ mask 224 để tính q. Bbox crop cũng xuất phát từ mask sạch, không lấy box phát hiện của YOLO làm bbox cuối. q gần 1 chỉ có nghĩa heuristic đạt mức cao; mask vẫn có thể mất một phần chân/đuôi. EXIF và thao tác giữ hướng không suy ra vị trí đầu/đuôi bằng giải phẫu.
+
+### 4.6.3. Vector và chuẩn hóa trung gian
+
+Chương 3 đã trình bày số liệu thật của pixel HSV, 10 GLCM, 18 cặp Mean/Std Gabor, 64 occupancy, 7 Hu ở ba tầng, 9 giá trị histogram cell HOG và 36 thành phần một block. Không lặp toàn bộ 3537 số trong thân chương. `QUERY_FEATURES.csv` có 3537 dòng, gồm descriptor/index/stored_group_index/ý nghĩa/raw/mean/scale/comparison_value.
+
+`QUERY_TRACE.json` lưu crop, ứng viên YOLO, ma trận GLCM, thông số filter, scaler, p95 và điểm; `evidence/query_arrays.npz` giữ pixel/mask/gradient/cell histogram cùng các vector. `evidence/gallery_vectors.npz` giữ snapshot vector 1402 ảnh đúng thứ tự đầu vào của lần chạy. Đây là bản sao phục vụ báo cáo, không ghi lại DB.
+
+@@SCALER_EXAMPLE@@
+
+### 4.6.4. Khoảng cách và hợp nhất điểm của Top-5
+
+@@DESCRIPTOR_DISTANCES@@
+
+@@GROUP_DISTANCES@@
+
+@@FIRST_DISTANCE_EXAMPLE@@
+
+Các bảng chỉ làm tròn để đọc. Chương trình không làm tròn điểm trước khi sort. `TOP5_DISTANCE_BREAKDOWN.csv` lưu p95, trọng số, khoảng cách nhóm, khoảng cách chuẩn hóa, đóng góp vào D và điểm S của cả 5 hàng. Để giải thích một ảnh màu khác vẫn đứng cao, cần xem các đóng góp này thay vì chỉ so một thanh Color hoặc tên loài.
+
+### 4.6.5. Hình ảnh, thứ hạng và cách đọc
+
+@@TOP5_TABLE@@
+
+![Hình 4.3. Query và Top-5 thật; metadata chỉ được in để truy nguồn.](figures/top5_actual.png)
+
+[Quan sát minh họa, không phải qrels] Bốn ảnh đầu có tông đỏ/nâu đỏ, vùng mặt sẫm, mào và thân/đuôi tương đối gần query; chúng khác góc thân và tư thế đuôi. Ảnh thứ năm có vùng đỏ/cam và cánh sẫm, nhưng mang tên metadata khác bốn ảnh đầu. Điều này phù hợp CBIR không hard filter theo loài. Không gán grade từ nhận xét này, không biến “4/5 cùng metadata” thành Precision thị giác 80% hoặc metric của toàn hệ thống. Khác metadata không đồng nghĩa không relevant đối với mục tiêu tương đồng nội dung.
+
+### 4.6.6. Kiểm chứng độc lập phép tính và thứ hạng
+
+@@INDEPENDENT_CHECK@@
+
+Kiểm chứng này phát hiện sai công thức hoặc sai nối dữ liệu; không chứng minh người xem đồng ý mọi thứ hạng. Lặp rank trên cùng input cũng không bảo đảm thứ tự hòa điểm ổn định giữa những lần SQL tải lại.
+
+## 4.7. Đánh giá kết quả đạt được và giới hạn
+
+### 4.7.1. Chức năng và tính nhất quán
+
+[Chạy thực tế] Chạy lại suite CLEAN: **82 test đạt, 0 lỗi, 0 thất bại**, XML tại `evidence/pytest_results.xml`. Đây là unit/integration test phần mềm, không phải 82 query đã chấm relevance. Có cảnh báo deprecation của TestClient/httpx và anyio, chưa làm test thất bại nhưng cần theo dõi khi nâng dependency.
+
+Ba PNG tái trích đối chiếu DB cho sai số float32 bằng 0; 1402 PNG đúng kích thước; DB không có feature mồ côi hoặc ảnh thiếu feature. Các request kiểm thêm qua router thật có kết quả:
+
+@@API_CHECKS@@
+
+Gallery chỉ có 2 candidate trong kiểm thử bộ nhớ trả 2 kết quả, không nhân bản để đủ 5. Thiếu artifact/gallery rỗng được xử lý theo code và unit test; không xóa artifact production để tạo lỗi. Ảnh không có bird có thể gây ValueError khi phân đoạn, nhưng chưa có benchmark tỷ lệ lỗi trên một tập ảnh không có chim. Chưa đo IoU mask, chưa load test nhiều người dùng và chưa đánh giá tập lớn ảnh đa đối tượng/loài mới.
+
+### 4.7.2. Thời gian và phạm vi đo
+
+@@TIMING@@
+
+Không cộng các phép đo từ process khác nhau để suy ra latency HTTP chuẩn; không gọi trung bình 5 lần rank là p95 latency hoặc throughput. Môi trường và phiên bản được lưu, nhưng tải nền, cache hệ điều hành và đồng thời không bị cố định. Vì vậy các chênh lệch vài ms không tự là cải thiện có ý nghĩa. Vòng này không so tốc độ ANN hoặc một implementation vector hóa khác.
+
+### 4.7.3. Chất lượng truy xuất nội dung: kết luận được và chưa được
+
+Vòng này xác minh thuật toán/thứ hạng và minh họa một query thật. Chưa có relevance judgment độc lập cho profile DATA_SET 224 hiện tại để tính Precision@5, mAP hoặc nDCG thị giác. Không lấy khoảng cách đặc trưng làm nhãn đúng cho chính hệ thống, cũng không tự thay relevance thị giác bằng nhãn loài. Không đủ cơ sở kết luận trọng số hiện tại tối ưu hoặc loại vĩnh viễn Hu/HOG/Silhouette từ demo này.
+
+[Lịch sử] `D:/PROJECT/TEST CSDL/results/species_retrieval_ablation/summary.md` đánh giá retrieval theo nhãn loài trên gallery v8-hu7 cũ 1468 vector, subset có nguồn nhãn 938 ảnh/168 tên nhóm, holdout hợp lệ 504 query. Baseline B1 dùng Global = 1, Spatial = 0, GLCM/Gabor = 1/3 và 2/3, scaler fit trên calibration. B1 đạt nDCG@10 = 15.60%, mAP@10 = 8.44%, P@10 = 10.65%. Cấu hình no_silhouette 3257D được chọn bằng calibration rồi xác nhận không-thua-kém theo margin khai báo: ΔnDCG = +0.18 pp, ΔmAP = +0.08 pp; không phải tăng có ý nghĩa thống kê. Cấu hình đó chưa triển khai trong CLEAN đang dùng 7 descriptor/3537D.
+
+Không gán các metric cũ này cho 1402 ảnh 224 mới; chúng dùng trọng số, chuẩn hóa và relevance khác. Vòng manual pooled cũ `results/final_feature_combinations/report.md` có 24 query từng tham gia tuning, pool chấm chưa đủ mọi cấu hình; mean trên cohort khác nhau không so trực tiếp. AP/Recall/nDCG chỉ áp dụng pool, không toàn gallery. Hai nguồn lịch sử cung cấp bối cảnh, không tạo thêm test độc lập cho báo cáo này.
+
+Nếu muốn chốt giữ/bỏ trên profile mới, cần protocol độc lập, cùng query/gallery/pool và quy tắc quyết định khóa trước; không chọn tham số sau khi nhìn kết quả minh họa. Phân tích lý thuyết về giá trị thông tin không thay thế ablation và đánh giá relevance phù hợp mục tiêu.
+
+### 4.7.4. Đáp ứng yêu cầu và các hạn chế
+
+@@REQUIREMENTS@@
+
+Mask cắt chân/vân lông, ảnh chụp chéo, đuôi vểnh, khác ánh sáng và lỗi orientation đều có thể làm vector khác. Spatial, Silhouette và HOG nhạy vị trí; các tính bất biến của Hu hoặc đa thang Gabor có giới hạn, không khôi phục chi tiết đã mất. Dataset đồng đều và đánh giá độc lập quan trọng hơn lập luận “nhiều chiều luôn tốt”.
+
+API tải full gallery mỗi request; REAL[] không có chỉ mục vector, loop Python hạn chế khi N tăng. Đường dẫn tuyệt đối hạn chế di chuyển máy. `feature_version` không tự thay kiểm hash scaler, code và weights. Settings được cache nên cần restart khi đổi `.env`; sửa `.env.example` không làm đổi cấu hình chạy. API 503 hiện trả `str(exception)`, cần đánh giá nguy cơ lộ chi tiết nội bộ trước khi public; lượt này không cố gây lỗi DB và không sửa nghiệp vụ.
+
+Ultralytics đã tạo một file runtime-settings mới ở root khi parent của YOLO_CONFIG_DIR chưa tồn tại. Chỉ file mới đó đã được dời nguyên vào thư mục báo cáo và script được bổ sung tạo parent trước khi load. Không sửa model, scaler, p95 hoặc cấu hình nghiệp vụ; không xóa dữ liệu người dùng. Việc này được công khai trong audit thay vì khẳng định thực thi hoàn toàn không có side effect phụ.
+
+## 4.8. Kết luận Chương 4 và tái lập demo
+
+Hệ thống đã triển khai CBIR màu–kết cấu–hình học từ ảnh mới đến Top-5. Chương này chỉ rõ các đại lượng từ ảnh, DB, artifact và Settings, cung cấp giá trị trung gian thật và kiểm chứng độc lập điểm/thứ hạng. Chức năng và tính nhất quán được xác nhận; chất lượng thị giác tổng quát và tính tối ưu của tham số chưa đủ bằng chứng.
+
+Để demo, mở đúng `D:/PROJECT/BIRD_CBIR_CLEAN`, chọn interpreter có đủ dependency, chạy kiểm tra rồi serve cổng 8001. Hiện CLEAN chưa có `.venv` riêng nên có thể dùng interpreter đã kiểm chứng dưới đây. Đây là hướng dẫn, không tự khởi động server nền trong vòng làm báo cáo:
+
+```powershell
+cd "D:\PROJECT\BIRD_CBIR_CLEAN"
+& "D:\PROJECT\TEST CSDL\.venv\Scripts\python.exe" -m app check --full
+& "D:\PROJECT\TEST CSDL\.venv\Scripts\python.exe" -m app serve --port 8001
+```
+
+Mở `http://127.0.0.1:8001`, upload ảnh gốc, chọn Top-5 và không bật flip nếu không muốn đảo hướng. Không chạy index rebuild hoặc restore trên DB đang có dữ liệu chỉ để demo. Nếu muốn môi trường riêng, dùng `setup.ps1` của project để tạo `.venv` và cài dependency, không copy venv bằng tay. File Word gốc, mã nghiệp vụ, `.env`, scaler, p95 và dữ liệu DB được giữ nguyên.
+
+### Danh mục minh chứng và nguồn kỹ thuật
+
+`MAPPING_REPORT_CODE.md` đối chiếu 59 Equation gốc và các công thức C3/C4 với code/dòng/biến. `AUDIT_FINDINGS.md` ghi sai lệch, giới hạn và việc cần xác minh. `QUERY_TRACE.json`, `QUERY_FEATURES.csv`, `TOP5_DISTANCE_BREAKDOWN.csv` cung cấp số liệu thực tế. `evidence/source_index.json` giữ hash/hàm/dòng; `database_schema.json` giữ schema/count/index; `production_protection.json` và `final_protection.json` ghi hash/fingerprint trước–sau. `source_word/equations.json` giữ OMML nguyên bản; `figures/` giữ sơ đồ và ảnh có nguồn dữ liệu thật; `tools/` là script báo cáo độc lập.
+
+Nguồn sử dụng: (1) Word `btl-nhom-18 (1).docx`, Chương 1–2 và 59 OMML; (2) mã nguồn CLEAN trong mapping/hash manifest; (3) implementation scikit-image 0.26.0 đang cài; (4) profile/joblib/p95 CLEAN v10-224-exif; (5) PostgreSQL schema và truy vấn read-only; (6) báo cáo migration và các thí nghiệm cũ với điều kiện ghi riêng. Không dùng công thức Internet để thay thế implementation thực tế.

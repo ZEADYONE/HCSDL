@@ -1,0 +1,426 @@
+{
+  "server": [
+    {
+      "database": "bird_cbir_clean_v2",
+      "version": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit",
+      "read_only": "on"
+    }
+  ],
+  "columns": [
+    {
+      "table_name": "image_features",
+      "column_name": "id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "nextval('image_features_id_seq'::regclass)",
+      "character_maximum_length": null
+    },
+    {
+      "table_name": "image_features",
+      "column_name": "image_id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_name": "image_features",
+      "column_name": "color_vector",
+      "data_type": "ARRAY",
+      "udt_name": "_float4",
+      "is_nullable": "NO",
+      "column_default": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_name": "image_features",
+      "column_name": "texture_vector",
+      "data_type": "ARRAY",
+      "udt_name": "_float4",
+      "is_nullable": "NO",
+      "column_default": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_name": "image_features",
+      "column_name": "shape_vector",
+      "data_type": "ARRAY",
+      "udt_name": "_float4",
+      "is_nullable": "NO",
+      "column_default": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_name": "image_features",
+      "column_name": "feature_version",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "NO",
+      "column_default": null,
+      "character_maximum_length": 32
+    },
+    {
+      "table_name": "image_features",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "character_maximum_length": null
+    },
+    {
+      "table_name": "images",
+      "column_name": "id",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": "nextval('images_id_seq'::regclass)",
+      "character_maximum_length": null
+    },
+    {
+      "table_name": "images",
+      "column_name": "file_name",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "NO",
+      "column_default": null,
+      "character_maximum_length": 512
+    },
+    {
+      "table_name": "images",
+      "column_name": "file_path",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "NO",
+      "column_default": null,
+      "character_maximum_length": 2048
+    },
+    {
+      "table_name": "images",
+      "column_name": "processed_path",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "NO",
+      "column_default": null,
+      "character_maximum_length": 2048
+    },
+    {
+      "table_name": "images",
+      "column_name": "species",
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "is_nullable": "YES",
+      "column_default": null,
+      "character_maximum_length": 255
+    },
+    {
+      "table_name": "images",
+      "column_name": "width",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_name": "images",
+      "column_name": "height",
+      "data_type": "integer",
+      "udt_name": "int4",
+      "is_nullable": "NO",
+      "column_default": null,
+      "character_maximum_length": null
+    },
+    {
+      "table_name": "images",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "character_maximum_length": null
+    }
+  ],
+  "constraints": [
+    {
+      "table_name": "images",
+      "conname": "images_id_not_null",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "images",
+      "conname": "images_file_name_not_null",
+      "definition": "NOT NULL file_name"
+    },
+    {
+      "table_name": "images",
+      "conname": "images_file_path_not_null",
+      "definition": "NOT NULL file_path"
+    },
+    {
+      "table_name": "images",
+      "conname": "images_processed_path_not_null",
+      "definition": "NOT NULL processed_path"
+    },
+    {
+      "table_name": "images",
+      "conname": "images_width_not_null",
+      "definition": "NOT NULL width"
+    },
+    {
+      "table_name": "images",
+      "conname": "images_height_not_null",
+      "definition": "NOT NULL height"
+    },
+    {
+      "table_name": "images",
+      "conname": "images_created_at_not_null",
+      "definition": "NOT NULL created_at"
+    },
+    {
+      "table_name": "images",
+      "conname": "images_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "image_features",
+      "conname": "image_features_id_not_null",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "image_features",
+      "conname": "image_features_image_id_not_null",
+      "definition": "NOT NULL image_id"
+    },
+    {
+      "table_name": "image_features",
+      "conname": "image_features_color_vector_not_null",
+      "definition": "NOT NULL color_vector"
+    },
+    {
+      "table_name": "image_features",
+      "conname": "image_features_texture_vector_not_null",
+      "definition": "NOT NULL texture_vector"
+    },
+    {
+      "table_name": "image_features",
+      "conname": "image_features_shape_vector_not_null",
+      "definition": "NOT NULL shape_vector"
+    },
+    {
+      "table_name": "image_features",
+      "conname": "image_features_feature_version_not_null",
+      "definition": "NOT NULL feature_version"
+    },
+    {
+      "table_name": "image_features",
+      "conname": "image_features_created_at_not_null",
+      "definition": "NOT NULL created_at"
+    },
+    {
+      "table_name": "image_features",
+      "conname": "image_features_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "image_features",
+      "conname": "image_features_image_id_fkey",
+      "definition": "FOREIGN KEY (image_id) REFERENCES images(id) ON DELETE CASCADE"
+    }
+  ],
+  "indexes": [
+    {
+      "tablename": "images",
+      "indexname": "images_pkey",
+      "indexdef": "CREATE UNIQUE INDEX images_pkey ON public.images USING btree (id)"
+    },
+    {
+      "tablename": "images",
+      "indexname": "ix_images_species",
+      "indexdef": "CREATE INDEX ix_images_species ON public.images USING btree (species)"
+    },
+    {
+      "tablename": "images",
+      "indexname": "ix_images_file_path",
+      "indexdef": "CREATE UNIQUE INDEX ix_images_file_path ON public.images USING btree (file_path)"
+    },
+    {
+      "tablename": "image_features",
+      "indexname": "image_features_pkey",
+      "indexdef": "CREATE UNIQUE INDEX image_features_pkey ON public.image_features USING btree (id)"
+    },
+    {
+      "tablename": "image_features",
+      "indexname": "ix_image_features_feature_version",
+      "indexdef": "CREATE INDEX ix_image_features_feature_version ON public.image_features USING btree (feature_version)"
+    },
+    {
+      "tablename": "image_features",
+      "indexname": "ix_image_features_image_id",
+      "indexdef": "CREATE UNIQUE INDEX ix_image_features_image_id ON public.image_features USING btree (image_id)"
+    }
+  ],
+  "sizes": [
+    {
+      "table_name": "images",
+      "bytes": 598016
+    },
+    {
+      "table_name": "image_features",
+      "bytes": 13000704
+    }
+  ],
+  "counts": [
+    {
+      "images": 1402,
+      "features": 1402,
+      "missing_features": 0,
+      "orphan_features": 0
+    }
+  ],
+  "dimensions": [
+    {
+      "feature_version": "v10-224-exif",
+      "color": 504,
+      "texture": 74,
+      "shape": 2987,
+      "n": 1402
+    }
+  ],
+  "metadata_groups": [
+    {
+      "species": "0872",
+      "n": 19
+    },
+    {
+      "species": "AFRICAN OYSTER CATCHER",
+      "n": 46
+    },
+    {
+      "species": "ANDEAN LAPWING",
+      "n": 57
+    },
+    {
+      "species": "Anthus rubescens",
+      "n": 24
+    },
+    {
+      "species": "BALTIMORE ORIOLE",
+      "n": 20
+    },
+    {
+      "species": "BANDED PITA",
+      "n": 78
+    },
+    {
+      "species": "BLACK NECKED STILT",
+      "n": 83
+    },
+    {
+      "species": "Calidris alba",
+      "n": 48
+    },
+    {
+      "species": "CALIFORNIA QUAIL",
+      "n": 102
+    },
+    {
+      "species": "Cardinalis cardinalis",
+      "n": 21
+    },
+    {
+      "species": "CASPIAN TERN",
+      "n": 52
+    },
+    {
+      "species": "Certhia americana",
+      "n": 45
+    },
+    {
+      "species": "Chordeiles minor",
+      "n": 16
+    },
+    {
+      "species": "CHUKAR PARTRIDGE",
+      "n": 98
+    },
+    {
+      "species": "DUSKY ROBIN",
+      "n": 28
+    },
+    {
+      "species": "Eudocimus albus",
+      "n": 17
+    },
+    {
+      "species": "GREEN JAY",
+      "n": 19
+    },
+    {
+      "species": "GREEN WINGED DOVE",
+      "n": 29
+    },
+    {
+      "species": "HOUSE SPARROW",
+      "n": 29
+    },
+    {
+      "species": "Junco hyemalis - Slate-colored",
+      "n": 22
+    },
+    {
+      "species": "KILLDEAR",
+      "n": 52
+    },
+    {
+      "species": "LARK BUNTING",
+      "n": 48
+    },
+    {
+      "species": "PARADISE TANAGER",
+      "n": 46
+    },
+    {
+      "species": "PINK ROBIN",
+      "n": 42
+    },
+    {
+      "species": "Pyrocephalus rubinus",
+      "n": 22
+    },
+    {
+      "species": "SAYS PHOEBE",
+      "n": 42
+    },
+    {
+      "species": "Setophaga coronata",
+      "n": 19
+    },
+    {
+      "species": "SNOWY PLOVER",
+      "n": 37
+    },
+    {
+      "species": "TREE SWALLOW",
+      "n": 59
+    },
+    {
+      "species": "VIOLET BACKED STARLING",
+      "n": 35
+    },
+    {
+      "species": "WATTLED LAPWING",
+      "n": 56
+    },
+    {
+      "species": "WOODLAND KINGFISHER",
+      "n": 53
+    },
+    {
+      "species": "ZEBRA DOVE",
+      "n": 38
+    }
+  ]
+}

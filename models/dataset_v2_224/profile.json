@@ -1,0 +1,37 @@
+{
+  "source": "D:\\PROJECT\\DATA_SET",
+  "target_size": 224,
+  "feature_version": "v10-224-exif",
+  "exif_orientation_applied": true,
+  "images_fit": 1402,
+  "settings": {
+    "mask_min_ratio": 0.01,
+    "mask_min_dimension": 8,
+    "mask_border_fraction": 0.35,
+    "bbox_padding": 0.1,
+    "morphology_kernel": 3,
+    "yolo_confidence": 0.05,
+    "orientation_mode": "none",
+    "color_joint_weight": 0.9,
+    "color_spatial_weight": 0.1,
+    "texture_lbp_weight": 0.0,
+    "texture_glcm_weight": 0.2,
+    "texture_gabor_weight": 0.8,
+    "shape_silhouette_weight": 0.72,
+    "shape_hu_weight": 0.1,
+    "shape_hog_weight": 0.18,
+    "weight_color": 0.4,
+    "weight_texture": 0.3,
+    "weight_shape": 0.3,
+    "random_seed": 42,
+    "distance_sample_pairs": 20000
+  },
+  "dimensions": {
+    "color": 504,
+    "texture": 74,
+    "shape": 2987
+  },
+  "hog_size": 160,
+  "lbp_score_enabled": false,
+  "fit_scope": "New production gallery, not a holdout evaluation"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "dataset": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\evidence\\pytest_temp_run1\\test_duplicate_source_bytes_ar0\\input",
+  "output": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\evidence\\pytest_temp_run1\\test_duplicate_source_bytes_ar0\\processed\\new_batch",
+  "feature_version": "v10-224-exif",
+  "original_count": 1,
+  "original_ids": [
+    1
+  ],
+  "original_db_sha256": "06489233b604f6b3c869bbb566ff50e6da6182e5c8bac0b7efbf8c62a7acab30",
+  "protected_artifacts_sha256": {
+    "D:\\PROJECT\\BIRD_CBIR_CLEAN\\app\\datasets\\incremental.py": "24971c1d4fec253c5b6ca037e99b56dc19ed5b229a65a2a76143fb58fcdc1390",
+    "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\evidence\\pytest_temp_run1\\test_duplicate_source_bytes_ar0\\models\\distance.json": "c9b28862e3f62935805f25ab7baef518548cc91aa0944563c586eff42cea82b8",
+    "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\evidence\\pytest_temp_run1\\test_duplicate_source_bytes_ar0\\models\\glcm_scaler.joblib": "7a36122505f3c67b168cf2a72b3db228464667fca02335506bdd080e5e7ea00f",
+    "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\evidence\\pytest_temp_run1\\test_duplicate_source_bytes_ar0\\models\\gabor_scaler.joblib": "aa66c8cb7c990cd62903e66ac04160e23fc77fa7eca58746376408b2a5518a39",
+    "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\evidence\\pytest_temp_run1\\test_duplicate_source_bytes_ar0\\models\\hu_scaler.joblib": "0ede4cd9200d8f5fb5530852223a1da9324774c869ab24aee38780bb82b9b010"
+  },
+  "created_at": "2026-12-03T06:43:08.240089+00:00",
+  "discovered": 2,
+  "statuses": {
+    "prepared": 1,
+    "skipped_duplicate_bytes": 1
+  },
+  "pending": [
+    {
+      "source": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\evidence\\pytest_temp_run1\\test_duplicate_source_bytes_ar0\\input\\0446\\new.png",
+      "source_sha256": "29c863ab21f54465d3818611ac23558efe68bfaea7d95cbc73c4a3d74bb4a282",
+      "folder_code": "0446",
+      "status": "prepared",
+      "processed_path": "D:\\PROJECT\\BIRD_CBIR_CLEAN\\reports\\chuong_3_4_20261203\\evidence\\pytest_temp_run1\\test_duplicate_source_bytes_ar0\\processed\\new_batch\\0446\\new__29c863ab.png",
+      "processed_sha256": "bd65ee8367bdd66737f096a58c8f65a63937a5be04f4cdf259796fcc8f8eb368",
+      "original_width": 384,
+      "original_height": 384,
+      "mask_quality": 0.9999999999999999,
+      "object_ratio": 0.21641710069444445,
+      "num_components": 1,
+      "touches_border": false,
+      "error": "",
+      "duplicate_of": "",
+      "seconds": ""
+    }
+  ],
+  "vector_sha256": "5aed2d10ad483f5627efc59de79658c1a0bdee4262757a6341a8f3624429bbf1",
+  "dimensions": {
+    "color": 504,
+    "texture": 74,
+    "shape": 2987
+  },
+  "seconds": 0.084,
+  "scalers_refit": false,
+  "distance_stats_refit": false,
+  "segmentation": "existing_alpha_or_constant_background",
+  "orientation": "No automatic head-direction inference; preserve input orientation",
+  "metadata": "folder_code only, not an inferred biological species name"
+}

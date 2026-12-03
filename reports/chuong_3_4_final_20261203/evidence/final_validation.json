@@ -1,0 +1,742 @@
+{
+  "pages": 71,
+  "toc_entries": 61,
+  "figure_list_entries": 18,
+  "table_list_entries": 27,
+  "native_equations": 23,
+  "exact_code_excerpts": 31,
+  "tests_passed": 84,
+  "protected_documents_unchanged": 24,
+  "index_page_references_all_correct": true,
+  "roundtrips": [
+    {
+      "id": 1,
+      "max_abs_error": 0.0
+    },
+    {
+      "id": 478,
+      "max_abs_error": 0.0
+    },
+    {
+      "id": 1192,
+      "max_abs_error": 0.0
+    }
+  ],
+  "main_report_no_lbp": true,
+  "chapter4_no_code": true,
+  "code_mapping": [
+    {
+      "caption": "3.1",
+      "source_matches": [
+        {
+          "file": "app\\preprocessing\\core.py",
+          "first_line": 350
+        }
+      ]
+    },
+    {
+      "caption": "3.2",
+      "source_matches": [
+        {
+          "file": "app\\preprocessing\\core.py",
+          "first_line": 302
+        }
+      ]
+    },
+    {
+      "caption": "3.3",
+      "source_matches": [
+        {
+          "file": "app\\preprocessing\\core.py",
+          "first_line": 323
+        }
+      ]
+    },
+    {
+      "caption": "3.4",
+      "source_matches": [
+        {
+          "file": "app\\preprocessing\\core.py",
+          "first_line": 164
+        }
+      ]
+    },
+    {
+      "caption": "3.5",
+      "source_matches": [
+        {
+          "file": "app\\preprocessing\\core.py",
+          "first_line": 191
+        }
+      ]
+    },
+    {
+      "caption": "3.6",
+      "source_matches": [
+        {
+          "file": "app\\preprocessing\\core.py",
+          "first_line": 248
+        }
+      ]
+    },
+    {
+      "caption": "3.7",
+      "source_matches": [
+        {
+          "file": "app\\preprocessing\\core.py",
+          "first_line": 254
+        }
+      ]
+    },
+    {
+      "caption": "3.8",
+      "source_matches": [
+        {
+          "file": "app\\preprocessing\\core.py",
+          "first_line": 263
+        }
+      ]
+    },
+    {
+      "caption": "3.9",
+      "source_matches": [
+        {
+          "file": "app\\features\\color.py",
+          "first_line": 65
+        }
+      ]
+    },
+    {
+      "caption": "3.10",
+      "source_matches": [
+        {
+          "file": "app\\features\\color.py",
+          "first_line": 34
+        }
+      ]
+    },
+    {
+      "caption": "3.11",
+      "source_matches": [
+        {
+          "file": "app\\features\\color.py",
+          "first_line": 45
+        }
+      ]
+    },
+    {
+      "caption": "3.12",
+      "source_matches": [
+        {
+          "file": "app\\features\\color.py",
+          "first_line": 71
+        }
+      ]
+    },
+    {
+      "caption": "3.13",
+      "source_matches": [
+        {
+          "file": "app\\features\\texture.py",
+          "first_line": 74
+        }
+      ]
+    },
+    {
+      "caption": "3.14",
+      "source_matches": [
+        {
+          "file": "app\\features\\texture.py",
+          "first_line": 26
+        }
+      ]
+    },
+    {
+      "caption": "3.15",
+      "source_matches": [
+        {
+          "file": "app\\features\\texture.py",
+          "first_line": 44
+        }
+      ]
+    },
+    {
+      "caption": "3.16",
+      "source_matches": [
+        {
+          "file": "app\\features\\texture.py",
+          "first_line": 56
+        }
+      ]
+    },
+    {
+      "caption": "3.17",
+      "source_matches": [
+        {
+          "file": "app\\features\\gabor.py",
+          "first_line": 22
+        }
+      ]
+    },
+    {
+      "caption": "3.18",
+      "source_matches": [
+        {
+          "file": "app\\features\\gabor.py",
+          "first_line": 50
+        }
+      ]
+    },
+    {
+      "caption": "3.19",
+      "source_matches": [
+        {
+          "file": "app\\features\\gabor.py",
+          "first_line": 60
+        }
+      ]
+    },
+    {
+      "caption": "3.20",
+      "source_matches": [
+        {
+          "file": "app\\features\\shape.py",
+          "first_line": 23
+        }
+      ]
+    },
+    {
+      "caption": "3.21",
+      "source_matches": [
+        {
+          "file": "app\\features\\shape.py",
+          "first_line": 33
+        }
+      ]
+    },
+    {
+      "caption": "3.22",
+      "source_matches": [
+        {
+          "file": "app\\features\\hu.py",
+          "first_line": 24
+        }
+      ]
+    },
+    {
+      "caption": "3.23",
+      "source_matches": [
+        {
+          "file": "app\\features\\hog.py",
+          "first_line": 33
+        }
+      ]
+    },
+    {
+      "caption": "3.24",
+      "source_matches": [
+        {
+          "file": "app\\pipeline.py",
+          "first_line": 123
+        }
+      ]
+    },
+    {
+      "caption": "3.25",
+      "source_matches": [
+        {
+          "file": "app\\features\\normalization.py",
+          "first_line": 28
+        }
+      ]
+    },
+    {
+      "caption": "3.26",
+      "source_matches": [
+        {
+          "file": "app\\features\\normalization.py",
+          "first_line": 45
+        }
+      ]
+    },
+    {
+      "caption": "3.27",
+      "source_matches": [
+        {
+          "file": "app\\features\\normalization.py",
+          "first_line": 53
+        }
+      ]
+    },
+    {
+      "caption": "3.28",
+      "source_matches": [
+        {
+          "file": "app\\features\\normalization.py",
+          "first_line": 60
+        }
+      ]
+    },
+    {
+      "caption": "3.29",
+      "source_matches": [
+        {
+          "file": "app\\datasets\\incremental.py",
+          "first_line": 271
+        }
+      ]
+    },
+    {
+      "caption": "3.30",
+      "source_matches": [
+        {
+          "file": "app\\retrieval\\search.py",
+          "first_line": 74
+        }
+      ]
+    },
+    {
+      "caption": "3.31",
+      "source_matches": [
+        {
+          "file": "app\\retrieval\\search.py",
+          "first_line": 86
+        }
+      ]
+    }
+  ],
+  "index_entries": [
+    [
+      {
+        "title": "CHƯƠNG 3. TRIỂN KHAI TRÍCH XUẤT VÀ QUẢN TRỊ CÁC ĐẶC TRƯNG ẢNH CHIM",
+        "page": 5
+      },
+      {
+        "title": "3.1. Tổng quan phương pháp triển khai",
+        "page": 5
+      },
+      {
+        "title": "3.2. Các công cụ và thư viện sử dụng",
+        "page": 6
+      },
+      {
+        "title": "3.3. Tiền xử lý ảnh",
+        "page": 7
+      },
+      {
+        "title": "3.3.1. Mục đích tiền xử lý",
+        "page": 7
+      },
+      {
+        "title": "3.3.2. Xác định và phân đoạn vùng chim",
+        "page": 8
+      },
+      {
+        "title": "3.3.3. Làm sạch và kiểm tra mặt nạ",
+        "page": 10
+      },
+      {
+        "title": "3.3.4. Chuẩn hóa kích thước và bố cục ảnh",
+        "page": 11
+      },
+      {
+        "title": "3.4. Triển khai trích xuất các bộ đặc trưng",
+        "page": 14
+      },
+      {
+        "title": "3.4.1. Global HSV Histogram",
+        "page": 14
+      },
+      {
+        "title": "3.4.2. Spatial HSV Histogram",
+        "page": 17
+      },
+      {
+        "title": "3.4.3. GLCM",
+        "page": 18
+      },
+      {
+        "title": "3.4.4. Gabor",
+        "page": 22
+      },
+      {
+        "title": "3.4.5. BBox Silhouette Grid",
+        "page": 26
+      },
+      {
+        "title": "3.4.6. Hu Moments",
+        "page": 27
+      },
+      {
+        "title": "3.4.7. HOG",
+        "page": 29
+      },
+      {
+        "title": "3.5. Chuẩn hóa và tổ chức dữ liệu đặc trưng",
+        "page": 34
+      },
+      {
+        "title": "3.6. Xây dựng hệ cơ sở dữ liệu quản trị đặc trưng",
+        "page": 37
+      },
+      {
+        "title": "3.6.1. Mục đích và lựa chọn hệ quản trị cơ sở dữ liệu",
+        "page": 37
+      },
+      {
+        "title": "3.6.2. Thiết kế lược đồ cơ sở dữ liệu",
+        "page": 37
+      },
+      {
+        "title": "3.6.3. Tổ chức lưu trữ các bộ đặc trưng",
+        "page": 39
+      },
+      {
+        "title": "3.6.4. Quy trình lưu trữ và quản trị dữ liệu",
+        "page": 40
+      },
+      {
+        "title": "3.6.5. Kết quả xây dựng cơ sở dữ liệu",
+        "page": 42
+      },
+      {
+        "title": "3.7. Kết luận chương",
+        "page": 43
+      },
+      {
+        "title": "CHƯƠNG 4. XÂY DỰNG HỆ THỐNG TÌM KIẾM ẢNH CHIM TƯƠNG ĐỒNG",
+        "page": 44
+      },
+      {
+        "title": "4.1. Phát biểu bài toán",
+        "page": 44
+      },
+      {
+        "title": "4.2. Sơ đồ khối và quy trình hoạt động",
+        "page": 44
+      },
+      {
+        "title": "4.2.1. Sơ đồ khối tổng thể",
+        "page": 44
+      },
+      {
+        "title": "4.2.2. Chức năng của từng khối",
+        "page": 45
+      },
+      {
+        "title": "4.2.2.1. Khối tiếp nhận ảnh truy vấn",
+        "page": 45
+      },
+      {
+        "title": "4.2.2.2. Khối tiền xử lý ảnh",
+        "page": 46
+      },
+      {
+        "title": "4.2.2.3. Khối trích xuất đặc trưng",
+        "page": 46
+      },
+      {
+        "title": "4.2.2.4. Khối chuẩn hóa đặc trưng",
+        "page": 47
+      },
+      {
+        "title": "4.2.2.5. Khối cơ sở dữ liệu ảnh và đặc trưng",
+        "page": 47
+      },
+      {
+        "title": "4.2.2.6. Khối so sánh đặc trưng",
+        "page": 48
+      },
+      {
+        "title": "4.2.2.7. Khối chuẩn hóa khoảng cách",
+        "page": 48
+      },
+      {
+        "title": "4.2.2.8. Khối tính độ tương đồng",
+        "page": 49
+      },
+      {
+        "title": "4.2.2.9. Khối xếp hạng",
+        "page": 49
+      },
+      {
+        "title": "4.2.2.10. Khối hiển thị kết quả",
+        "page": 49
+      },
+      {
+        "title": "4.2.3. Mô tả quy trình hoạt động tổng thể",
+        "page": 50
+      },
+      {
+        "title": "4.3. Phương pháp đo khoảng cách giữa các ảnh",
+        "page": 51
+      },
+      {
+        "title": "4.3.1. Khoảng cách Chi-square",
+        "page": 51
+      },
+      {
+        "title": "4.3.2. Khoảng cách Euclidean",
+        "page": 52
+      },
+      {
+        "title": "4.3.3. Khoảng cách của từng nhóm thuộc tính",
+        "page": 52
+      },
+      {
+        "title": "4.4. Xác định độ tương đồng tổng hợp",
+        "page": 53
+      },
+      {
+        "title": "4.4.1. Chuẩn hóa khoảng cách",
+        "page": 53
+      },
+      {
+        "title": "4.4.2. Xác định trọng số các nhóm thuộc tính",
+        "page": 54
+      },
+      {
+        "title": "4.4.3. Tính điểm tương đồng",
+        "page": 54
+      },
+      {
+        "title": "4.5. Xếp hạng và truy xuất kết quả",
+        "page": 55
+      },
+      {
+        "title": "4.6. Minh họa quá trình truy vấn ảnh",
+        "page": 57
+      },
+      {
+        "title": "4.6.1. Ảnh truy vấn và kết quả tiền xử lý",
+        "page": 57
+      },
+      {
+        "title": "4.6.2. Kết quả trích xuất đặc trưng",
+        "page": 57
+      },
+      {
+        "title": "4.6.3. Minh họa tính khoảng cách trực tiếp từ hai vector",
+        "page": 58
+      },
+      {
+        "title": "4.6.4. Minh họa tính độ tương đồng tổng hợp",
+        "page": 61
+      },
+      {
+        "title": "4.6.5. Kết quả truy xuất Top 5",
+        "page": 63
+      },
+      {
+        "title": "4.7. Đánh giá kết quả đạt được",
+        "page": 64
+      },
+      {
+        "title": "4.7.1. Đánh giá khả năng đáp ứng bài toán",
+        "page": 64
+      },
+      {
+        "title": "4.7.2. Đánh giá chất lượng truy xuất",
+        "page": 64
+      },
+      {
+        "title": "4.7.3. Đánh giá hiệu năng",
+        "page": 70
+      },
+      {
+        "title": "4.7.4. Ưu điểm và hạn chế",
+        "page": 71
+      },
+      {
+        "title": "4.8. Kết luận chương",
+        "page": 71
+      }
+    ],
+    [
+      {
+        "title": "Hình 3.1. Quy trình trích xuất và lưu trữ các đặc trưng ảnh chim.",
+        "page": 5
+      },
+      {
+        "title": "Hình 3.2. Các bước tiền xử lý ảnh trước khi trích xuất đặc trưng.",
+        "page": 8
+      },
+      {
+        "title": "Hình 3.3. Ảnh gốc, mặt nạ được chọn, mặt nạ sạch và ảnh chuẩn hóa của ví dụ truy vấn.",
+        "page": 12
+      },
+      {
+        "title": "Hình 3.4. Histogram màu ở các giai đoạn xử lý và ba vùng Spatial.",
+        "page": 16
+      },
+      {
+        "title": "Hình 3.5. Bốn ma trận GLCM được tạo từ các cặp pixel hợp lệ của Q1.",
+        "page": 21
+      },
+      {
+        "title": "Hình 3.6. Các kernel Gabor và đáp ứng thực tế theo bước sóng, hướng.",
+        "page": 24
+      },
+      {
+        "title": "Hình 3.7. Mặt nạ sau chuẩn hóa bbox và lưới tỷ lệ chiếm diện tích.",
+        "page": 27
+      },
+      {
+        "title": "Hình 3.8. Ảnh cường độ sau căn, độ lớn gradient và hình minh họa HOG của Q1.",
+        "page": 32
+      },
+      {
+        "title": "Hình 3.9. Các bước L2-Hys của một khối thực tế trong dữ liệu minh chứng.",
+        "page": 33
+      },
+      {
+        "title": "Hình 3.10. Lược đồ quan hệ giữa bảng ảnh và bảng đặc trưng.",
+        "page": 38
+      },
+      {
+        "title": "Hình 3.11. Tổ chức các bộ đặc trưng trong ba nhóm lưu trữ.",
+        "page": 40
+      },
+      {
+        "title": "Hình 4.1. Hai luồng xử lý và dữ liệu trao đổi giữa các khối của hệ thống.",
+        "page": 45
+      },
+      {
+        "title": "Hình 4.2. Quy trình tính độ tương đồng và xếp hạng từ các vector đặc trưng.",
+        "page": 56
+      },
+      {
+        "title": "Hình 4.3. Ảnh truy vấn Q1 và năm kết quả theo thứ hạng thực tế.",
+        "page": 63
+      },
+      {
+        "title": "Hình 4.4. Ảnh truy vấn Q2 và Top-5 thực tế.",
+        "page": 66
+      },
+      {
+        "title": "Hình 4.5. Ảnh truy vấn Q3 và Top-5 thực tế.",
+        "page": 67
+      },
+      {
+        "title": "Hình 4.6. Ảnh truy vấn Q4 và Top-5 thực tế.",
+        "page": 68
+      },
+      {
+        "title": "Hình 4.7. Ảnh truy vấn Q5 và Top-5 thực tế.",
+        "page": 69
+      }
+    ],
+    [
+      {
+        "title": "Bảng 3.1. Vai trò của các công cụ trong hệ thống.",
+        "page": 6
+      },
+      {
+        "title": "Bảng 3.2. Mười thành phần GLCM trước và sau StandardScaler.",
+        "page": 22
+      },
+      {
+        "title": "Bảng 3.3. Mean và Std của 18 bộ lọc trước StandardScaler.",
+        "page": 25
+      },
+      {
+        "title": "Bảng 3.4. Ánh xạ kết quả cv2.moments() với đại lượng Chương 2.",
+        "page": 28
+      },
+      {
+        "title": "Bảng 3.5. Ba tầng giá trị của bảy Hu trên Q1.",
+        "page": 29
+      },
+      {
+        "title": "Bảng 3.6. Đối số của skimage.feature.hog() trong hệ thống.",
+        "page": 31
+      },
+      {
+        "title": "Bảng 3.7. Histogram ô minh họa trước chuẩn hóa khối.",
+        "page": 32
+      },
+      {
+        "title": "Bảng 3.8. Đối chiếu bộ đặc trưng, Chương 2 và hàm triển khai.",
+        "page": 34
+      },
+      {
+        "title": "Bảng 3.9. Phân biệt mục đích các phép chuẩn hóa.",
+        "page": 35
+      },
+      {
+        "title": "Bảng 3.10. Các trường trong bảng images.",
+        "page": 38
+      },
+      {
+        "title": "Bảng 3.11. Các trường trong bảng image_features.",
+        "page": 39
+      },
+      {
+        "title": "Bảng 3.12. Ánh xạ bộ đặc trưng vào các vị trí của mảng lưu trữ.",
+        "page": 40
+      },
+      {
+        "title": "Bảng 4.1. Tóm tắt đầu vào và đầu ra của các khối trong luồng tìm kiếm.",
+        "page": 51
+      },
+      {
+        "title": "Bảng 4.2. Các mốc p95 dùng chuẩn hóa khoảng cách nhóm.",
+        "page": 53
+      },
+      {
+        "title": "Bảng 4.3. Những kết quả trung gian đại diện của bảy bộ trên Q1.",
+        "page": 57
+      },
+      {
+        "title": "Bảng 4.4. Tính Euclidean từ hai vector GLCM thực tế.",
+        "page": 58
+      },
+      {
+        "title": "Bảng 4.5. Tính Euclidean từ hai vector Hu thực tế.",
+        "page": 59
+      },
+      {
+        "title": "Bảng 4.6. Một số thành phần Global HSV của Q1 và ảnh 478.",
+        "page": 59
+      },
+      {
+        "title": "Bảng 4.7. Thành phần Spatial HSV đại diện ở ba vùng.",
+        "page": 60
+      },
+      {
+        "title": "Bảng 4.8. Một số thành phần Euclidean của ba bộ còn lại.",
+        "page": 61
+      },
+      {
+        "title": "Bảng 4.9. Điểm thành phần và điểm tổng hợp của Top-5 đối với Q1.",
+        "page": 63
+      },
+      {
+        "title": "Bảng 4.10. Đóng góp của từng nhóm vào lợi thế của hạng 1 so với hạng 2.",
+        "page": 64
+      },
+      {
+        "title": "Bảng 4.11. Điểm tương đồng của trường hợp Q2.",
+        "page": 66
+      },
+      {
+        "title": "Bảng 4.12. Điểm tương đồng của trường hợp Q3.",
+        "page": 67
+      },
+      {
+        "title": "Bảng 4.13. Điểm tương đồng của trường hợp Q4.",
+        "page": 68
+      },
+      {
+        "title": "Bảng 4.14. Điểm tương đồng của trường hợp Q5.",
+        "page": 69
+      },
+      {
+        "title": "Bảng 4.15. Thời gian đo trực tiếp trên hệ thống bảy bộ đặc trưng.",
+        "page": 70
+      }
+    ]
+  ],
+  "docx_sha256": "b6a4d391e94ee469aab955140310ac3d0e97d14bfc1d99fdb0c87d020a4ab223",
+  "pdf_sha256": "f92ea3d1d9e1fa1914622df27a5c7e970377ec54602d401794b827f09e91ddc1"
+}

@@ -1,0 +1,492 @@
+[
+  {
+    "label": "3.1",
+    "key": "LOAD",
+    "module": "app.preprocessing.core",
+    "scope": "load_image",
+    "first_line": 106,
+    "last_line": 110,
+    "source_sha256": "4adfe7ee57150fe167212ef2a003b9c009dbd263722903954c7db084b0cc03c7",
+    "code": "try:\n    encoded = np.fromfile(source, dtype=np.uint8)\nexcept OSError as exc:\n    raise ValueError(f\"Cannot read image: {source}\") from exc\nimage = _decode_oriented(encoded.tobytes())"
+  },
+  {
+    "label": "3.2",
+    "key": "DECODE",
+    "module": "app.preprocessing.core",
+    "scope": "_decode_oriented",
+    "first_line": 59,
+    "last_line": 61,
+    "source_sha256": "4adfe7ee57150fe167212ef2a003b9c009dbd263722903954c7db084b0cc03c7",
+    "code": "image = cv2.imdecode(np.frombuffer(data, dtype=np.uint8), cv2.IMREAD_UNCHANGED)\nif image is None:\n    return None"
+  },
+  {
+    "label": "3.3",
+    "key": "EXIF",
+    "module": "app.preprocessing.core",
+    "scope": "_decode_oriented",
+    "first_line": 63,
+    "last_line": 65,
+    "source_sha256": "4adfe7ee57150fe167212ef2a003b9c009dbd263722903954c7db084b0cc03c7",
+    "code": "with Image.open(BytesIO(data)) as metadata:\n    orientation = int(metadata.getexif().get(274, 1))\n    native_orientation = metadata.format == \"TIFF\""
+  },
+  {
+    "label": "3.4",
+    "key": "PREPROCESS",
+    "module": "app.preprocessing.core",
+    "scope": "preprocess_array",
+    "first_line": 350,
+    "last_line": 360,
+    "source_sha256": "4adfe7ee57150fe167212ef2a003b9c009dbd263722903954c7db084b0cc03c7",
+    "code": "bgr, alpha = bgr_and_alpha(image)\nif already_preprocessed:\n    mask = alpha > 0 if alpha is not None else infer_foreground_mask(bgr)\nelse:\n    mask = (segmenter or get_yolo_segmenter()).segment(bgr)\nreturn normalize_bird(\n    bgr,\n    mask,\n    settings=config,\n    flip_horizontal=flip_horizontal,\n)"
+  },
+  {
+    "label": "3.5",
+    "key": "SEGMENT",
+    "module": "app.preprocessing.core",
+    "scope": "YoloBirdSegmenter.segment",
+    "first_line": 302,
+    "last_line": 307,
+    "source_sha256": "4adfe7ee57150fe167212ef2a003b9c009dbd263722903954c7db084b0cc03c7",
+    "code": "result = self._load().predict(\n    source=image_bgr,\n    conf=0.001,\n    retina_masks=True,\n    verbose=False,\n)[0]"
+  },
+  {
+    "label": "3.6",
+    "key": "SELECT_MASK",
+    "module": "app.preprocessing.core",
+    "scope": "YoloBirdSegmenter.segment",
+    "first_line": 323,
+    "last_line": 326,
+    "source_sha256": "4adfe7ee57150fe167212ef2a003b9c009dbd263722903954c7db084b0cc03c7",
+    "code": "binary = mask > 0.5\narea_ratio = float(binary.mean())\nscore = float(confidence) * np.sqrt(max(area_ratio, 1e-8))\ncandidates.append((score, binary))"
+  },
+  {
+    "label": "3.7",
+    "key": "CLEAN",
+    "module": "app.preprocessing.core",
+    "scope": "clean_mask",
+    "first_line": 164,
+    "last_line": 167,
+    "source_sha256": "4adfe7ee57150fe167212ef2a003b9c009dbd263722903954c7db084b0cc03c7",
+    "code": "kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (size, size))\nopened = cv2.morphologyEx(binary, cv2.MORPH_OPEN, kernel, iterations=1)\nclosed = cv2.morphologyEx(opened, cv2.MORPH_CLOSE, kernel, iterations=1)\nreturn closed.astype(bool)"
+  },
+  {
+    "label": "3.8",
+    "key": "COMPONENTS",
+    "module": "app.preprocessing.core",
+    "scope": "validate_mask",
+    "first_line": 191,
+    "last_line": 194,
+    "source_sha256": "4adfe7ee57150fe167212ef2a003b9c009dbd263722903954c7db084b0cc03c7",
+    "code": "component_count, _, component_stats, _ = cv2.connectedComponentsWithStats(binary, 8)\ncomponent_areas = component_stats[1:, cv2.CC_STAT_AREA] if component_count > 1 else []\nsignificant_cutoff = max(4, int(area * 0.001))\nnum_components = int(sum(int(value) >= significant_cutoff for value in component_areas))"
+  },
+  {
+    "label": "3.9",
+    "key": "CROP",
+    "module": "app.preprocessing.core",
+    "scope": "normalize_bird",
+    "first_line": 248,
+    "last_line": 253,
+    "source_sha256": "4adfe7ee57150fe167212ef2a003b9c009dbd263722903954c7db084b0cc03c7",
+    "code": "bbox = mask_bbox(cleaned)\nassert bbox is not None\nx1, y1, x2, y2 = _padded_bbox(bbox, cleaned.shape, config.bbox_padding)\ncrop_image = image_bgr[y1:y2, x1:x2].copy()\ncrop_mask = cleaned[y1:y2, x1:x2].copy()\nheight, width = crop_mask.shape"
+  },
+  {
+    "label": "3.10",
+    "key": "RESIZE",
+    "module": "app.preprocessing.core",
+    "scope": "normalize_bird",
+    "first_line": 254,
+    "last_line": 261,
+    "source_sha256": "4adfe7ee57150fe167212ef2a003b9c009dbd263722903954c7db084b0cc03c7",
+    "code": "scale = min(config.target_size / width, config.target_size / height)\nnew_width = max(1, min(config.target_size, round(width * scale)))\nnew_height = max(1, min(config.target_size, round(height * scale)))\ninterpolation = cv2.INTER_AREA if scale < 1.0 else cv2.INTER_CUBIC\nresized_image = cv2.resize(crop_image, (new_width, new_height), interpolation=interpolation)\nresized_mask = cv2.resize(\n    crop_mask.astype(np.uint8), (new_width, new_height), interpolation=cv2.INTER_NEAREST\n).astype(bool)"
+  },
+  {
+    "label": "3.11",
+    "key": "PAD",
+    "module": "app.preprocessing.core",
+    "scope": "normalize_bird",
+    "first_line": 263,
+    "last_line": 269,
+    "source_sha256": "4adfe7ee57150fe167212ef2a003b9c009dbd263722903954c7db084b0cc03c7",
+    "code": "canvas = np.zeros((config.target_size, config.target_size, 3), dtype=np.uint8)\ncanvas_mask = np.zeros((config.target_size, config.target_size), dtype=bool)\noffset_x = (config.target_size - new_width) // 2\noffset_y = (config.target_size - new_height) // 2\ncanvas[offset_y : offset_y + new_height, offset_x : offset_x + new_width] = resized_image\ncanvas_mask[offset_y : offset_y + new_height, offset_x : offset_x + new_width] = resized_mask\ncanvas[~canvas_mask] = 0"
+  },
+  {
+    "label": "3.12",
+    "key": "COLOR_CALL",
+    "module": "app.features.color",
+    "scope": "extract_color_features",
+    "first_line": 65,
+    "last_line": 66,
+    "source_sha256": "1eb819dfc30625bf406357f2d9ce2ef6bc4f66c0ccd26b6f631dcaf035071f2a",
+    "code": "hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)\nglobal_histogram = _joint_hsv_histogram(hsv, binary, JOINT_BINS)"
+  },
+  {
+    "label": "3.13",
+    "key": "HSV_HIST",
+    "module": "app.features.color",
+    "scope": "_joint_hsv_histogram",
+    "first_line": 34,
+    "last_line": 41,
+    "source_sha256": "1eb819dfc30625bf406357f2d9ce2ef6bc4f66c0ccd26b6f631dcaf035071f2a",
+    "code": "saturation_weights = 0.10 + 0.90 * pixels[:, 1].astype(np.float32) / 255.0\nhistogram, _ = np.histogramdd(\n    pixels.astype(np.float32),\n    bins=bins,\n    range=((0, 180), (0, 256), (0, 256)),\n    weights=saturation_weights,\n)\nhistogram = histogram.astype(np.float32)"
+  },
+  {
+    "label": "3.14",
+    "key": "HSV_SMOOTH",
+    "module": "app.features.color",
+    "scope": "_joint_hsv_histogram",
+    "first_line": 45,
+    "last_line": 54,
+    "source_sha256": "1eb819dfc30625bf406357f2d9ce2ef6bc4f66c0ccd26b6f631dcaf035071f2a",
+    "code": "histogram = (\n    0.50 * histogram\n    + 0.25 * np.roll(histogram, 1, axis=0)\n    + 0.25 * np.roll(histogram, -1, axis=0)\n)\nhistogram = histogram.ravel()\ntotal = float(histogram.sum())\nif total > 0:\n    histogram /= total\nreturn histogram"
+  },
+  {
+    "label": "3.15",
+    "key": "SPATIAL",
+    "module": "app.features.color",
+    "scope": "extract_color_features",
+    "first_line": 71,
+    "last_line": 81,
+    "source_sha256": "1eb819dfc30625bf406357f2d9ce2ef6bc4f66c0ccd26b6f631dcaf035071f2a",
+    "code": "boundaries = np.linspace(x1, x2, SPATIAL_REGIONS + 1, dtype=int)\nregions: list[np.ndarray] = []\nfor index in range(SPATIAL_REGIONS):\n    region_mask = np.zeros_like(binary)\n    region_mask[y1:y2, boundaries[index] : boundaries[index + 1]] = binary[\n        y1:y2, boundaries[index] : boundaries[index + 1]\n    ]\n    regions.append(\n        _joint_hsv_histogram(hsv, region_mask, SPATIAL_BINS, minimum_pixels=8)\n    )\nvector = np.concatenate((global_histogram, *regions)).astype(np.float32)"
+  },
+  {
+    "label": "3.16",
+    "key": "GLCM_QUANT",
+    "module": "app.features.texture",
+    "scope": "extract_texture_features",
+    "first_line": 113,
+    "last_line": 121,
+    "source_sha256": "5c0a2037bdc73252f2a902d826f83ba47261674afc75393476065c6cde38f258",
+    "code": "quantized = np.minimum(gray.astype(np.uint16) * GRAY_LEVELS // 256, GRAY_LEVELS - 1).astype(\n    np.uint8\n)\noffsets = ((0, 1), (-1, 1), (-1, 0), (-1, -1))\nper_angle = np.asarray(\n    [_glcm_properties(_masked_glcm(quantized, binary, dy, dx)) for dy, dx in offsets],\n    dtype=np.float64,\n)\nglcm = np.column_stack((per_angle.mean(axis=0), per_angle.std(axis=0))).ravel()"
+  },
+  {
+    "label": "3.17",
+    "key": "GLCM_PAIR",
+    "module": "app.features.texture",
+    "scope": "_masked_glcm",
+    "first_line": 50,
+    "last_line": 62,
+    "source_sha256": "5c0a2037bdc73252f2a902d826f83ba47261674afc75393476065c6cde38f258",
+    "code": "source = quantized[y0_start:y0_stop, x0_start:x0_stop]\ntarget = quantized[y0_start + dy : y0_stop + dy, x0_start + dx : x0_stop + dx]\nvalid = mask[y0_start:y0_stop, x0_start:x0_stop] & mask[\n    y0_start + dy : y0_stop + dy, x0_start + dx : x0_stop + dx\n]\nmatrix = np.zeros((levels, levels), dtype=np.float64)\nif np.any(valid):\n    np.add.at(matrix, (source[valid], target[valid]), 1.0)\n    np.add.at(matrix, (target[valid], source[valid]), 1.0)\ntotal = float(matrix.sum())\nif total > 0:\n    matrix /= total\nreturn matrix"
+  },
+  {
+    "label": "3.18",
+    "key": "GLCM_STATS",
+    "module": "app.features.texture",
+    "scope": "_glcm_properties",
+    "first_line": 68,
+    "last_line": 74,
+    "source_sha256": "5c0a2037bdc73252f2a902d826f83ba47261674afc75393476065c6cde38f258",
+    "code": "levels = matrix.shape[0]\ni, j = np.indices((levels, levels), dtype=np.float64)\ndelta = i - j\ncontrast = float(np.sum(matrix * delta**2))\nenergy = float(np.sqrt(np.sum(matrix**2)))\nhomogeneity = float(np.sum(matrix / (1.0 + delta**2)))\nmarginal_i = matrix.sum(axis=1)"
+  },
+  {
+    "label": "3.19",
+    "key": "GLCM_SPECIAL",
+    "module": "app.features.texture",
+    "scope": "_glcm_properties",
+    "first_line": 80,
+    "last_line": 88,
+    "source_sha256": "5c0a2037bdc73252f2a902d826f83ba47261674afc75393476065c6cde38f258",
+    "code": "denominator = std_i * std_j\ncorrelation = (\n    float(np.sum((i - mean_i) * (j - mean_j) * matrix) / denominator)\n    if denominator > 1e-12\n    else 1.0\n)\npositive = matrix[matrix > 0]\nentropy = float(-np.sum(positive * np.log2(positive + 1e-12)))\nreturn contrast, energy, homogeneity, correlation, entropy"
+  },
+  {
+    "label": "3.20",
+    "key": "GABOR_KERNEL",
+    "module": "app.features.gabor",
+    "scope": "_kernel",
+    "first_line": 22,
+    "last_line": 33,
+    "source_sha256": "66ec57375cd7745333667685ed80b76d2732533fbafe2edc29d6686ea082c878",
+    "code": "kernel = cv2.getGaborKernel(\n    (size, size),\n    sigma,\n    orientation,\n    wavelength,\n    gamma=0.5,\n    psi=0.0,\n    ktype=cv2.CV_32F,\n)\nkernel -= float(kernel.mean())\nkernel /= float(np.sqrt(np.sum(kernel * kernel)) + EPSILON)\nreturn kernel"
+  },
+  {
+    "label": "3.21",
+    "key": "GABOR_IMAGE",
+    "module": "app.features.gabor",
+    "scope": "extract_gabor_features",
+    "first_line": 50,
+    "last_line": 56,
+    "source_sha256": "66ec57375cd7745333667685ed80b76d2732533fbafe2edc29d6686ea082c878",
+    "code": "gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0\nforeground_mean = float(gray[binary].mean())\ngray[~binary] = foreground_mean\nresized = cv2.resize(gray, (GABOR_SIZE, GABOR_SIZE), interpolation=cv2.INTER_AREA)\nresized_mask = cv2.resize(\n    binary.astype(np.uint8), (GABOR_SIZE, GABOR_SIZE), interpolation=cv2.INTER_NEAREST\n)"
+  },
+  {
+    "label": "3.22",
+    "key": "GABOR_FILTER",
+    "module": "app.features.gabor",
+    "scope": "extract_gabor_features",
+    "first_line": 60,
+    "last_line": 70,
+    "source_sha256": "66ec57375cd7745333667685ed80b76d2732533fbafe2edc29d6686ea082c878",
+    "code": "erosion_radius = max(1, int(round(wavelength / 2.0)))\nsupport = cv2.getStructuringElement(\n    cv2.MORPH_ELLIPSE,\n    (erosion_radius * 2 + 1, erosion_radius * 2 + 1),\n)\nvalid = cv2.erode(resized_mask, support, iterations=1).astype(bool)\nif not np.any(valid):\n    valid = resized_mask.astype(bool)\nresponse = np.abs(cv2.filter2D(resized, cv2.CV_32F, kernel, borderType=cv2.BORDER_REFLECT))\nvalues = response[valid]\nstatistics.extend((float(values.mean()), float(values.std())))"
+  },
+  {
+    "label": "3.23",
+    "key": "SIL_PREP",
+    "module": "app.features.shape",
+    "scope": "_bbox_normalized_mask",
+    "first_line": 23,
+    "last_line": 30,
+    "source_sha256": "68aad835d2f63dc6bd2eea33791a27c7ffa61af5624af5e2584176273a874988",
+    "code": "x1, y1, x2, y2 = bbox\ncrop = binary[y1:y2, x1:x2]\nside = max(crop.shape)\ncanvas = np.zeros((side, side), dtype=np.uint8)\noffset_y = (side - crop.shape[0]) // 2\noffset_x = (side - crop.shape[1]) // 2\ncanvas[offset_y : offset_y + crop.shape[0], offset_x : offset_x + crop.shape[1]] = crop\nreturn cv2.resize(canvas, (size, size), interpolation=cv2.INTER_AREA) >= 0.5"
+  },
+  {
+    "label": "3.24",
+    "key": "SIL_GRID",
+    "module": "app.features.shape",
+    "scope": "_silhouette_grid",
+    "first_line": 33,
+    "last_line": 39,
+    "source_sha256": "68aad835d2f63dc6bd2eea33791a27c7ffa61af5624af5e2584176273a874988",
+    "code": "def _silhouette_grid(mask: np.ndarray) -> np.ndarray:\n    normalized = _bbox_normalized_mask(mask)\n    cells: list[float] = []\n    for rows in np.array_split(normalized, GRID_SIZE, axis=0):\n        for cell in np.array_split(rows, GRID_SIZE, axis=1):\n            cells.append(float(np.mean(cell)) if cell.size else 0.0)\n    return np.asarray(cells, dtype=np.float32)"
+  },
+  {
+    "label": "3.25",
+    "key": "HU",
+    "module": "app.features.hu",
+    "scope": "extract_hu_moments",
+    "first_line": 24,
+    "last_line": 28,
+    "source_sha256": "4ca08fb770770c441c4e69de4250fc9bb4214fdc4c9a8b9cc3724caf190b5198",
+    "code": "raw = cv2.HuMoments(cv2.moments(binary, binaryImage=True)).ravel()\nresult = np.zeros(HU_DIM, dtype=np.float32)\nnonzero = np.abs(raw) > 1e-30\nresult[nonzero] = -np.sign(raw[nonzero]) * np.log10(np.abs(raw[nonzero]))\nresult = np.nan_to_num(result, nan=0.0, posinf=30.0, neginf=-30.0)"
+  },
+  {
+    "label": "3.26",
+    "key": "HOG",
+    "module": "app.features.hog",
+    "scope": "extract_hog_features",
+    "first_line": 33,
+    "last_line": 44,
+    "source_sha256": "c9b83dcab8fc97a1143f56c61e699981884a99654e55132c7d6ac97024ee059a",
+    "code": "gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0\ngray[~binary] = 0.0\nresized = cv2.resize(gray, (HOG_SIZE, HOG_SIZE), interpolation=cv2.INTER_AREA)\nvector = hog(\n    resized,\n    orientations=HOG_BINS,\n    pixels_per_cell=(HOG_CELL_SIZE, HOG_CELL_SIZE),\n    cells_per_block=(HOG_BLOCK_CELLS, HOG_BLOCK_CELLS),\n    block_norm=\"L2-Hys\",\n    transform_sqrt=True,\n    feature_vector=True,\n).astype(np.float32)"
+  },
+  {
+    "label": "3.27",
+    "key": "PIPELINE",
+    "module": "app.pipeline",
+    "scope": "BirdCBIRPipeline.fit_dataset",
+    "first_line": 130,
+    "last_line": 132,
+    "source_sha256": "c3f9c3fa88961ef5c7cb92ed2da6cc84c1b4ec782d1287c9545bdc6fc7f76f38",
+    "code": "self.normalizers = FeatureNormalizers.fit(values)\nnormalized = [self.normalizers.transform(bundle) for bundle in values]\nself.distance_scaling = fit_distance_scaling(normalized, settings=self.settings)"
+  },
+  {
+    "label": "3.28",
+    "key": "FIT_GLCM",
+    "module": "app.features.normalization",
+    "scope": "FeatureNormalizers.fit",
+    "first_line": 28,
+    "last_line": 30,
+    "source_sha256": "8449b40cb10981c2d929ae32d8c25eb549c71252b9827306f9edf17d49bc8642",
+    "code": "glcm = StandardScaler().fit(\n    np.stack([bundle.texture[LBP_DIM:BASE_TEXTURE_DIM] for bundle in bundles])\n)"
+  },
+  {
+    "label": "3.29",
+    "key": "SCALE",
+    "module": "app.features.normalization",
+    "scope": "FeatureNormalizers.transform",
+    "first_line": 45,
+    "last_line": 49,
+    "source_sha256": "8449b40cb10981c2d929ae32d8c25eb549c71252b9827306f9edf17d49bc8642",
+    "code": "texture = bundle.texture.copy()\nshape = bundle.shape.copy()\ntexture[LBP_DIM:BASE_TEXTURE_DIM] = self.glcm.transform(\n    texture[LBP_DIM:BASE_TEXTURE_DIM].reshape(1, -1)\n)[0]"
+  },
+  {
+    "label": "3.30",
+    "key": "SCALE_HU",
+    "module": "app.features.normalization",
+    "scope": "FeatureNormalizers.transform",
+    "first_line": 53,
+    "last_line": 55,
+    "source_sha256": "8449b40cb10981c2d929ae32d8c25eb549c71252b9827306f9edf17d49bc8642",
+    "code": "shape[SILHOUETTE_DIM : SILHOUETTE_DIM + HU_DIM] = self.hu.transform(\n    shape[SILHOUETTE_DIM : SILHOUETTE_DIM + HU_DIM].reshape(1, -1)\n)[0]"
+  },
+  {
+    "label": "3.31",
+    "key": "SAVE_SCALERS",
+    "module": "app.features.normalization",
+    "scope": "FeatureNormalizers.save",
+    "first_line": 60,
+    "last_line": 62,
+    "source_sha256": "8449b40cb10981c2d929ae32d8c25eb549c71252b9827306f9edf17d49bc8642",
+    "code": "joblib.dump(self.glcm, directory / \"glcm_scaler.joblib\")\njoblib.dump(self.gabor, directory / \"gabor_scaler.joblib\")\njoblib.dump(self.hu, directory / \"hu_scaler.joblib\")"
+  },
+  {
+    "label": "3.32",
+    "key": "LOAD_ARTIFACTS",
+    "module": "app.pipeline",
+    "scope": "BirdCBIRPipeline.from_saved_artifacts",
+    "first_line": 91,
+    "last_line": 96,
+    "source_sha256": "c3f9c3fa88961ef5c7cb92ed2da6cc84c1b4ec782d1287c9545bdc6fc7f76f38",
+    "code": "return cls(\n    config,\n    segmenter=segmenter,\n    normalizers=FeatureNormalizers.load(config.scaler_dir),\n    distance_scaling=DistanceScaling.load(config.distance_stats_path),\n)"
+  },
+  {
+    "label": "3.33",
+    "key": "CONNECT",
+    "module": "app.database",
+    "scope": null,
+    "first_line": 21,
+    "last_line": 22,
+    "source_sha256": "e5d703dca271bfbe846bd4a955a8b16c66ffef17ab4973bf08d7ea730fd5da41",
+    "code": "engine = create_engine(settings.database_url, pool_pre_ping=True)\nSessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)"
+  },
+  {
+    "label": "3.34",
+    "key": "TABLES",
+    "module": "app.database",
+    "scope": "create_tables",
+    "first_line": 35,
+    "last_line": 37,
+    "source_sha256": "e5d703dca271bfbe846bd4a955a8b16c66ffef17ab4973bf08d7ea730fd5da41",
+    "code": "from app.models import ImageFeature, ImageRecord  # noqa: F401\n\nBase.metadata.create_all(bind=engine)"
+  },
+  {
+    "label": "3.35",
+    "key": "INSERT",
+    "module": "app.datasets.incremental",
+    "scope": "commit_prepared",
+    "first_line": 272,
+    "last_line": 279,
+    "source_sha256": "24971c1d4fec253c5b6ca037e99b56dc19ed5b229a65a2a76143fb58fcdc1390",
+    "code": "record = ImageRecord(file_path=row['source'],file_name=Path(row['source']).name,\n    processed_path=row['processed_path'],species=row['folder_code'],\n    width=int(row['original_width']),height=int(row['original_height']))\nrecord.feature = ImageFeature(feature_version=config.feature_version,\n    color_vector=arrays['color'][index].astype(float).tolist(),\n    texture_vector=arrays['texture'][index].astype(float).tolist(),\n    shape_vector=arrays['shape'][index].astype(float).tolist())\nsession.add(record)"
+  },
+  {
+    "label": "3.36",
+    "key": "VALIDATE",
+    "module": "app.features.extractor",
+    "scope": "FeatureBundle.validate",
+    "first_line": 28,
+    "last_line": 34,
+    "source_sha256": "529ed8b2d0546d455498a55656a7204829431e8c82427bdf4cb173927fb01135",
+    "code": "expected = ((self.color, COLOR_DIM), (self.texture, TEXTURE_DIM), (self.shape, SHAPE_DIM))\nfor vector, dimension in expected:\n    if vector.shape != (dimension,):\n        raise AssertionError(f\"Expected ({dimension},), got {vector.shape}\")\n    if not np.all(np.isfinite(vector)):\n        raise ValueError(\"Feature vector contains NaN or infinity\")\nreturn self"
+  },
+  {
+    "label": "3.37",
+    "key": "FLUSH",
+    "module": "app.datasets.incremental",
+    "scope": "commit_prepared",
+    "first_line": 281,
+    "last_line": 282,
+    "source_sha256": "24971c1d4fec253c5b6ca037e99b56dc19ed5b229a65a2a76143fb58fcdc1390",
+    "code": "session.flush()\nactual = read_records(session)"
+  },
+  {
+    "label": "3.38",
+    "key": "COMMIT",
+    "module": "app.datasets.incremental",
+    "scope": "commit_prepared",
+    "first_line": 288,
+    "last_line": 288,
+    "source_sha256": "24971c1d4fec253c5b6ca037e99b56dc19ed5b229a65a2a76143fb58fcdc1390",
+    "code": "session.commit()"
+  },
+  {
+    "label": "3.39",
+    "key": "ROLLBACK",
+    "module": "app.datasets.incremental",
+    "scope": "commit_prepared",
+    "first_line": 290,
+    "last_line": 291,
+    "source_sha256": "24971c1d4fec253c5b6ca037e99b56dc19ed5b229a65a2a76143fb58fcdc1390",
+    "code": "session.rollback()\nraise"
+  },
+  {
+    "label": "3.40",
+    "key": "READ",
+    "module": "app.retrieval.search",
+    "scope": "search_similar_images",
+    "first_line": 74,
+    "last_line": 79,
+    "source_sha256": "d16ae0c8b409ccbb3ef2b8c37e3dadf736521819a45963fe0bb94915cf828e88",
+    "code": "records = session.scalars(\n    select(ImageRecord)\n    .options(joinedload(ImageRecord.feature))\n    .join(ImageFeature)\n    .where(ImageFeature.feature_version == config.feature_version)\n).all()"
+  },
+  {
+    "label": "3.41",
+    "key": "VECTOR_READ",
+    "module": "app.retrieval.search",
+    "scope": "search_similar_images",
+    "first_line": 86,
+    "last_line": 90,
+    "source_sha256": "d16ae0c8b409ccbb3ef2b8c37e3dadf736521819a45963fe0bb94915cf828e88",
+    "code": "FeatureBundle(\n    np.asarray(feature.color_vector, dtype=np.float32),\n    np.asarray(feature.texture_vector, dtype=np.float32),\n    np.asarray(feature.shape_vector, dtype=np.float32),\n).validate()"
+  },
+  {
+    "label": "4.1",
+    "key": "CHI",
+    "module": "app.retrieval.similarity",
+    "scope": "chi_square_distance",
+    "first_line": 22,
+    "last_line": 25,
+    "source_sha256": "1832e20f8977bf73b4ab68fa40346ceb47bf2bbe329355b6b8e0efabee64e331",
+    "code": "def chi_square_distance(first: np.ndarray, second: np.ndarray) -> float:\n    first = np.asarray(first, dtype=np.float64)\n    second = np.asarray(second, dtype=np.float64)\n    return float(0.5 * np.sum((first - second) ** 2 / (first + second + EPSILON)))"
+  },
+  {
+    "label": "4.2",
+    "key": "EUCLIDEAN",
+    "module": "app.retrieval.similarity",
+    "scope": "euclidean_distance",
+    "first_line": 28,
+    "last_line": 29,
+    "source_sha256": "1832e20f8977bf73b4ab68fa40346ceb47bf2bbe329355b6b8e0efabee64e331",
+    "code": "def euclidean_distance(first: np.ndarray, second: np.ndarray) -> float:\n    return float(np.linalg.norm(np.asarray(first, dtype=np.float64) - np.asarray(second, dtype=np.float64)))"
+  },
+  {
+    "label": "4.3",
+    "key": "GROUP_COLOR",
+    "module": "app.retrieval.similarity",
+    "scope": "component_distances",
+    "first_line": 111,
+    "last_line": 111,
+    "source_sha256": "1832e20f8977bf73b4ab68fa40346ceb47bf2bbe329355b6b8e0efabee64e331",
+    "code": "color = config.color_joint_weight * joint_color + config.color_spatial_weight * spatial_color"
+  },
+  {
+    "label": "4.4",
+    "key": "P95",
+    "module": "app.retrieval.similarity",
+    "scope": "DistanceRange.normalize",
+    "first_line": 55,
+    "last_line": 55,
+    "source_sha256": "1832e20f8977bf73b4ab68fa40346ceb47bf2bbe329355b6b8e0efabee64e331",
+    "code": "return float(np.clip(value / (self.p95 + EPSILON), 0.0, 1.0))"
+  },
+  {
+    "label": "4.5",
+    "key": "WEIGHTS",
+    "module": "app.retrieval.similarity",
+    "scope": "effective_weights",
+    "first_line": 149,
+    "last_line": 158,
+    "source_sha256": "1832e20f8977bf73b4ab68fa40346ceb47bf2bbe329355b6b8e0efabee64e331",
+    "code": "weights = np.asarray(\n    [config.weight_color, config.weight_texture, config.weight_shape * np.clip(mask_quality, 0.0, 1.0)],\n    dtype=np.float64,\n)\ntotal = float(weights.sum())\nif total <= EPSILON:\n    weights[:] = 1.0 / 3.0\nelse:\n    weights /= total\nreturn {\"color\": float(weights[0]), \"texture\": float(weights[1]), \"shape\": float(weights[2])}"
+  },
+  {
+    "label": "4.6",
+    "key": "SCORE",
+    "module": "app.retrieval.similarity",
+    "scope": "similarities",
+    "first_line": 166,
+    "last_line": 177,
+    "source_sha256": "1832e20f8977bf73b4ab68fa40346ceb47bf2bbe329355b6b8e0efabee64e331",
+    "code": "normalized = scaling.normalize(distances)\nfinal_distance = (\n    weights[\"color\"] * normalized.color\n    + weights[\"texture\"] * normalized.texture\n    + weights[\"shape\"] * normalized.shape\n)\nreturn (\n    float(np.clip(1.0 - final_distance, 0.0, 1.0)),\n    float(np.clip(1.0 - normalized.color, 0.0, 1.0)),\n    float(np.clip(1.0 - normalized.texture, 0.0, 1.0)),\n    float(np.clip(1.0 - normalized.shape, 0.0, 1.0)),\n)"
+  },
+  {
+    "label": "4.7",
+    "key": "DISTANCE_CALL",
+    "module": "app.pipeline",
+    "scope": "BirdCBIRPipeline.rank",
+    "first_line": 163,
+    "last_line": 167,
+    "source_sha256": "c3f9c3fa88961ef5c7cb92ed2da6cc84c1b4ec782d1287c9545bdc6fc7f76f38",
+    "code": "score = similarities(\n    component_distances(query, candidate, self.settings),\n    self.distance_scaling,\n    weights,\n)"
+  },
+  {
+    "label": "4.8",
+    "key": "TOP5",
+    "module": "app.pipeline",
+    "scope": "BirdCBIRPipeline.rank",
+    "first_line": 177,
+    "last_line": 178,
+    "source_sha256": "c3f9c3fa88961ef5c7cb92ed2da6cc84c1b4ec782d1287c9545bdc6fc7f76f38",
+    "code": "ranked.sort(key=lambda item: item.similarity, reverse=True)\nreturn ranked[: min(top_k, len(ranked))]"
+  }
+]

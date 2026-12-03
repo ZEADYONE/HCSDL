@@ -1,0 +1,7 @@
+{
+  "status": "not_completed",
+  "scope": "Report-owned DOCX only; original user Word was never opened through COM",
+  "reason": "Microsoft Word automation did not complete the open/repaginate/export sequence within the diagnostic window.",
+  "cleanup": "Stopped only the Word instance and PowerShell helper created for this report after checking process identity/start time; report DOCX was opened read-only and was not saved by Word.",
+  "claim_limit": "Native editable OMML and ZIP/XML are validated; full printed-page layout has not been validated. No PDF is claimed."
+}

@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "original_equation_mapping": 59,
+  "new_formulas": 26,
+  "csv_features": 3537,
+  "dimensions": {
+    "gabor": 36,
+    "glcm": 10,
+    "global_hsv": 288,
+    "hog": 2916,
+    "hu": 7,
+    "silhouette": 64,
+    "spatial_hsv": 216
+  },
+  "figures_in_report": 12,
+  "pytest_tests": 82,
+  "top5_ids": [
+    478,
+    487,
+    493,
+    483,
+    1049
+  ],
+  "production_unchanged": true,
+  "sensitive_connection_strings_found": [],
+  "files": {
+    "BAO_CAO_CHUONG_3_4.md": {
+      "bytes": 90295,
+      "sha256": "f88e1d752df34c041179e8d868e175039e16883bf206f57afb8272f2ab0a4620"
+    },
+    "BAO_CAO_CHUONG_3_4.docx": {
+      "bytes": 1736952,
+      "sha256": "486a9b25faaee57923a21414f670ed5f3b34e88b69fa9d258b244d780f61d88b"
+    },
+    "MAPPING_REPORT_CODE.md": {
+      "bytes": 94828,
+      "sha256": "dd85768ae53678aa04d30bd8e0b3a7ccde3a5543200366173ad71383ae753c11"
+    },
+    "QUERY_TRACE.json": {
+      "bytes": 187865,
+      "sha256": "c194726df8a5db716e536c12615101ca27fd77039dbbdd6590a0aff07716f0b6"
+    },
+    "QUERY_FEATURES.csv": {
+      "bytes": 320288,
+      "sha256": "b991270362f9427a204980d8826a47c87a6dce299554d1e038287cc5e0bf780c"
+    },
+    "TOP5_DISTANCE_BREAKDOWN.csv": {
+      "bytes": 2873,
+      "sha256": "c05dbad7e9ff7078b22abe9b2eda9d2b997fd46842e3cabe7aded13923be75eb"
+    },
+    "AUDIT_FINDINGS.md": {
+      "bytes": 9510,
+      "sha256": "52d2307c7bebfc214eca83cc3b96b83be4e9002fbb48a35a86fe5687db2407ee"
+    }
+  }
+}

@@ -73,4 +73,11 @@ def main():
         database_unchanged=True,chapters_1_2_not_edited_by_this_workflow=True,docx_sha256=sha(OUT/(BASE+'.docx')),pdf_sha256=sha(OUT/(BASE+'.pdf')))
     (EV/'final_validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False,indent=2))
-if __name__=='__main__':main()
+if __name__=='__main__':
+    # The original assertions above document the old 39-excerpt edition.
+    # Dispatch by edition without running an evaluation or overwriting original evidence.
+    if 'BAO_CAO_CHUONG_3_4_HOAN_CHINH' in sys.argv or '_kiem_tra_bao_cao_33_loai' in sys.argv:
+        from validate_species_report import main as validate_current_edition
+    else:
+        from validate_edit_only import main as validate_current_edition
+    validate_current_edition()

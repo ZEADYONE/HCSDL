@@ -1,6 +1,7 @@
+param([string]$OutputBase='BAO_CAO_CHUONG_3_4_KHAC_PHUC',[string]$CheckDir='_kiem_tra_sau_sua')
 $ErrorActionPreference='Stop'
 $reportRoot='D:\PROJECT\BIRD_CBIR_CLEAN\reports\chuong_3_4_khac_phuc_20261203'
-$documentPath=Join-Path $reportRoot 'BAO_CAO_CHUONG_3_4_KHAC_PHUC.docx'
+$documentPath=Join-Path $reportRoot ($OutputBase+'.docx')
 $pdfPath=[IO.Path]::ChangeExtension($documentPath,'.pdf')
 $logPath=[IO.Path]::ChangeExtension($documentPath,'.word-log.txt')
 function Log-Stage([string]$message) { Add-Content -LiteralPath $logPath -Encoding utf8 -Value ((Get-Date -Format o)+' '+$message) }
@@ -42,7 +43,9 @@ try {
     $wordDoc.Save()
     $wordDoc.ExportAsFixedFormat($pdfPath,17)
     $summary=[ordered]@{docx=$documentPath;pdf=$pdfPath;pages=$wordDoc.ComputeStatistics(2);equations=$wordDoc.OMaths.Count;tables=$wordDoc.Tables.Count;indexes=$indexes;page_history=$pageHistory;owned_word_pid=$ownedWordId;existing_user_word_ids=$existingWordIds}
-    $summary | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $reportRoot 'evidence\word_layout.json') -Encoding utf8
+    $checksPath=Join-Path $reportRoot $CheckDir
+    if (-not (Test-Path -LiteralPath $checksPath)) { New-Item -ItemType Directory -Path $checksPath | Out-Null }
+    $summary | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $checksPath 'word_layout.json') -Encoding utf8
     Log-Stage 'Saved populated indexes and exported PDF'
     [ordered]@{pages=$summary.pages;equations=$summary.equations;tables=$summary.tables;index_count=$indexes.Count;page_history=$pageHistory} | ConvertTo-Json
 }

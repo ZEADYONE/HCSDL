@@ -13,6 +13,8 @@ from docx.enum.table import WD_TABLE_ALIGNMENT,WD_CELL_VERTICAL_ALIGNMENT
 from lxml import etree as X
 from PIL import Image
 BASE='BAO_CAO_CHUONG_3_4_KHAC_PHUC';W=e.W;M=e.M
+DEST_BASE=sys.argv[sys.argv.index('--output-base')+1] if '--output-base' in sys.argv else BASE
+CHECK_DIR=sys.argv[sys.argv.index('--check-dir')+1] if '--check-dir' in sys.argv else '_kiem_tra_sau_sua'
 original_write=e.write_text
 
 def write_text(p,txt,bold=False):
@@ -23,6 +25,13 @@ def write_text(p,txt,bold=False):
         else:original_write(p,fragment,bold)
 
 e.write_text=write_text
+original_pformat=e.pformat
+def compact_pformat(p,kind='body'):
+    original_pformat(p,kind)
+    if kind=='body':
+        p.paragraph_format.line_spacing=1.15
+        p.paragraph_format.space_after=Pt(4)
+e.pformat=compact_pformat
 
 def add_code(d,lines):
     t=d.add_table(rows=1,cols=1);t.alignment=WD_TABLE_ALIGNMENT.CENTER;t.autofit=False;t.columns[0].width=Cm(16.5)
@@ -39,9 +48,10 @@ def add_code(d,lines):
 def add_table(d,rows):
     t=e.add_data_table(d,rows)
     if len(rows[0])==5 and rows[0][1]=='Q1 thô':widths=[1.2,3.8,3.8,3.8,3.9]
-    elif len(rows[0])==6 and rows[0][0]=='Nhãn nguồn':widths=[6.0,1.1,2.3,2.5,2.3,2.3]
+    elif len(rows[0])==6 and rows[0][0] in {'Nhãn nguồn','Loài'}:widths=[6.0,1.1,2.3,2.5,2.3,2.3]
     elif len(rows[0])==6 and rows[0][0]=='Cấu hình':widths=[4.0,1.4,2.7,2.8,2.8,2.8]
-    elif len(rows[0])==6 and rows[0][0]=='Cohort truy vấn':widths=[4.5,1.4,2.6,2.8,2.6,2.6]
+    elif len(rows[0])==6 and rows[0][0] in {'Cohort truy vấn','Tập truy vấn'}:widths=[4.5,1.4,2.6,2.8,2.6,2.6]
+    elif len(rows[0])==4 and rows[0][0]=='Số công thức':widths=[2.1,4.1,5.1,5.2]
     elif len(rows[0])==6 and rows[0][0]=='Khoảng cách':widths=[4.0,2.5,2.5,2.5,2.5,2.5]
     elif len(rows[0])==5 and rows[0][0]=='Nhóm':widths=[1.5,7,1.3,3.3,3.4]
     elif len(rows[0])==3 and rows[0][0]=='Phạm vi':widths=[7,3.5,6]
@@ -161,7 +171,7 @@ def main():
         i+=1
     expected=json.loads((OUT/'evidence/composition.json').read_text(encoding='utf-8'))
     assert counts['equations']==expected['equations'] and counts['code_blocks']==expected['code_blocks'] and counts['figures']==expected['figures'] and counts['data_tables']==expected['tables'],counts
-    dest=OUT/(BASE+'.docx');d.save(dest)
+    dest=OUT/(DEST_BASE+'.docx');d.save(dest)
     with zipfile.ZipFile(dest) as z:
         assert z.testzip() is None
         root=X.fromstring(z.read('word/document.xml'));ns={'w':W,'m':M}
@@ -169,7 +179,8 @@ def main():
         assert {n.get('{'+W+'}val') for n in root.findall('.//w:sz',ns)}=={'26'}
         assert not root.findall('.//w:shd',ns)
     audit=dict(font='Times New Roman',size_pt=13,equation_font='Cambria Math',a4=True,body_justified=True,counts=counts,equation_layout=equation_rows,render_status='Pending real Microsoft Word/PDF inspection')
-    (OUT/'evidence/docx_validation.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding='utf-8')
+    checks=OUT/CHECK_DIR;checks.mkdir(exist_ok=True)
+    (checks/'docx_validation.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(dict(file=str(dest),counts=counts),ensure_ascii=False))
 
 if __name__=='__main__':main()

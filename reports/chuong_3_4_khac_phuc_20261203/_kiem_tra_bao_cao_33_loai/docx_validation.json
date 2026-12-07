@@ -1,0 +1,189 @@
+{
+  "font": "Times New Roman",
+  "size_pt": 13,
+  "equation_font": "Cambria Math",
+  "a4": true,
+  "body_justified": true,
+  "counts": {
+    "equations": 26,
+    "code_blocks": 6,
+    "data_tables": 46,
+    "figures": 21
+  },
+  "equation_layout": [
+    {
+      "label": "3.1",
+      "rows": [
+        "j^*=\\operatorname{argmax}_j\\left[c_j\\sqrt{\\max\\left(\\frac{A_j}{HW},10^{-8}\\right)}\\right]"
+      ]
+    },
+    {
+      "label": "3.2",
+      "rows": [
+        "q=0.45q_A+0.25q_B+0.20q_C+0.10q_E"
+      ]
+    },
+    {
+      "label": "3.3",
+      "rows": [
+        "q_A=\\min\\left(1,\\frac{\\rho}{2\\cdot0.01}\\right),\\quad q_B=\\min\\left(1,\\frac{b}{2\\cdot8}\\right)",
+        "q_C=\\begin{cases}1,&n=1,\\\\\\max(0.25,1/\\max(1,n)),&n\\ne1.\\end{cases}"
+      ]
+    },
+    {
+      "label": "3.4",
+      "rows": [
+        "s=\\min(T/w,T/h),\\quad w^\\prime=\\operatorname{round}(sw),\\quad h^\\prime=\\operatorname{round}(sh)"
+      ]
+    },
+    {
+      "label": "3.5",
+      "rows": [
+        "\\mu_j=\\frac1N\\sum_{n=1}^Nx_{nj},\\quad v_j=\\frac1N\\sum_{n=1}^N(x_{nj}-\\mu_j)^2,\\quad z_j=\\frac{x_j-\\mu_j}{s_j}"
+      ]
+    },
+    {
+      "label": "3.6",
+      "rows": [
+        "3537\\cdot4=14148\\;\\mathrm{byte/ảnh}",
+        "1402\\cdot14148=19835496\\;\\mathrm{byte}"
+      ]
+    },
+    {
+      "label": "4.1",
+      "rows": [
+        "d_{\\chi^2}(a,b)=\\frac12\\sum_i\\frac{(a_i-b_i)^2}{a_i+b_i+\\epsilon},\\quad\\epsilon=10^{-10}"
+      ]
+    },
+    {
+      "label": "4.2",
+      "rows": [
+        "d_2(a,b)=\\sqrt{\\sum_{i=1}^d(a_i-b_i)^2}"
+      ]
+    },
+    {
+      "label": "4.3",
+      "rows": [
+        "d_C=0.90d_{Global}+0.10\\frac{d_{Spatial,0}+d_{Spatial,1}+d_{Spatial,2}}3"
+      ]
+    },
+    {
+      "label": "4.4",
+      "rows": [
+        "d_T=0.20d_{GLCM}+0.80d_{Gabor}"
+      ]
+    },
+    {
+      "label": "4.5",
+      "rows": [
+        "d_S=0.72d_{Silhouette}+0.10d_{Hu}+0.18d_{HOG}"
+      ]
+    },
+    {
+      "label": "4.6",
+      "rows": [
+        "\\widehat d_g=\\operatorname{clip}\\left(\\frac{d_g}{p95_g+\\epsilon},0,1\\right),\\quad g\\in\\{C,T,S\\}"
+      ]
+    },
+    {
+      "label": "4.7",
+      "rows": [
+        "(W_C,W_T,W_S)=\\frac{(0.40,0.30,0.30q)}{0.70+0.30q}"
+      ]
+    },
+    {
+      "label": "4.8",
+      "rows": [
+        "D=W_C\\widehat d_C+W_T\\widehat d_T+W_S\\widehat d_S,\\quad S=\\operatorname{clip}(1-D,0,1)"
+      ]
+    },
+    {
+      "label": "4.9",
+      "rows": [
+        "S_g=\\operatorname{clip}(1-\\widehat d_g,0,1)"
+      ]
+    },
+    {
+      "label": "4.10",
+      "rows": [
+        "A_G=(0.1891150)^2+(0.4546379)^2+(-0.4292425)^2+(-1.3663704)^2",
+        "+(-0.1851468)^2+(-0.8825381)^2+(0.2581898)^2+(0.4674609)^2",
+        "+(0.6738310)^2+(-0.1942413)^2",
+        "A_G=3.8837897487",
+        "d_{GLCM}=\\sqrt{A_G}=\\sqrt{3.8837897487}=1.970733302"
+      ]
+    },
+    {
+      "label": "4.11",
+      "rows": [
+        "A_H=(-0.0435786)^2+(-0.2866560)^2+(1.0106125)^2+(0.5900402)^2",
+        "+(0.1475542)^2+(0.0639636)^2+(0.1555835)^2",
+        "A_H=1.5036256105",
+        "d_{HU}=\\sqrt{A_H}=\\sqrt{1.5036256105}=1.226224127"
+      ]
+    },
+    {
+      "label": "4.12",
+      "rows": [
+        "t_{22}=\\frac12\\frac{(0.028972326-0.003253266)^2}{0.028972326+0.003253266+10^{-10}}=0.010263117",
+        "d_{Global}=\\sum_{i=0}^{287}t_i=0.109904166"
+      ]
+    },
+    {
+      "label": "4.13",
+      "rows": [
+        "d_{Spatial}=\\frac{0.041058897+0.222154376+0.382331586}3=0.215181620"
+      ]
+    },
+    {
+      "label": "4.14",
+      "rows": [
+        "d_C=0.90\\cdot0.109904166+0.10\\cdot0.215181620=0.120431912",
+        "d_T=0.20\\cdot1.970733302+0.80\\cdot2.237397700=2.184064820",
+        "d_S=0.72\\cdot1.451223134+0.10\\cdot1.226224127",
+        "+0.18\\cdot6.191738329=2.282015968"
+      ]
+    },
+    {
+      "label": "4.15",
+      "rows": [
+        "\\widehat d_{C}=\\frac{0.120431912}{0.914378307+10^{-10}}=0.131709065",
+        "\\widehat d_{T}=\\frac{2.184064820}{11.478437055+10^{-10}}=0.190275454",
+        "\\widehat d_{S}=\\frac{2.282015968}{4.956060974+10^{-10}}=0.460449534"
+      ]
+    },
+    {
+      "label": "4.16",
+      "rows": [
+        "q\\approx1,\\quad (W_C,W_T,W_S)=\\frac{(0.40,0.30,0.30\\cdot1)}{0.70+0.30\\cdot1}=(0.40,0.30,0.30)"
+      ]
+    },
+    {
+      "label": "4.17",
+      "rows": [
+        "D=0.40\\cdot0.131709065+0.30\\cdot0.190275454",
+        "+0.30\\cdot0.460449534=0.247901122",
+        "S=1-0.247901122=0.752098878\\approx75.21\\%"
+      ]
+    },
+    {
+      "label": "4.18",
+      "rows": [
+        "P@5(q)=\\frac{1}{5}\\sum_{k=1}^{5}rel_k"
+      ]
+    },
+    {
+      "label": "4.19",
+      "rows": [
+        "AP@5(q)=\\frac{\\sum_{k=1}^{5}P@k(q)\\,rel_k}{\\min(R_q,5)}"
+      ]
+    },
+    {
+      "label": "4.20",
+      "rows": [
+        "mAP@5=\\frac{1}{|Q_{valid}|}\\sum_{q\\in Q_{valid}}AP@5(q)"
+      ]
+    }
+  ],
+  "render_status": "Pending real Microsoft Word/PDF inspection"
+}

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from sqlalchemy import distinct, func, select, text
@@ -16,7 +17,10 @@ from app.models import ImageFeature, ImageRecord
 from app.schemas.search import SearchResponse
 from app.features.color import COLOR_DIM
 from app.features.extractor import SHAPE_DIM, TEXTURE_DIM
+from app.features.normalization import FeatureNormalizers
+from app.retrieval.explanation import DESCRIPTORS
 from app.retrieval.search import search_similar_images
+from app.schemas.image import ImageDetails, ImageVector
 
 
 router = APIRouter(prefix="/api", tags=["api"])
@@ -63,6 +67,59 @@ def image_file(image_id: int, session: Session = Depends(get_db)) -> FileRespons
     if not path.is_file():
         raise HTTPException(status_code=404, detail="Processed image file is missing")
     return FileResponse(path, media_type="image/png")
+
+
+@router.get("/images/{image_id}/details", response_model=ImageDetails)
+def image_details(image_id: int, session: Session = Depends(get_db)) -> ImageDetails:
+    record = session.get(ImageRecord, image_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail="Image not found")
+    version = session.scalar(
+        select(ImageFeature.feature_version).where(ImageFeature.image_id == image_id)
+    )
+    return ImageDetails(
+        id=record.id, file_name=record.file_name, species=record.species,
+        width=record.width, height=record.height, created_at=record.created_at,
+        feature_version=version, image_url=f"/api/images/{image_id}",
+    )
+
+
+@router.get("/images/{image_id}/vectors/{key}", response_model=ImageVector)
+def image_vector(image_id: int, key: str, session: Session = Depends(get_db)) -> ImageVector:
+    offsets = {"color": 0, "texture": 0, "shape": 0}
+    for descriptor_key, _, group, dimensions, _ in DESCRIPTORS:
+        offset = offsets[group]
+        if descriptor_key == key:
+            break
+        offsets[group] += dimensions
+    else:
+        raise HTTPException(status_code=404, detail="Descriptor not found")
+
+    settings = get_settings()
+    column = getattr(ImageFeature, f"{group}_vector")
+    # PostgreSQL arrays start at 1 and include the final index of a slice.
+    stored = session.scalar(
+        select(column[offset + 1 : offset + dimensions]).where(
+            ImageFeature.image_id == image_id,
+            ImageFeature.feature_version == settings.feature_version,
+        )
+    )
+    if stored is None:
+        raise HTTPException(status_code=404, detail="Vector not found")
+
+    before_scaling = None
+    scaled = key in {"glcm", "gabor", "hu"}
+    if scaled:
+        try:
+            normalizers = FeatureNormalizers.load(settings.scaler_dir)
+        except FileNotFoundError:
+            pass
+        else:
+            scaler = getattr(normalizers, key)
+            before_scaling = scaler.inverse_transform(
+                np.asarray([stored], dtype=np.float64)
+            )[0].tolist()
+    return ImageVector(stored=stored, scaled=scaled, before_scaling=before_scaling)
 
 
 @router.get("/health")

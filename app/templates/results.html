@@ -1,3 +1,12 @@
+{% set query_views = [
+  ('Ảnh gốc', search.query_original_url),
+  ('Sau tiền xử lý', search.query_processed_url),
+  ('Mặt nạ tách nền', search.query_mask_url)
+] %}
+{% set groups = [('color', 'Màu sắc'), ('texture', 'Kết cấu'), ('shape', 'Hình dạng')] %}
+{% macro close_button() %}
+<form method="dialog"><button class="button" autofocus>Đóng</button></form>
+{% endmacro %}
 <!doctype html>
 <html lang="vi">
 <head>
@@ -5,90 +14,229 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kết quả · Bird Image Retrieval</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/css/style.css?v=feature-comparison-1">
+  <link rel="stylesheet" href="/static/css/style.css?v=vector-palette-1">
+  <script id="vector-layouts" type="application/json">{{ vector_layouts|tojson }}</script>
+  <script src="/static/js/vector-meaning.js?v=4" defer></script>
+  <script src="/static/js/app.js?v=vector-palette-1" defer></script>
 </head>
 <body>
   <main class="shell results-page">
-    <nav><a href="/">← Truy vấn ảnh khác</a><span>Bird Image Retrieval</span></nav>
+    <nav class="results-nav">
+      <a href="/">← Tìm ảnh khác</a>
+      <span>Bird Image Retrieval</span>
+    </nav>
     <header class="result-header">
-      <div>
-        <p class="eyebrow">SEARCH RESULTS</p>
-        <h1>Những ảnh tương tự nhất</h1>
-      </div>
-      <div class="quality"><span>Mask quality</span><strong>{{ '%.0f'|format(search.mask_quality * 100) }}%</strong></div>
+      <h1>Những ảnh tương tự nhất</h1>
+      <span>{{ search.results|length }} ảnh</span>
     </header>
 
-    <section class="query-strip">
-      <figure><img src="{{ search.query_original_url }}" alt="Ảnh gốc"><figcaption>Ảnh gốc</figcaption></figure>
-      <figure><img src="{{ search.query_processed_url }}" alt="Ảnh sau xử lý"><figcaption>Sau tiền xử lý</figcaption></figure>
-      <figure><img src="{{ search.query_mask_url }}" alt="Mask"><figcaption>Binary mask</figcaption></figure>
-      {% if search.debug %}
-      <div class="debug-box"><b>Effective weights</b><span>Color {{ '%.2f'|format(search.debug.effective_weights.color) }}</span><span>Texture {{ '%.2f'|format(search.debug.effective_weights.texture) }}</span><span>Shape {{ '%.2f'|format(search.debug.effective_weights.shape) }}</span></div>
-      {% endif %}
+    <section class="query-strip" aria-label="Ảnh truy vấn">
+      <div class="query-figures">
+        {% for caption, url in query_views %}
+        <figure><img src="{{ url }}" alt="{{ caption }}"><figcaption>{{ caption }}</figcaption></figure>
+        {% endfor %}
+      </div>
+      <button class="button" type="button" data-dialog="query-dialog"
+              aria-haspopup="dialog" aria-controls="query-dialog">Xem tiền xử lý</button>
     </section>
 
-    {% if search.feature_comparison_reference %}
-    <aside class="comparison-help">
-      <p>Mở <b>So sánh 7 đặc trưng</b> dưới mỗi kết quả để xem độ tương đồng với ảnh truy vấn.</p>
-      <details>
-        <summary>Cách đọc phần trăm tương đồng</summary>
-        <p>Mỗi bộ được chuẩn hóa riêng: S = 100 × [1 − clip(d / (p95 + ε), 0, 1)].
-          p95 được tính từ {{ search.feature_comparison_reference.sampled_pairs }} cặp trong
-          {{ search.feature_comparison_reference.gallery_size }} ảnh gallery, không dùng ảnh truy vấn để ước lượng.</p>
-        <p>Đây là điểm khoảng cách tương đối, không phải xác suất cùng loài hay phần trăm pixel giống nhau.
-          Các điểm riêng chỉ để giải thích; không lấy trung bình các phần trăm này để tính Overall.
-          Overall và ba nhóm vẫn dùng trọng số, p95 nhóm và chất lượng mask như trước.</p>
-        <p>0% nghĩa là khoảng cách đã chạm hoặc vượt p95, không khẳng định hai ảnh hoàn toàn không giống.
-          Dấu — nghĩa là chưa đủ dữ liệu hoặc độ phân tán để chuẩn hóa bộ đó.</p>
-      </details>
-    </aside>
-    {% endif %}
-
-    <section class="result-grid">
+    <section class="result-grid" aria-label="Ảnh tương tự">
       {% for item in search.results %}
       <article class="result-card">
-        <div class="rank">#{{ loop.index }}</div>
-        <img src="{{ item.image_url }}" alt="{{ item.file_name }}" loading="lazy">
+        <div class="result-image">
+          <img src="{{ item.image_url }}" alt="{{ item.species or item.file_name }}" {% if loop.index > 3 %}loading="lazy"{% endif %}>
+          <span class="rank" aria-label="Hạng {{ loop.index }}">#{{ loop.index }}</span>
+        </div>
         <div class="card-body">
-          <p class="species">{{ item.species or 'Không có nhãn' }}</p>
-          <h2 title="{{ item.file_name }}">{{ item.file_name }}</h2>
-          <div class="overall"><span>Overall</span><strong>{{ '%.1f'|format(item.similarity * 100) }}%</strong></div>
-          <div class="score"><span>Color</span><progress max="1" value="{{ item.color_similarity }}"></progress><b>{{ '%.1f'|format(item.color_similarity * 100) }}%</b></div>
-          <div class="score"><span>Texture</span><progress max="1" value="{{ item.texture_similarity }}"></progress><b>{{ '%.1f'|format(item.texture_similarity * 100) }}%</b></div>
-          <div class="score"><span>Shape</span><progress max="1" value="{{ item.shape_similarity }}"></progress><b>{{ '%.1f'|format(item.shape_similarity * 100) }}%</b></div>
-          {% if item.feature_comparisons %}
-          <details class="feature-breakdown">
-            <summary>So sánh 7 đặc trưng</summary>
-            <p class="feature-note">Ảnh truy vấn ↔ ảnh kết quả này</p>
-            {% for group_key, group_name in [('color', 'Màu sắc'), ('texture', 'Kết cấu'), ('shape', 'Hình dạng')] %}
-            {% set features = item.feature_comparisons|selectattr('group', 'equalto', group_key)|list %}
-            {% if features %}
-            <div class="feature-group">
-              <h3>{{ group_name }} <small>Trọng số nhóm {{ '%.1f'|format(features[0].effective_group_weight * 100) }}%</small></h3>
-              {% for feature in features %}
-              <div class="feature-item{% if not feature.active %} feature-inactive{% endif %}" data-feature="{{ feature.key }}">
-                <div class="feature-name"><b>{{ feature.name }}</b><span>{{ feature.dimensions }}D</span></div>
-                {% if feature.similarity is not none %}
-                <div class="feature-value">
-                  <progress max="1" value="{{ feature.similarity }}" aria-label="Độ tương đồng {{ feature.name }}"></progress>
-                  <strong>{{ '%.1f'|format(feature.similarity * 100) }}%</strong>
-                </div>
-                {% else %}
-                <div class="feature-value feature-unavailable">— Chưa đủ thang tham chiếu</div>
-                {% endif %}
-                <p class="feature-meta">d = {{ '%.4f'|format(feature.distance) }} · p95 = {% if feature.reference_p95 is not none %}{{ '%.4f'|format(feature.reference_p95) }}{% else %}—{% endif %}
-                  <br>Trọng số trong nhóm: {{ '%.1f'|format(feature.within_group_weight * 100) }}%{% if not feature.active %} · Không tham gia điểm{% endif %}</p>
-              </div>
-              {% endfor %}
-            </div>
-            {% endif %}
-            {% endfor %}
-          </details>
-          {% endif %}
+          <h2 title="{{ item.file_name }}">{{ item.species or item.file_name }}</h2>
+          <div class="overall"><span>Độ tương đồng</span><strong>{{ '%.1f'|format(item.similarity * 100) }}%</strong></div>
+          {% for name, value in [('Màu sắc', item.color_similarity), ('Kết cấu', item.texture_similarity), ('Hình dạng', item.shape_similarity)] %}
+          <div class="score">
+            <span>{{ name }}</span>
+            <progress max="1" value="{{ value }}" aria-label="{{ name }}"></progress>
+            <strong>{{ '%.1f'|format(value * 100) }}%</strong>
+          </div>
+          {% endfor %}
+          <button class="button" type="button" data-dialog="result-{{ loop.index }}"
+                  aria-haspopup="dialog" aria-controls="result-{{ loop.index }}"
+                  aria-label="Chi tiết kết quả hạng {{ loop.index }}">Xem chi tiết</button>
         </div>
       </article>
+      {% else %}
+      <p>Không tìm thấy ảnh tương tự.</p>
       {% endfor %}
     </section>
+
+    <dialog id="query-dialog" aria-labelledby="query-dialog-title">
+      <header class="dialog-header">
+        <h2 id="query-dialog-title">Tiền xử lý ảnh truy vấn</h2>
+        {{ close_button() }}
+      </header>
+      <div class="dialog-content">
+        <div class="image-pair query-views">
+          {% for caption, url in query_views %}
+          <figure><img src="{{ url }}" alt="{{ caption }}" loading="lazy"><figcaption>{{ caption }}</figcaption></figure>
+          {% endfor %}
+        </div>
+        <dl class="metrics">
+          <div><dt>Chất lượng mặt nạ</dt><dd>{{ '%.1f'|format(search.mask_quality * 100) }}%</dd></div>
+          {% if search.debug %}
+          {% for key, name in groups %}
+          <div><dt>Trọng số {{ name|lower }}</dt><dd>{{ '%.1f'|format(search.debug.effective_weights[key] * 100) }}%</dd></div>
+          {% endfor %}
+          {% endif %}
+        </dl>
+      </div>
+    </dialog>
+
+    {% for item in search.results %}
+    {% set rank = loop.index %}
+    <dialog class="result-dialog" id="result-{{ rank }}" aria-labelledby="result-title-{{ rank }}"
+            data-image-url="{{ item.image_url }}">
+      <header class="dialog-header">
+        <h2 id="result-title-{{ rank }}">Kết quả #{{ rank }} · {{ '%.1f'|format(item.similarity * 100) }}%</h2>
+        <div class="inspector-nav" role="group" aria-label="Nội dung chi tiết">
+          <button class="button" type="button" data-show-view="comparison" aria-pressed="true">So sánh</button>
+          <button class="button" type="button" data-show-view="vectors" aria-pressed="false">Vector</button>
+          <button class="button" type="button" data-show-view="metadata" aria-pressed="false">Metadata</button>
+        </div>
+        {{ close_button() }}
+      </header>
+      <div data-view="comparison" class="dialog-content{% if item.feature_comparisons %} comparison-layout{% endif %}">
+        <div class="comparison-overview">
+          <div class="image-pair">
+            <figure>
+              <img src="{{ search.query_processed_url }}" alt="Ảnh truy vấn sau tiền xử lý" loading="lazy">
+              <figcaption>Ảnh truy vấn</figcaption>
+            </figure>
+            <figure>
+              <img src="{{ item.image_url }}" alt="{{ item.species or item.file_name }}" loading="lazy">
+              <figcaption>{{ item.species or item.file_name }}</figcaption>
+            </figure>
+          </div>
+
+          <dl class="metrics">
+            <div><dt>Màu sắc</dt><dd>{{ '%.1f'|format(item.color_similarity * 100) }}%</dd></div>
+            <div><dt>Kết cấu</dt><dd>{{ '%.1f'|format(item.texture_similarity * 100) }}%</dd></div>
+            <div><dt>Hình dạng</dt><dd>{{ '%.1f'|format(item.shape_similarity * 100) }}%</dd></div>
+          </dl>
+        </div>
+
+        {% if item.feature_comparisons %}
+        <section class="feature-breakdown" aria-labelledby="features-{{ rank }}">
+          <h3 id="features-{{ rank }}">So sánh 7 đặc trưng</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="features-{{ rank }}">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Đặc trưng</th><th scope="col">Tương đồng</th><th scope="col">Khoảng cách</th>
+                  <th scope="col">p95</th><th scope="col">Trọng số nội nhóm</th>
+                </tr>
+              </thead>
+              {% for key, name in groups %}
+              {% set features = item.feature_comparisons|selectattr('group', 'equalto', key)|list %}
+              {% if features %}
+              <tbody>
+                <tr class="group-row"><th scope="rowgroup" colspan="5">{{ name }} · {{ '%.1f'|format(features[0].effective_group_weight * 100) }}%</th></tr>
+                {% for feature in features %}
+                <tr data-feature="{{ feature.key }}">
+                  <th scope="row">{{ feature.name }} <span class="muted">· {{ feature.dimensions }}D</span></th>
+                  <td><strong>{{ '%.1f'|format(feature.similarity * 100) ~ '%' if feature.similarity is not none else '—' }}</strong></td>
+                  <td>{{ '%.4f'|format(feature.distance) }}</td>
+                  <td>{{ '%.4f'|format(feature.reference_p95) if feature.reference_p95 is not none else '—' }}</td>
+                  <td>{{ '%.1f'|format(feature.within_group_weight * 100) ~ '%' if feature.active else 'Không dùng' }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+              {% endif %}
+              {% endfor %}
+            </table>
+          </div>
+          <details class="score-help">
+            <summary>Cách đọc điểm</summary>
+            <p>Điểm tương đồng dựa trên khoảng cách đặc trưng, không phải xác suất cùng loài.
+              p95 là mốc khoảng cách dùng để chuẩn hóa từng đặc trưng. Dấu — nghĩa là chưa đủ dữ liệu tham chiếu.</p>
+          </details>
+        </section>
+        {% endif %}
+      </div>
+      <section class="dialog-content" data-view="vectors" aria-label="Vector của ảnh kết quả" hidden>
+        <div class="vector-overview">
+          {% for key, name in groups %}
+          <div class="vector-group vector-{{ key }}">
+            <h3>{{ name }} <span>{{ descriptors|selectattr('2', 'equalto', key)|sum(attribute='3') }} chiều</span></h3>
+            <div class="vector-segments" role="group" aria-label="{{ name }}">
+              {% for descriptor_key, label, group, dimensions, _ in descriptors if group == key %}
+              <button type="button" data-vector="{{ descriptor_key }}" aria-pressed="false">
+                <span>{{ label }}</span><strong>{{ dimensions }}D</strong>
+              </button>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <p class="inspector-status" data-vector-status role="status">Chọn một đặc trưng để xem giá trị vector</p>
+        <section class="vector-values" data-vector-values hidden>
+          <div class="vector-values-header">
+            <h3 data-vector-title></h3>
+            <div class="vector-pagination">
+              <button class="button" type="button" data-page-step="-1" aria-label="Trang trước">←</button>
+              <label>Trang <input type="number" data-page min="1" step="1" value="1"></label>
+              <span data-page-count></span>
+              <button class="button" type="button" data-page-step="1" aria-label="Trang sau">→</button>
+            </div>
+          </div>
+          <p data-vector-summary></p>
+          <p class="muted" data-vector-note></p>
+          <div class="vector-reading">
+            <div class="vector-table">
+              <p class="vector-current" data-vector-current role="status" hidden></p>
+              <div class="table-scroll vector-scroll" tabindex="0" role="region" aria-label="Giá trị vector">
+                <table>
+                  <thead><tr><th scope="col">Vị trí</th><th scope="col">Ý nghĩa của giá trị</th><th scope="col" data-before-heading hidden>Trước chuẩn hóa ≈</th><th scope="col" data-stored-heading>Giá trị lưu</th></tr></thead>
+                  <tbody data-vector-rows></tbody>
+                </table>
+              </div>
+            </div>
+            <aside class="vector-visuals" aria-label="Trực quan hóa vector" hidden>
+              <section class="vector-plot" data-vector-colors hidden>
+                <h4>Bảng màu theo sắc</h4>
+                <label class="palette-region" data-palette-region hidden>Vùng ảnh
+                  <select aria-label="Vùng ảnh của bảng màu"></select>
+                </label>
+                <div class="palette-hues" data-palette-hues role="group" aria-label="Sắc màu và tỷ trọng trong vùng"></div>
+                <div class="palette-variants" data-palette-variants hidden>
+                  <h4 data-palette-title></h4>
+                  <div class="palette-values" data-palette-values role="group" aria-label="Biến thể sáng tối và độ bão hòa"></div>
+                </div>
+              </section>
+              <section class="vector-plot" data-vector-directions hidden>
+                <h4>Cường độ theo 9 hướng</h4>
+                <p class="muted" data-direction-location></p>
+                <div data-direction-bars></div>
+              </section>
+              <figure class="vector-map" data-vector-map hidden>
+                <div class="vector-map-grid"></div>
+                <figcaption data-vector-map-caption></figcaption>
+              </figure>
+            </aside>
+          </div>
+        </section>
+      </section>
+      <section class="dialog-content" data-view="metadata" aria-labelledby="metadata-title-{{ rank }}" hidden>
+        <h3 id="metadata-title-{{ rank }}">Metadata ảnh kết quả</h3>
+        <p class="inspector-status" data-metadata-status role="status"></p>
+        <dl class="metadata-list" hidden>
+          <div><dt>ID ảnh</dt><dd data-meta="id"></dd></div>
+          <div><dt>Tên tệp</dt><dd data-meta="file_name"></dd></div>
+          <div><dt>Nhãn loài</dt><dd data-meta="species"></dd></div>
+          <div><dt>Kích thước ảnh gốc</dt><dd data-meta="size"></dd></div>
+          <div><dt>Ngày ghi nhận</dt><dd data-meta="created_at"></dd></div>
+          <div><dt>Phiên bản đặc trưng</dt><dd data-meta="feature_version"></dd></div>
+        </dl>
+      </section>
+    </dialog>
+    {% endfor %}
   </main>
 </body>
 </html>

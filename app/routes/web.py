@@ -10,7 +10,9 @@ from sqlalchemy.orm import Session
 
 from app.config import PROJECT_ROOT, get_settings
 from app.database import get_db
+from app.features.interpretation import VECTOR_LAYOUTS
 from app.models import ImageRecord
+from app.retrieval.explanation import DESCRIPTORS
 from app.routes.api import _read_upload
 from app.retrieval.search import search_similar_images
 
@@ -64,7 +66,7 @@ def search_page(
         return templates.TemplateResponse(
             request=request,
             name="results.html",
-            context={"search": response},
+            context={"search": response, "descriptors": DESCRIPTORS, "vector_layouts": VECTOR_LAYOUTS},
         )
     except Exception as exc:
         return templates.TemplateResponse(

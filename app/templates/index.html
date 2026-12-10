@@ -5,57 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bird Image Retrieval</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/style.css?v=classic-demo-1">
+  <script src="/static/js/app.js?v=demo-1" defer></script>
 </head>
 <body>
   <main class="shell">
     <header class="hero">
-      <div>
-        <p class="eyebrow">HAND-CRAFTED CBIR · {{ settings.feature_version }}</p>
-        <h1>Bird Image Retrieval — Clean</h1>
-        <p class="lead">Tìm những ảnh chim tương tự bằng màu sắc, kết cấu và hình dạng — không dùng deep embedding.</p>
-      </div>
-      <div class="stats" aria-label="Thống kê dữ liệu">
-        <span><strong>{{ stats.total_images }}</strong> ảnh</span>
-        <span><strong>{{ stats.species_count }}</strong> nhóm metadata</span>
-        <span><strong>{{ settings.active_dimensions }}</strong> chiều hoạt động</span>
-        <span><strong>{{ settings.target_size }}×{{ settings.target_size }}</strong> kích thước xử lý</span>
-      </div>
+      <h1>Bird Image<br>Retrieval — Clean</h1>
+      {% if stats.total_images %}
+      <dl class="stats" aria-label="Thống kê thư viện">
+        <div><dt>ảnh</dt><dd>{{ stats.total_images }}</dd></div>
+        <div><dt>nhóm ảnh</dt><dd>{{ stats.species_count }}</dd></div>
+        <div><dt>chiều đặc trưng</dt><dd>{{ settings.active_dimensions }}</dd></div>
+        <div><dt>px xử lý</dt><dd>{{ settings.target_size }}×{{ settings.target_size }}</dd></div>
+      </dl>
+      {% endif %}
     </header>
 
-    {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+    {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
 
-    <section class="upload-panel">
-      <form action="/search" method="post" enctype="multipart/form-data">
-        <label class="drop-zone" for="image-input">
-          <input id="image-input" type="file" name="image" accept="image/*" required>
-          <img id="preview" alt="Xem trước ảnh truy vấn" hidden>
-          <span id="upload-copy">
-            <b>Chọn ảnh chim</b>
-            <small>PNG, JPG hoặc WebP · tối đa 15 MB</small>
-          </span>
-        </label>
+    <form class="upload-panel" action="/search" method="post" enctype="multipart/form-data">
+      <input class="file-input" id="image-input" type="file" name="image" accept="image/*"
+             data-max-mb="{{ settings.max_upload_mb }}" aria-label="Chọn tệp ảnh" required>
+      <label class="drop-zone" for="image-input">
+        <span id="upload-copy" class="upload-copy">
+          <strong>Chọn hoặc dán ảnh chim</strong>
+          <span><kbd>Ctrl</kbd> + <kbd>V</kbd> hoặc <kbd>⌘</kbd> + <kbd>V</kbd></span>
+          <small>PNG, JPG, WebP · Tối đa {{ settings.max_upload_mb }} MB</small>
+        </span>
+        <img id="preview" alt="Xem trước ảnh truy vấn" hidden>
+      </label>
+      <p id="upload-status" class="upload-status" role="status" hidden></p>
 
-        <div class="options">
-          <label>Top K
-            <select name="top_k">
-              <option value="5" selected>5</option>
-              <option value="10">10</option>
-              <option value="20">20</option>
-            </select>
-          </label>
-          <label class="check"><input type="checkbox" name="flip_horizontal" value="true"> Lật ngang ảnh query</label>
+      <div class="options">
+        <div class="upload-actions">
+          <button class="button" id="paste-image" type="button" hidden>Dán ảnh</button>
+          <label class="button" for="image-input">Chọn tệp</label>
         </div>
-        <button type="submit">Tìm ảnh chim tương tự <span>→</span></button>
-      </form>
-    </section>
-
-    <section class="method">
-      <article><span>01</span><h2>Color–Spatial</h2><p>Joint HSV toàn cục và ba vùng trái–giữa–phải.</p></article>
-      <article><span>02</span><h2>Texture</h2><p>GLCM và Gabor đa tỉ lệ/đa hướng, gồm 46 giá trị kết cấu.</p></article>
-      <article><span>03</span><h2>Shape</h2><p>Silhouette8×8, Hu7 và HOG160. Không dùng Shape Scalar cũ.</p></article>
-    </section>
+        <label class="option-field" for="top-k">Số kết quả
+          <select id="top-k" name="top_k">
+            <option value="5" selected>5 ảnh</option>
+            <option value="10">10 ảnh</option>
+            <option value="20">20 ảnh</option>
+          </select>
+        </label>
+        <label class="checkbox"><input type="checkbox" name="flip_horizontal" value="true"> Lật ngang ảnh truy vấn</label>
+      </div>
+      <button class="button primary" type="submit">Tìm ảnh chim tương tự</button>
+    </form>
   </main>
-  <script src="/static/js/app.js"></script>
 </body>
 </html>

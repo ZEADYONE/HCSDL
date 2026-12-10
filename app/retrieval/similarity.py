@@ -37,6 +37,17 @@ class GroupDistances:
 
 
 @dataclass(frozen=True)
+class DescriptorDistances:
+    global_hsv: float
+    spatial_hsv: float
+    glcm: float
+    gabor: float
+    silhouette: float
+    hu: float
+    hog: float
+
+
+@dataclass(frozen=True)
 class DistanceRange:
     p5: float
     p95: float
@@ -80,14 +91,12 @@ class DistanceScaling:
         return cls(*(DistanceRange(**payload[name]) for name in ("color", "texture", "shape")))
 
 
-def component_distances(
+def descriptor_distances(
     query: FeatureBundle,
     candidate: FeatureBundle,
-    settings: Settings | None = None,
-) -> GroupDistances:
-    """Compute color, texture, and shape distances without cross-group concatenation."""
+) -> DescriptorDistances:
+    """Unweighted distances shared by ranking and the feature explanation UI."""
 
-    config = settings or get_settings()
     joint_color = chi_square_distance(query.color[:JOINT_DIM], candidate.color[:JOINT_DIM])
     spatial_color = float(
         np.mean(
@@ -108,19 +117,12 @@ def component_distances(
             ]
         )
     )
-    color = config.color_joint_weight * joint_color + config.color_spatial_weight * spatial_color
-
     glcm = euclidean_distance(
         query.texture[:GLCM_DIM], candidate.texture[:GLCM_DIM]
     )
     gabor = euclidean_distance(
         query.texture[GLCM_DIM:], candidate.texture[GLCM_DIM:]
     )
-    texture = (
-        config.texture_glcm_weight * glcm
-        + config.texture_gabor_weight * gabor
-    )
-
     silhouette = euclidean_distance(
         query.shape[:SILHOUETTE_DIM], candidate.shape[:SILHOUETTE_DIM]
     )
@@ -129,10 +131,30 @@ def component_distances(
         query.shape[SILHOUETTE_DIM:hu_end], candidate.shape[SILHOUETTE_DIM:hu_end]
     )
     hog = euclidean_distance(query.shape[hu_end:], candidate.shape[hu_end:])
+    return DescriptorDistances(joint_color, spatial_color, glcm, gabor, silhouette, hu, hog)
+
+
+def component_distances(
+    query: FeatureBundle,
+    candidate: FeatureBundle,
+    settings: Settings | None = None,
+) -> GroupDistances:
+    """Compute the original weighted groups, without changing ranking arithmetic."""
+
+    config = settings or get_settings()
+    distances = descriptor_distances(query, candidate)
+    color = (
+        config.color_joint_weight * distances.global_hsv
+        + config.color_spatial_weight * distances.spatial_hsv
+    )
+    texture = (
+        config.texture_glcm_weight * distances.glcm
+        + config.texture_gabor_weight * distances.gabor
+    )
     shape = (
-        config.shape_silhouette_weight * silhouette
-        + config.shape_hu_weight * hu
-        + config.shape_hog_weight * hog
+        config.shape_silhouette_weight * distances.silhouette
+        + config.shape_hu_weight * distances.hu
+        + config.shape_hog_weight * distances.hog
     )
     return GroupDistances(float(color), float(texture), float(shape))
 

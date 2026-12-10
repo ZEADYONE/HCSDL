@@ -12,7 +12,9 @@ from sqlalchemy.orm import Session, joinedload
 
 from app.config import Settings, get_settings
 from app.models import ImageFeature, ImageRecord
-from app.schemas.search import SearchDebug, SearchResponse, SearchResult
+from app.schemas.search import (
+    FeatureComparisonReference, SearchDebug, SearchResponse, SearchResult,
+)
 from app.features.extractor import FeatureBundle
 from app.preprocessing.visualization import save_debug_outputs
 from app.pipeline import BirdCBIRPipeline
@@ -23,6 +25,7 @@ from app.preprocessing.core import (
     write_image,
 )
 from app.retrieval.similarity import effective_weights
+from app.retrieval.explanation import compare_descriptors, gallery_descriptor_reference
 
 
 def _save_query_artifacts(
@@ -95,6 +98,12 @@ def search_similar_images(
         mask_quality=processed.quality.quality_score,
         top_k=top_k,
     )
+    # Canonicalize ONLY the diagnostic sample, never reorder the ranking inputs.
+    reference = gallery_descriptor_reference(
+        [candidates[index] for index in sorted(range(len(records)), key=lambda i: records[i].id)],
+        config,
+    )
+    weights = effective_weights(processed.quality.quality_score, config)
     ranked: list[SearchResult] = []
     for match in matches:
         record = records[match.candidate_index]
@@ -108,6 +117,9 @@ def search_similar_images(
                 color_similarity=match.color_similarity,
                 texture_similarity=match.texture_similarity,
                 shape_similarity=match.shape_similarity,
+                feature_comparisons=compare_descriptors(
+                    query, candidates[match.candidate_index], reference, weights, config,
+                ),
             )
         )
     urls = _save_query_artifacts(raw, processed, config)
@@ -126,4 +138,7 @@ def search_similar_images(
         mask_quality=processed.quality.quality_score,
         results=ranked,
         debug=debug,
+        feature_comparison_reference=FeatureComparisonReference(
+            gallery_size=reference.gallery_size, sampled_pairs=reference.sampled_pairs,
+        ),
     )

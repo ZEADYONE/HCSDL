@@ -1,5 +1,12 @@
 # Bird CBIR Clean
 
+## Mở rộng: độ tương đồng của từng bộ đặc trưng
+
+Trang kết quả có mục **So sánh 7 đặc trưng** dưới mỗi ảnh: Global HSV, Spatial HSV,
+GLCM, Gabor, BBox Silhouette, Hu Moments và HOG. Hiển thị %, khoảng cách và trọng số;
+không đổi thứ hạng, DB hoặc artifacts. Khởi động lại web rồi truy vấn mới để xem.
+Chi tiết cách chuẩn hóa và giới hạn: [So sánh từng đặc trưng](docs/SO_SANH_TUNG_DAC_TRUNG.md).
+
 ## Dataset đang chạy — DATA_SET, 224×224 (03/12/2026)
 
 Project hiện dùng **DB riêng `bird_cbir_clean_v3_7features`**, chứa **1402 ảnh/vector**

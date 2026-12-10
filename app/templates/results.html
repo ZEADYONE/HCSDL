@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kết quả · Bird Image Retrieval</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/style.css?v=feature-comparison-1">
 </head>
 <body>
   <main class="shell results-page">
@@ -27,6 +27,23 @@
       {% endif %}
     </section>
 
+    {% if search.feature_comparison_reference %}
+    <aside class="comparison-help">
+      <p>Mở <b>So sánh 7 đặc trưng</b> dưới mỗi kết quả để xem độ tương đồng với ảnh truy vấn.</p>
+      <details>
+        <summary>Cách đọc phần trăm tương đồng</summary>
+        <p>Mỗi bộ được chuẩn hóa riêng: S = 100 × [1 − clip(d / (p95 + ε), 0, 1)].
+          p95 được tính từ {{ search.feature_comparison_reference.sampled_pairs }} cặp trong
+          {{ search.feature_comparison_reference.gallery_size }} ảnh gallery, không dùng ảnh truy vấn để ước lượng.</p>
+        <p>Đây là điểm khoảng cách tương đối, không phải xác suất cùng loài hay phần trăm pixel giống nhau.
+          Các điểm riêng chỉ để giải thích; không lấy trung bình các phần trăm này để tính Overall.
+          Overall và ba nhóm vẫn dùng trọng số, p95 nhóm và chất lượng mask như trước.</p>
+        <p>0% nghĩa là khoảng cách đã chạm hoặc vượt p95, không khẳng định hai ảnh hoàn toàn không giống.
+          Dấu — nghĩa là chưa đủ dữ liệu hoặc độ phân tán để chuẩn hóa bộ đó.</p>
+      </details>
+    </aside>
+    {% endif %}
+
     <section class="result-grid">
       {% for item in search.results %}
       <article class="result-card">
@@ -39,6 +56,35 @@
           <div class="score"><span>Color</span><progress max="1" value="{{ item.color_similarity }}"></progress><b>{{ '%.1f'|format(item.color_similarity * 100) }}%</b></div>
           <div class="score"><span>Texture</span><progress max="1" value="{{ item.texture_similarity }}"></progress><b>{{ '%.1f'|format(item.texture_similarity * 100) }}%</b></div>
           <div class="score"><span>Shape</span><progress max="1" value="{{ item.shape_similarity }}"></progress><b>{{ '%.1f'|format(item.shape_similarity * 100) }}%</b></div>
+          {% if item.feature_comparisons %}
+          <details class="feature-breakdown">
+            <summary>So sánh 7 đặc trưng</summary>
+            <p class="feature-note">Ảnh truy vấn ↔ ảnh kết quả này</p>
+            {% for group_key, group_name in [('color', 'Màu sắc'), ('texture', 'Kết cấu'), ('shape', 'Hình dạng')] %}
+            {% set features = item.feature_comparisons|selectattr('group', 'equalto', group_key)|list %}
+            {% if features %}
+            <div class="feature-group">
+              <h3>{{ group_name }} <small>Trọng số nhóm {{ '%.1f'|format(features[0].effective_group_weight * 100) }}%</small></h3>
+              {% for feature in features %}
+              <div class="feature-item{% if not feature.active %} feature-inactive{% endif %}" data-feature="{{ feature.key }}">
+                <div class="feature-name"><b>{{ feature.name }}</b><span>{{ feature.dimensions }}D</span></div>
+                {% if feature.similarity is not none %}
+                <div class="feature-value">
+                  <progress max="1" value="{{ feature.similarity }}" aria-label="Độ tương đồng {{ feature.name }}"></progress>
+                  <strong>{{ '%.1f'|format(feature.similarity * 100) }}%</strong>
+                </div>
+                {% else %}
+                <div class="feature-value feature-unavailable">— Chưa đủ thang tham chiếu</div>
+                {% endif %}
+                <p class="feature-meta">d = {{ '%.4f'|format(feature.distance) }} · p95 = {% if feature.reference_p95 is not none %}{{ '%.4f'|format(feature.reference_p95) }}{% else %}—{% endif %}
+                  <br>Trọng số trong nhóm: {{ '%.1f'|format(feature.within_group_weight * 100) }}%{% if not feature.active %} · Không tham gia điểm{% endif %}</p>
+              </div>
+              {% endfor %}
+            </div>
+            {% endif %}
+            {% endfor %}
+          </details>
+          {% endif %}
         </div>
       </article>
       {% endfor %}

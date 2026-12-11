@@ -7,6 +7,7 @@ data/processed/
 data/processed_dataset_v2_224/
 data/queries/
 data/debug/
+data/admin_uploads/
 data/snapshots/*.gz
 models/*.pt
 models/*.joblib

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý ảnh · Bird Image Retrieval</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css?v=classic-demo-2">
+  <link rel="stylesheet" href="/static/css/admin.css?v=1">
+  <script src="/static/js/app.js?v=gallery-admin-1" defer></script>
+</head>
+<body>
+  <main class="shell admin-page">
+    <nav class="results-nav"><a href="/">← Tìm ảnh tương tự</a><span>Bird Image Retrieval</span></nav>
+    <h1>Quản lý ảnh</h1>
+
+    {% if added %}<p class="admin-success" role="status">Đã thêm ảnh <a href="/admin/images/{{ added }}">#{{ added }}</a> vào thư viện.</p>{% endif %}
+    {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+
+    <form class="upload-panel admin-upload" action="/admin/images" method="post" enctype="multipart/form-data">
+      <div>
+        <input class="file-input" id="image-input" type="file" name="image" accept="image/*"
+               data-max-mb="{{ max_upload_mb }}" aria-label="Chọn tệp ảnh" required>
+        <label class="drop-zone" for="image-input">
+          <span id="upload-copy" class="upload-copy">
+            <strong>Chọn hoặc dán ảnh</strong>
+            <small>Ctrl + V · Tối đa {{ max_upload_mb }} MB</small>
+          </span>
+          <img id="preview" alt="Xem trước ảnh sẽ thêm" hidden>
+        </label>
+        <p id="upload-status" class="upload-status" role="status" hidden></p>
+      </div>
+      <div class="admin-upload-controls">
+        <h2>Thêm ảnh vào thư viện</h2>
+        <label><span>Nhãn loài <small>(tùy chọn)</small></span>
+          <input name="species" maxlength="255" value="{{ species }}">
+        </label>
+        <div class="upload-actions">
+          <button class="button" id="paste-image" type="button" hidden>Dán ảnh</button>
+          <label class="button" for="image-input">Chọn tệp</label>
+        </div>
+        <button class="button primary" type="submit" data-pending-label="Đang xử lý và thêm ảnh…">Thêm ảnh</button>
+      </div>
+    </form>
+
+    <section class="admin-gallery" aria-labelledby="gallery-heading">
+      <header class="admin-gallery-header">
+        <h2 id="gallery-heading">Danh sách ảnh <span>· {{ total }} ảnh</span></h2>
+        <form class="admin-filter" action="/admin" method="get">
+          <input type="search" name="q" value="{{ q }}" maxlength="120"
+                 placeholder="Tên tệp hoặc nhãn loài" aria-label="Lọc theo tên tệp hoặc nhãn loài">
+          <button class="button" type="submit">Lọc ảnh</button>
+          {% if q %}<a href="/admin">Bỏ lọc</a>{% endif %}
+        </form>
+      </header>
+      <div class="admin-gallery-grid">
+        {% for image in images %}
+        <article class="result-card">
+          <a class="admin-thumbnail" href="/admin/images/{{ image.id }}" aria-label="Xem chi tiết ảnh {{ image.id }}">
+            <img src="/api/images/{{ image.id }}" alt="" loading="lazy">
+          </a>
+          <div class="card-body">
+            <h2 title="{{ image.file_name }}">{{ image.species or image.file_name }}</h2>
+            <p class="muted">#{{ image.id }} · {{ image.width }}×{{ image.height }} px</p>
+            <a href="/admin/images/{{ image.id }}">Xem chi tiết</a>
+          </div>
+        </article>
+        {% else %}
+        <p>{% if q %}Không có ảnh khớp với từ khóa.{% else %}Chưa có ảnh để hiển thị.{% endif %}</p>
+        {% endfor %}
+      </div>
+      {% if pages > 1 %}
+      <nav class="admin-pagination" aria-label="Phân trang thư viện">
+        {% if page > 1 %}<a class="button" href="?page={{ page - 1 }}&amp;q={{ q|urlencode }}">← Trang trước</a>{% endif %}
+        <span>Trang {{ page }} / {{ pages }}</span>
+        {% if page < pages %}<a class="button" href="?page={{ page + 1 }}&amp;q={{ q|urlencode }}">Trang sau →</a>{% endif %}
+      </nav>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

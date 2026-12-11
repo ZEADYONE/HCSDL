@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import get_settings
-from app.routes import api, web
+from app.routes import admin, api, web
 
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -30,6 +30,7 @@ app.mount("/static", StaticFiles(directory=settings.static_dir), name="static")
 app.mount("/queries", StaticFiles(directory=settings.query_dir), name="queries")
 app.include_router(web.router)
 app.include_router(api.router)
+app.include_router(admin.router)
 
 
 @app.get("/favicon.ico", include_in_schema=False)

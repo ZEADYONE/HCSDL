@@ -45,6 +45,8 @@ img { display: block; max-width: 100%; }
   padding: 36px 0 48px;
 }
 
+.home-tools { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px 24px; margin-top: 16px; }
+
 .hero, .results-nav, .result-header {
   display: flex;
   flex-wrap: wrap;

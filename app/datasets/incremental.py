@@ -112,7 +112,8 @@ def validate_output(config: Settings, dataset: Path, output: Path, report: Path)
 
 def prepare(session, dataset: Path, output: Path, report: Path, *,
             config: Settings, already_preprocessed: bool = False,
-            limit: int | None = None, pipeline: BirdCBIRPipeline | None = None) -> dict:
+            limit: int | None = None, pipeline: BirdCBIRPipeline | None = None,
+            species_label: str | None = None, verbose: bool = True) -> dict:
     validate_output(config,dataset,output,report)
     dataset,output,report = dataset.resolve(),output.resolve(),report.resolve()
     if report.exists() and any(report.iterdir()):
@@ -159,7 +160,8 @@ def prepare(session, dataset: Path, output: Path, report: Path, *,
         for index,(source,root) in enumerate(files,1):
             tick = perf_counter()
             row = dict.fromkeys(fields,'')
-            row.update(source=str(source),folder_code=source.parent.name if source.parent!=root else None)
+            folder_code = source.parent.name if source.parent != root else None
+            row.update(source=str(source), folder_code=species_label or folder_code)
             try:
                 row['source_sha256'] = sha256(source)
                 if path_key(source) in existing_paths:
@@ -194,7 +196,8 @@ def prepare(session, dataset: Path, output: Path, report: Path, *,
             row['seconds'] = round(perf_counter()-tick,3)
             rows.append(row)
             writer.writerow(row); stream.flush()
-            print(f'[{index}/{len(files)}] {row["status"]} {source.parent.name}/{source.name} ({row["seconds"]}s)',flush=True)
+            if verbose:
+                print(f'[{index}/{len(files)}] {row["status"]} {source.parent.name}/{source.name} ({row["seconds"]}s)',flush=True)
     arrays = {name:np.stack([getattr(b,name) for b in bundles]) if bundles else np.empty((0,dim),dtype=np.float32)
               for name,dim in (('color',COLOR_DIM),('texture',TEXTURE_DIM),('shape',SHAPE_DIM))}
     vector_path = report/'prepared_vectors.npz'
@@ -211,13 +214,14 @@ def prepare(session, dataset: Path, output: Path, report: Path, *,
         seconds=round(perf_counter()-started,3),scalers_refit=False,distance_stats_refit=False,
         segmentation='existing_alpha_or_constant_background' if already_preprocessed else config.yolo_model.name,
         orientation='No automatic head-direction inference; preserve input orientation',
-        metadata='folder_code only, not an inferred biological species name')
+        metadata='user supplied species label' if species_label else 'folder_code only, not an inferred biological species name')
     (report/'prepared_batch.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
-    print(json.dumps({'discovered':len(files),'statuses':statuses,'report':str(report)},ensure_ascii=False),flush=True)
+    if verbose:
+        print(json.dumps({'discovered':len(files),'statuses':statuses,'report':str(report)},ensure_ascii=False),flush=True)
     return result
 
 
-def commit_prepared(session, report: Path, *, config: Settings) -> dict:
+def commit_prepared(session, report: Path, *, config: Settings, verbose: bool = True) -> dict:
     report = report.resolve()
     state = json.loads((report/'prepared_batch.json').read_text(encoding='utf-8'))
     if state.get('schema') != 1 or state['feature_version'] != config.feature_version:
@@ -294,6 +298,7 @@ def commit_prepared(session, report: Path, *, config: Settings) -> dict:
         feature_version=config.feature_version,processed_directory=state['output'],
         committed_at=datetime.now(timezone.utc).isoformat())
     (report/'commit_result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
-    print(json.dumps(result,ensure_ascii=False,indent=2),flush=True)
+    if verbose:
+        print(json.dumps(result,ensure_ascii=False,indent=2),flush=True)
     return result
 

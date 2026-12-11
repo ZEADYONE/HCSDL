@@ -227,6 +227,16 @@ def _padded_bbox(
     return max(0, x1 - pad_x), max(0, y1 - pad_y), min(width, x2 + pad_x), min(height, y2 + pad_y)
 
 
+def _usable_mask(mask: np.ndarray, config: Settings) -> tuple[np.ndarray, MaskQuality]:
+    cleaned = clean_mask(mask, config.morphology_kernel)
+    quality = validate_mask(cleaned, config)
+    if not quality.valid:
+        raise ValueError(
+            f"Invalid bird mask (ratio={quality.object_ratio:.4f}, components={quality.num_components})"
+        )
+    return cleaned, quality
+
+
 def normalize_bird(
     image_bgr: np.ndarray,
     mask: np.ndarray,
@@ -239,12 +249,7 @@ def normalize_bird(
     config = settings or get_settings()
     if image_bgr.shape[:2] != mask.shape[:2]:
         raise ValueError("Image and mask sizes differ")
-    cleaned = clean_mask(mask, config.morphology_kernel)
-    quality = validate_mask(cleaned, config)
-    if not quality.valid:
-        raise ValueError(
-            f"Invalid bird mask (ratio={quality.object_ratio:.4f}, components={quality.num_components})"
-        )
+    cleaned, quality = _usable_mask(mask, config)
     bbox = mask_bbox(cleaned)
     assert bbox is not None
     x1, y1, x2, y2 = _padded_bbox(bbox, cleaned.shape, config.bbox_padding)
@@ -366,6 +371,17 @@ def rgba_image(image_bgr: np.ndarray, mask: np.ndarray) -> np.ndarray:
     bgra = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2BGRA)
     bgra[:, :, 3] = mask.astype(np.uint8) * 255
     return bgra
+
+
+def remove_background(image: np.ndarray) -> np.ndarray:
+    """Mask the detected bird in its original frame for transparent PNG export."""
+    bgr, alpha = bgr_and_alpha(image)
+    mask, _ = _usable_mask(get_yolo_segmenter().segment(bgr), get_settings())
+    cutout = rgba_image(bgr, mask)
+    if alpha is not None:
+        cutout[:, :, 3] = np.minimum(cutout[:, :, 3], alpha)
+    cutout[cutout[:, :, 3] == 0] = 0
+    return cutout
 
 
 def write_image(path: Path, image: np.ndarray) -> None:

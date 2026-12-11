@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tách nền ảnh chim · Bird Image Retrieval</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css?v=cutout-1">
+  <link rel="stylesheet" href="/static/css/cutout.css?v=1">
+  <script src="/static/js/app.js?v=cutout-1" defer></script>
+  <script src="/static/js/cutout.js?v=1" defer></script>
+</head>
+<body>
+  <main class="shell cutout-page">
+    <nav class="results-nav"><a href="/">← Tìm ảnh tương tự</a><span>Bird Image Retrieval</span></nav>
+    <h1>Tách nền ảnh chim</h1>
+
+    <form class="upload-panel cutout-form" action="/tach-nen" method="post" enctype="multipart/form-data">
+      <div class="cutout-grid">
+        <section aria-labelledby="cutout-source">
+          <h2 id="cutout-source">Ảnh gốc</h2>
+          <input class="file-input" id="image-input" type="file" name="image" accept="image/*"
+                 data-max-mb="{{ max_upload_mb }}" aria-label="Chọn tệp ảnh" required>
+          <label class="drop-zone cutout-frame" for="image-input">
+            <span id="upload-copy" class="upload-copy">
+              <strong>Chọn hoặc dán ảnh</strong>
+              <span><kbd>Ctrl</kbd> + <kbd>V</kbd> hoặc <kbd>⌘</kbd> + <kbd>V</kbd></span>
+              <small>Tối đa {{ max_upload_mb }} MB</small>
+            </span>
+            <img id="preview" alt="Ảnh gốc" hidden>
+          </label>
+          <p id="upload-status" class="upload-status" role="status" hidden></p>
+        </section>
+
+        <section aria-labelledby="cutout-output">
+          <h2 id="cutout-output">Ảnh đã tách nền</h2>
+          <div class="cutout-frame cutout-output">
+            <p id="cutout-placeholder">Kết quả sẽ hiện ở đây</p>
+            <img id="cutout-image" alt="Ảnh chim trên nền trong suốt" hidden>
+          </div>
+          <p id="cutout-status" class="upload-status" role="status" hidden></p>
+        </section>
+      </div>
+      <div class="cutout-actions">
+        <button class="button" id="paste-image" type="button" hidden>Dán ảnh</button>
+        <label class="button" for="image-input">Chọn tệp</label>
+        <button class="button primary" type="submit" data-pending-label="Đang tách nền…">Tách nền</button>
+        <a class="button" id="cutout-download" download="anh-chim-tach-nen.png" hidden>Tải PNG</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

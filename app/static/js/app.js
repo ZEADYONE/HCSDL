@@ -49,7 +49,7 @@ if (input) {
     const transfer = new DataTransfer();
     transfer.items.add(file);
     input.files = transfer.files;
-    showPreview(file);
+    input.dispatchEvent(new Event('change', {bubbles: true}));
     showStatus('Đã dán ảnh');
   }
 
@@ -63,6 +63,10 @@ if (input) {
 
   document.addEventListener('paste', (event) => {
     if (event.defaultPrevented || submit.disabled) return;
+    if (event.target instanceof HTMLElement &&
+        (event.target.isContentEditable || event.target.matches('textarea, input:not([type="file"]):not([type="checkbox"])'))) {
+      return;
+    }
     const clipboard = event.clipboardData;
     if (!clipboard) return;
 
@@ -98,7 +102,7 @@ if (input) {
 
   form.addEventListener('submit', () => {
     submit.disabled = true;
-    submit.textContent = 'Đang tìm…';
+    submit.textContent = submit.dataset.pendingLabel ?? 'Đang tìm…';
   });
 
   window.addEventListener('pageshow', () => {
@@ -131,14 +135,14 @@ function loadDetail(url) {
   return detailRequests.get(url);
 }
 
-document.querySelectorAll('[data-image-url]').forEach((dialog) => {
+document.querySelectorAll('dialog[data-image-url]').forEach((dialog) => {
   const navigation = dialog.querySelectorAll('[data-show-view]');
   const views = dialog.querySelectorAll('[data-view]');
-  const metadata = dialog.querySelector('.metadata-list');
-  const metadataStatus = dialog.querySelector('[data-metadata-status]');
   const imageUrl = dialog.dataset.imageUrl;
 
   async function showMetadata() {
+    const metadata = dialog.querySelector('.metadata-list');
+    const metadataStatus = dialog.querySelector('[data-metadata-status]');
     if (!metadata.hidden) return;
     metadataStatus.textContent = 'Đang tải metadata…';
     try {

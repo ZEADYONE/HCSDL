@@ -1,0 +1,34 @@
+.cutout-page h1 {
+  margin: 0 0 24px;
+  font: 700 clamp(2.5rem, 6vw, 4.75rem)/1.05 Cambria, "Times New Roman", serif;
+}
+.cutout-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cutout-grid h2 { margin-bottom: 8px; }
+.cutout-frame {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(240px, 49vh, 460px);
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.cutout-form #preview, .cutout-output img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.cutout-output { border: 1px solid #829087; background: #203229; }
+.cutout-output:has(img:not([hidden])) {
+  background: repeating-conic-gradient(#d9ddd1 0% 25%, #f4f5ed 0% 50%) 0 0 / 24px 24px;
+}
+.cutout-output p { padding: 16px; color: #dce4de; text-align: center; }
+.cutout-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.cutout-actions .primary { width: auto; min-width: 150px; }
+.cutout-actions a { margin-left: auto; }
+
+@media (max-width: 650px) {
+  .cutout-grid { grid-template-columns: minmax(0, 1fr); }
+  .cutout-frame { height: clamp(190px, 34vh, 300px); }
+}

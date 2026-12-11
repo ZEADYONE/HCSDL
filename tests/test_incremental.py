@@ -12,6 +12,7 @@ from app.features.extractor import BirdFeatureExtractor
 from app.pipeline import BirdCBIRPipeline
 from app.preprocessing.core import rgba_image, write_image
 from app.datasets import incremental as importer
+from app.datasets import upload as web_upload
 
 
 class MemorySession:
@@ -87,6 +88,32 @@ def batch_case(tmp_path, monkeypatch, bird_sample):
 def stage(case):
     return importer.prepare(case.session,case.dataset,case.output,case.report,
         config=case.config,already_preprocessed=True,pipeline=case.pipeline)
+
+
+def test_browser_upload_keeps_original_and_uses_append(batch_case, monkeypatch):
+    c = batch_case
+    monkeypatch.setattr(web_upload, "PROJECT_ROOT", importer.ROOT)
+    real_prepare = importer.prepare
+    monkeypatch.setattr(web_upload, "prepare", lambda *args, **kwargs: real_prepare(
+        *args, **kwargs, already_preprocessed=True, pipeline=c.pipeline,
+    ))
+    before = importer.fingerprint(c.session.records)
+    data = next(c.dataset.rglob("*.png")).read_bytes()
+
+    image_id = web_upload.upload_image(c.session, data, "bird.png", "Chim sâu", config=c.config)
+
+    indexed = c.session.records[-1]
+    assert indexed.id == image_id and indexed.file_name == "bird.png"
+    assert indexed.species == "Chim sâu"
+    assert Path(indexed.file_path).read_bytes() == data
+    assert Path(indexed.processed_path).is_file()
+    assert indexed.feature.feature_version == c.config.feature_version
+    assert importer.fingerprint(c.session.records[:-1]) == before
+    with pytest.raises(web_upload.UploadError, match="đã có") as error:
+        web_upload.upload_image(c.session, data, "duplicate.png", "", config=c.config)
+    assert error.value.status == 409
+    assert len(c.session.records) == 2
+    assert len(list((importer.ROOT / "data" / "admin_uploads").iterdir())) == 1
 
 
 def test_prepare_is_read_only_and_uses_frozen_scalers(batch_case, monkeypatch):

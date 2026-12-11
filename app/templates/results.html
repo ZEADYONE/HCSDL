@@ -15,9 +15,7 @@
   <title>Kết quả · Bird Image Retrieval</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/css/style.css?v=vector-palette-1">
-  <script id="vector-layouts" type="application/json">{{ vector_layouts|tojson }}</script>
-  <script src="/static/js/vector-meaning.js?v=4" defer></script>
-  <script src="/static/js/app.js?v=vector-palette-1" defer></script>
+  {% include "_vector_assets.html" %}
 </head>
 <body>
   <main class="shell results-page">
@@ -160,69 +158,7 @@
         </section>
         {% endif %}
       </div>
-      <section class="dialog-content" data-view="vectors" aria-label="Vector của ảnh kết quả" hidden>
-        <div class="vector-overview">
-          {% for key, name in groups %}
-          <div class="vector-group vector-{{ key }}">
-            <h3>{{ name }} <span>{{ descriptors|selectattr('2', 'equalto', key)|sum(attribute='3') }} chiều</span></h3>
-            <div class="vector-segments" role="group" aria-label="{{ name }}">
-              {% for descriptor_key, label, group, dimensions, _ in descriptors if group == key %}
-              <button type="button" data-vector="{{ descriptor_key }}" aria-pressed="false">
-                <span>{{ label }}</span><strong>{{ dimensions }}D</strong>
-              </button>
-              {% endfor %}
-            </div>
-          </div>
-          {% endfor %}
-        </div>
-        <p class="inspector-status" data-vector-status role="status">Chọn một đặc trưng để xem giá trị vector</p>
-        <section class="vector-values" data-vector-values hidden>
-          <div class="vector-values-header">
-            <h3 data-vector-title></h3>
-            <div class="vector-pagination">
-              <button class="button" type="button" data-page-step="-1" aria-label="Trang trước">←</button>
-              <label>Trang <input type="number" data-page min="1" step="1" value="1"></label>
-              <span data-page-count></span>
-              <button class="button" type="button" data-page-step="1" aria-label="Trang sau">→</button>
-            </div>
-          </div>
-          <p data-vector-summary></p>
-          <p class="muted" data-vector-note></p>
-          <div class="vector-reading">
-            <div class="vector-table">
-              <p class="vector-current" data-vector-current role="status" hidden></p>
-              <div class="table-scroll vector-scroll" tabindex="0" role="region" aria-label="Giá trị vector">
-                <table>
-                  <thead><tr><th scope="col">Vị trí</th><th scope="col">Ý nghĩa của giá trị</th><th scope="col" data-before-heading hidden>Trước chuẩn hóa ≈</th><th scope="col" data-stored-heading>Giá trị lưu</th></tr></thead>
-                  <tbody data-vector-rows></tbody>
-                </table>
-              </div>
-            </div>
-            <aside class="vector-visuals" aria-label="Trực quan hóa vector" hidden>
-              <section class="vector-plot" data-vector-colors hidden>
-                <h4>Bảng màu theo sắc</h4>
-                <label class="palette-region" data-palette-region hidden>Vùng ảnh
-                  <select aria-label="Vùng ảnh của bảng màu"></select>
-                </label>
-                <div class="palette-hues" data-palette-hues role="group" aria-label="Sắc màu và tỷ trọng trong vùng"></div>
-                <div class="palette-variants" data-palette-variants hidden>
-                  <h4 data-palette-title></h4>
-                  <div class="palette-values" data-palette-values role="group" aria-label="Biến thể sáng tối và độ bão hòa"></div>
-                </div>
-              </section>
-              <section class="vector-plot" data-vector-directions hidden>
-                <h4>Cường độ theo 9 hướng</h4>
-                <p class="muted" data-direction-location></p>
-                <div data-direction-bars></div>
-              </section>
-              <figure class="vector-map" data-vector-map hidden>
-                <div class="vector-map-grid"></div>
-                <figcaption data-vector-map-caption></figcaption>
-              </figure>
-            </aside>
-          </div>
-        </section>
-      </section>
+      {% with vector_hidden=true %}{% include "_vector_inspector.html" %}{% endwith %}
       <section class="dialog-content" data-view="metadata" aria-labelledby="metadata-title-{{ rank }}" hidden>
         <h3 id="metadata-title-{{ rank }}">Metadata ảnh kết quả</h3>
         <p class="inspector-status" data-metadata-status role="status"></p>

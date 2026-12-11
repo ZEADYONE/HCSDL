@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ảnh #{{ image.id }} · Quản lý ảnh</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css?v=vector-palette-1">
+  <link rel="stylesheet" href="/static/css/admin.css?v=2">
+  {% if has_vectors %}{% include "_vector_assets.html" %}{% endif %}
+</head>
+<body>
+  <main class="shell admin-page">
+    <nav class="results-nav"><a href="/admin">← Danh sách ảnh</a><span>Quản lý ảnh</span></nav>
+    <header class="admin-image-heading">
+      <div>
+        <h1>Ảnh #{{ image.id }}</h1>
+        <p>{{ image.species or 'Chưa gắn nhãn loài' }}</p>
+      </div>
+      {% if has_vectors %}
+      <button class="button" type="button" data-dialog="admin-vectors" aria-haspopup="dialog"
+              aria-controls="admin-vectors">Xem vector</button>
+      {% elif version %}
+      <p>Vector thuộc phiên bản {{ version }}.</p>
+      {% else %}
+      <p>Ảnh này chưa có vector đặc trưng.</p>
+      {% endif %}
+    </header>
+
+    <section class="admin-gallery" aria-labelledby="admin-views-heading">
+      <h2 id="admin-views-heading">Các phiên bản ảnh</h2>
+      <div class="image-pair query-views admin-views">
+        {% set views = [
+          ('Ảnh gốc', '/admin/images/' ~ image.id ~ '/original', original_available, 'Không tìm thấy tệp ảnh gốc trên máy.'),
+          ('Ảnh đã tách nền', '/api/images/' ~ image.id, processed_size, 'Không tìm thấy ảnh đã xử lý.'),
+          ('Mặt nạ tách nền', '/admin/images/' ~ image.id ~ '/mask', mask_available, 'Ảnh này không có mặt nạ để hiển thị.')
+        ] %}
+        {% for label, url, available, missing in views %}
+        <figure>
+          {% if available %}
+          <a href="{{ url }}" target="_blank" rel="noopener" aria-label="Mở {{ label|lower }} ở kích thước đầy đủ">
+            <img src="{{ url }}" alt="{{ label }}">
+          </a>
+          {% else %}<p class="admin-missing">{{ missing }}</p>{% endif %}
+          <figcaption>{{ label }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="admin-gallery" aria-labelledby="admin-metadata-heading">
+      <h2 id="admin-metadata-heading">Thông tin ảnh</h2>
+      <dl class="metadata-list">
+        <div><dt>ID ảnh</dt><dd>{{ image.id }}</dd></div>
+        <div><dt>Tên tệp</dt><dd>{{ image.file_name }}</dd></div>
+        <div><dt>Nhãn loài</dt><dd>{{ image.species or '—' }}</dd></div>
+        <div><dt>Ảnh gốc</dt><dd>{{ image.width }}×{{ image.height }} px</dd></div>
+        <div><dt>Ảnh đã xử lý</dt><dd>{% if processed_size %}{{ processed_size[0] }}×{{ processed_size[1] }} px{% else %}—{% endif %}</dd></div>
+        <div><dt>Phiên bản đặc trưng</dt><dd>{{ version or '—' }}</dd></div>
+        <div><dt>Ngày ghi nhận</dt><dd><time datetime="{{ image.created_at.isoformat() }}">{{ image.created_at.strftime('%d/%m/%Y %H:%M %z') }}</time></dd></div>
+      </dl>
+    </section>
+    {% if has_vectors %}
+    <dialog class="result-dialog" id="admin-vectors" aria-labelledby="admin-vector-title"
+            data-image-url="/api/images/{{ image.id }}">
+      <header class="dialog-header">
+        <h2 id="admin-vector-title">Vector của ảnh #{{ image.id }}</h2>
+        <form method="dialog"><button class="button" autofocus>Đóng</button></form>
+      </header>
+      {% include "_vector_inspector.html" %}
+    </dialog>
+    {% endif %}
+  </main>
+</body>
+</html>

@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
-from fastapi.responses import HTMLResponse
+import cv2
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import HTMLResponse, Response
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import distinct, func, select
 from sqlalchemy.orm import Session
@@ -12,6 +13,7 @@ from app.config import PROJECT_ROOT, get_settings
 from app.database import get_db
 from app.features.interpretation import VECTOR_LAYOUTS
 from app.models import ImageRecord
+from app.preprocessing.core import decode_image, remove_background
 from app.retrieval.explanation import DESCRIPTORS
 from app.routes.api import _read_upload
 from app.retrieval.search import search_similar_images
@@ -44,6 +46,37 @@ def index(request: Request, session: Session = Depends(get_db)) -> HTMLResponse:
         name="index.html",
         context={"stats": stats, "error": error, "settings": get_settings()},
     )
+
+
+@router.get("/tach-nen", response_class=HTMLResponse)
+def cutout_page(request: Request) -> HTMLResponse:
+    return templates.TemplateResponse(
+        request=request, name="cutout.html", context={"max_upload_mb": get_settings().max_upload_mb},
+    )
+
+
+@router.post("/tach-nen", responses={200: {"content": {"image/png": {}}}})
+def cutout_image(image: UploadFile = File(...)) -> Response:
+    try:
+        data = _read_upload(image)
+    except HTTPException as exc:
+        message = (f"Ảnh vượt quá {get_settings().max_upload_mb} MB." if exc.status_code == 413
+                   else "Hãy chọn một tệp ảnh hợp lệ.")
+        raise HTTPException(exc.status_code, detail=message) from exc
+    try:
+        original = decode_image(data)
+    except (ValueError, cv2.error) as exc:
+        raise HTTPException(422, detail="Không đọc được ảnh. Hãy thử tệp PNG, JPG hoặc WebP.") from exc
+    try:
+        cutout = remove_background(original)
+    except ValueError as exc:
+        raise HTTPException(422, detail="Không tách được chim trong ảnh. Hãy thử ảnh có chim rõ hơn.") from exc
+    except (FileNotFoundError, RuntimeError, cv2.error) as exc:
+        raise HTTPException(503, detail="Bộ tách nền chưa sẵn sàng. Hãy thử lại.") from exc
+    ok, png = cv2.imencode(".png", cutout)
+    if not ok:
+        raise HTTPException(500, detail="Không tạo được ảnh PNG.")
+    return Response(png.tobytes(), media_type="image/png", headers={"Cache-Control": "no-store"})
 
 
 @router.post("/search", response_class=HTMLResponse)
